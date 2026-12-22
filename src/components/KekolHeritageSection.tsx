@@ -120,7 +120,7 @@ export function KekolHeritageSection() {
                       d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
                     />
                   </defs>
-                  <text fill="#C99B63" fontSize="10.2" fontFamily="monospace" letterSpacing="2.4">
+                  <text fill="#C99B63" fontSize="9.5" fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="600" letterSpacing="2">
                     <textPath href="#sealCircle">OFICIAL • CÓRDOBA • REVESCORD •</textPath>
                   </text>
                 </svg>
