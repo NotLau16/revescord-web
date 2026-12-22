@@ -62,7 +62,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="group"
           >
-            <RevesCordLogo size="sm" showFounder />
+            <RevesCordLogo size="sm" />
           </a>
 
           {/* Desktop nav */}

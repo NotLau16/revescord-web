@@ -63,7 +63,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             className="relative z-10 flex flex-col items-center text-center px-6"
             exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.3 } }}
           >
-            <RevesCordLogo size="lg" showFounder animated />
+            <RevesCordLogo size="lg" animated />
 
             {/* Expanding crimson precision beam */}
             <div className="mt-8 w-64 sm:w-80 h-[2px] bg-[#F6F1E9]/10 overflow-hidden rounded-full">

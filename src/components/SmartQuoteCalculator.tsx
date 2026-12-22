@@ -383,7 +383,7 @@ export function SmartQuoteCalculator() {
                 O acercate a hablarlo al Local · Libertad 194
               </a>
               <p className="text-center font-mono text-[10px] text-[#F6F1E9]/50 pt-1">
-                Atención personalizada con César Grillo y su equipo ({BUSINESS.whatsappPrimary})
+                Atención personalizada con nuestro equipo ({BUSINESS.whatsappPrimary})
               </p>
             </div>
           </div>

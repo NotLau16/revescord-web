@@ -1,6 +1,5 @@
 export const BUSINESS = {
   name: 'RevesCord',
-  founder: 'de César Grillo',
   tagline: 'La marca del parquet en Córdoba',
   yearsExperience: 41,
   foundedYear: 1985,

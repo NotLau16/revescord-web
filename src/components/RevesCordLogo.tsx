@@ -2,25 +2,22 @@ import { motion } from 'framer-motion';
 
 interface RevesCordLogoProps {
   variant?: 'dark' | 'light';
-  showFounder?: boolean;
   size?: 'sm' | 'md' | 'lg';
   animated?: boolean;
 }
 
 export function RevesCordLogo({
   variant = 'dark',
-  showFounder = false,
   size = 'md',
   animated = false,
 }: RevesCordLogoProps) {
   const sizes = {
-    sm: { icon: 34, title: 'text-xl', sub: 'text-[10px]' },
-    md: { icon: 42, title: 'text-2xl', sub: 'text-[11px]' },
-    lg: { icon: 64, title: 'text-4xl sm:text-5xl', sub: 'text-xs sm:text-sm' },
+    sm: { icon: 34, title: 'text-xl' },
+    md: { icon: 42, title: 'text-2xl' },
+    lg: { icon: 64, title: 'text-4xl sm:text-5xl' },
   }[size];
 
   const cordColor = variant === 'dark' ? 'text-[#F6F1E9]' : 'text-[#1A1410]';
-  const founderColor = variant === 'dark' ? 'text-[#C99B63]/90' : 'text-[#6A5D52]';
 
   return (
     <div className="inline-flex items-center gap-3 select-none">
@@ -59,11 +56,6 @@ export function RevesCordLogo({
           <span className="text-[#C8332B]">Reves</span>
           <span className={cordColor}>Cord</span>
         </div>
-        {showFounder && (
-          <span className={`font-mono tracking-[0.16em] uppercase mt-1 ${sizes.sub} ${founderColor}`}>
-            de César Grillo
-          </span>
-        )}
       </div>
     </div>
   );

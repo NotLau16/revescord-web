@@ -9,7 +9,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
         <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-[#F6F1E9]/10">
           <div className="md:col-span-5">
-            <RevesCordLogo size="md" showFounder />
+            <RevesCordLogo size="md" />
             <p className="mt-4 text-sm text-[#F6F1E9]/65 max-w-sm leading-relaxed">
               {BUSINESS.tagline}. Más de {BUSINESS.yearsExperience} años de oficio en venta,
               colocación y restauración de pisos de madera, vinílicos SPC, flotantes e insumos
@@ -88,7 +88,7 @@ export function Footer() {
 
         <div className="pt-8 pb-16 sm:pb-6 sm:pr-40 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#F6F1E9]/45">
           <div>
-            © {new Date().getFullYear()} RevesCord de César Grillo · Córdoba, Argentina. Todos los
+            © {new Date().getFullYear()} RevesCord · Córdoba, Argentina. Todos los
             derechos reservados.
           </div>
           <div>Distribuidor Oficial KEKOL · Libertad 194, X5000FGD</div>

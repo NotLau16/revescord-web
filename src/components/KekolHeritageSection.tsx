@@ -58,7 +58,7 @@ export function KekolHeritageSection() {
             {
               num: <AnimatedStat value={41} prefix="+" />,
               label: 'Años de trayectoria',
-              sub: 'Liderados por César Grillo en Córdoba',
+              sub: 'Experiencia en pisos en Córdoba',
             },
             {
               num: <AnimatedStat value={0} suffix="%" />,
