@@ -26,6 +26,7 @@ export function Footer() {
               Navegación
             </div>
             {[
+              { href: '#coleccion-3d', label: 'Escenario Interactivo 3D' },
               { href: '#sin-polvillo', label: 'Pulido Sin Polvillo' },
               { href: '#catalogo', label: 'Catálogo de Pisos' },
               { href: '#acabados', label: 'Simulador de Acabados' },

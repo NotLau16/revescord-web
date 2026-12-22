@@ -4,9 +4,11 @@ import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarqueeBand } from './components/MarqueeBand';
+import { ImmersiveStage3D } from './components/ImmersiveStage3D';
 import { BeforeAfterDustFree } from './components/BeforeAfterDustFree';
 import { CatalogSection } from './components/CatalogSection';
 import { FinishSimulator } from './components/FinishSimulator';
+import { CinematicCraftBanner } from './components/CinematicCraftBanner';
 import { KekolHeritageSection } from './components/KekolHeritageSection';
 import { SmartQuoteCalculator } from './components/SmartQuoteCalculator';
 import { ReviewsSection } from './components/ReviewsSection';
@@ -28,10 +30,12 @@ export function App() {
         <Navbar />
         <main>
           <Hero />
+          <ImmersiveStage3D />
           <MarqueeBand />
           <BeforeAfterDustFree />
           <CatalogSection />
           <FinishSimulator />
+          <CinematicCraftBanner />
           <KekolHeritageSection />
           <SmartQuoteCalculator />
           <ReviewsSection />

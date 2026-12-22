@@ -5,12 +5,13 @@ import { RevesCordLogo } from './RevesCordLogo';
 import { BUSINESS, buildWhatsAppLink, getCordobaOpenStatus } from '../data/revescord';
 
 const NAV_LINKS = [
+  { href: '#coleccion-3d', label: 'Escenario 3D' },
   { href: '#sin-polvillo', label: 'Sin Polvillo' },
   { href: '#catalogo', label: 'Catálogo' },
   { href: '#acabados', label: 'Acabados' },
   { href: '#kekol', label: 'Oficial Kekol' },
-  { href: '#asesor', label: 'Asesor de Obra' },
-  { href: '#showroom', label: 'Local Libertad 194' },
+  { href: '#asesor', label: 'Asesoría' },
+  { href: '#showroom', label: 'Libertad 194' },
 ];
 
 export function Navbar() {
@@ -60,18 +61,18 @@ export function Navbar() {
             href="#inicio"
             aria-label="RevesCord Inicio"
             onClick={() => setMobileOpen(false)}
-            className="group"
+            className="group shrink-0"
           >
             <RevesCordLogo size="sm" />
           </a>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1 rounded-full border border-[#F6F1E9]/10 bg-[#17120E]/65 px-2 py-1.5 backdrop-blur-md">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full border border-[#F6F1E9]/10 bg-[#17120E]/65 px-2 py-1.5 backdrop-blur-md">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide text-[#F6F1E9]/78 hover:text-[#F6F1E9] hover:bg-[#F6F1E9]/8 transition-all"
+                className="whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11.5px] xl:text-xs font-medium tracking-wide text-[#F6F1E9]/78 hover:text-[#F6F1E9] hover:bg-[#F6F1E9]/8 transition-all"
               >
                 {link.label}
               </a>
@@ -79,10 +80,10 @@ export function Navbar() {
           </nav>
 
           {/* Right actions */}
-          <div className="hidden md:flex items-center gap-3">
-            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#F6F1E9]/10 bg-[#17120E]/70 text-[11px] font-mono text-[#F6F1E9]/75">
+          <div className="hidden md:flex items-center gap-3 shrink-0">
+            <div className="hidden 2xl:flex items-center gap-2 whitespace-nowrap px-3 py-1.5 rounded-full border border-[#F6F1E9]/10 bg-[#17120E]/70 text-[11px] font-mono text-[#F6F1E9]/75">
               <span
-                className={`h-2 w-2 rounded-full ${
+                className={`h-2 w-2 shrink-0 rounded-full ${
                   status.isOpen ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-[#C99B63]'
                 }`}
               />
@@ -95,10 +96,10 @@ export function Navbar() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#F6F1E9] shadow-[0_8px_24px_rgba(200,51,43,0.35)] transition-all hover:-translate-y-0.5"
+              className="group whitespace-nowrap shrink-0 inline-flex items-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-4 xl:px-5 py-2.5 text-xs font-semibold tracking-wide text-[#F6F1E9] shadow-[0_8px_24px_rgba(200,51,43,0.35)] transition-all hover:-translate-y-0.5"
             >
               <span>Consultá por WhatsApp</span>
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
 

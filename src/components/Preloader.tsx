@@ -12,7 +12,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 1150;
+    const duration = 1200;
     let rafId = 0;
 
     const tick = (now: number) => {
@@ -27,8 +27,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
 
     const timer = window.setTimeout(() => {
       setVisible(false);
-      window.setTimeout(onComplete, 650);
-    }, 1450);
+      window.setTimeout(onComplete, 680);
+    }, 1500);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -40,47 +40,65 @@ export function Preloader({ onComplete }: PreloaderProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#0E0B09]"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#090706]"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1], delay: 0.15 } }}
+          exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1], delay: 0.15 } }}
         >
-          {/* Split architectural parquet curtains */}
+          {/* Split architectural curtains */}
           <motion.div
-            className="absolute inset-x-0 top-0 h-1/2 bg-[#0E0B09] border-b border-[#C99B63]/15"
+            className="absolute inset-x-0 top-0 h-1/2 bg-[#090706] border-b border-[#C99B63]/15"
             exit={{ y: '-100%' }}
-            transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.76, ease: [0.76, 0, 0.24, 1] }}
           />
           <motion.div
-            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#0E0B09] border-t border-[#C99B63]/15"
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#090706] border-t border-[#C99B63]/15"
             exit={{ y: '100%' }}
-            transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.76, ease: [0.76, 0, 0.24, 1] }}
           />
 
-          {/* Subtle blueprint background */}
-          <div className="pointer-events-none absolute inset-0 architectural-grid opacity-60" />
+          {/* ETERNA-inspired rotating geometric halo ring */}
+          <motion.svg
+            viewBox="0 0 320 320"
+            fill="none"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+            className="pointer-events-none absolute w-[290px] sm:w-[360px] opacity-30"
+          >
+            <circle cx="160" cy="160" r="145" stroke="#C99B63" strokeWidth="0.75" strokeDasharray="3 7" />
+            <circle cx="160" cy="160" r="118" stroke="#C8332B" strokeWidth="0.85" strokeOpacity="0.6" />
+            <rect
+              x="60"
+              y="60"
+              width="200"
+              height="200"
+              stroke="#C99B63"
+              strokeWidth="0.6"
+              strokeOpacity="0.45"
+              transform="rotate(45 160 160)"
+            />
+          </motion.svg>
 
           <motion.div
             className="relative z-10 flex flex-col items-center text-center px-6"
-            exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.3 } }}
+            exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.32 } }}
           >
             <RevesCordLogo size="lg" animated />
 
-            {/* Expanding crimson precision beam */}
             <div className="mt-8 w-64 sm:w-80 h-[2px] bg-[#F6F1E9]/10 overflow-hidden rounded-full">
               <motion.div
                 className="h-full bg-gradient-to-r from-[#C8332B] via-[#E0443B] to-[#C99B63]"
                 initial={{ scaleX: 0, transformOrigin: '0% 50%' }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
               />
             </div>
 
-            <div className="mt-4 flex items-center gap-4 font-mono text-xs tracking-[0.22em] text-[#C99B63]/85 uppercase">
-              <span>CÓRDOBA</span>
+            <div className="mt-4 flex items-center gap-4 text-xs tracking-[0.18em] text-[#C99B63]/90 uppercase font-medium">
+              <span>Córdoba</span>
               <span className="h-1 w-1 rounded-full bg-[#C8332B]" />
               <span className="tabular-nums text-[#F6F1E9] font-semibold">{year}</span>
               <span className="h-1 w-1 rounded-full bg-[#C8332B]" />
-              <span>+41 AÑOS</span>
+              <span>La Marca del Parquet</span>
             </div>
 
             <button
@@ -89,7 +107,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
                 setVisible(false);
                 onComplete();
               }}
-              className="mt-8 text-[11px] font-mono uppercase tracking-[0.2em] text-[#F6F1E9]/40 hover:text-[#F6F1E9]/85 transition-colors cursor-pointer"
+              className="mt-8 text-[11px] uppercase tracking-[0.18em] text-[#F6F1E9]/45 hover:text-[#F6F1E9]/90 transition-colors cursor-pointer"
             >
               Ingresar →
             </button>
