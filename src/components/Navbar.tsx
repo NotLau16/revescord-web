@@ -56,7 +56,7 @@ export function Navbar() {
               : 'py-5 bg-gradient-to-b from-[#0E0B09]/85 via-[#0E0B09]/40 to-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 flex items-center justify-between gap-6">
           <a
             href="#inicio"
             aria-label="RevesCord Inicio"
@@ -72,7 +72,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11.5px] xl:text-xs font-medium tracking-wide text-[#F6F1E9]/78 hover:text-[#F6F1E9] hover:bg-[#F6F1E9]/8 transition-all"
+                className="whitespace-nowrap px-3 xl:px-3.5 py-1.5 rounded-full text-[11.5px] xl:text-xs font-medium tracking-wide text-[#F6F1E9]/78 hover:text-[#F6F1E9] hover:bg-[#F6F1E9]/8 transition-all"
               >
                 {link.label}
               </a>
@@ -81,22 +81,13 @@ export function Navbar() {
 
           {/* Right actions */}
           <div className="hidden md:flex items-center gap-3 shrink-0">
-            <div className="hidden 2xl:flex items-center gap-2 whitespace-nowrap px-3 py-1.5 rounded-full border border-[#F6F1E9]/10 bg-[#17120E]/70 text-[11px] font-mono text-[#F6F1E9]/75">
-              <span
-                className={`h-2 w-2 shrink-0 rounded-full ${
-                  status.isOpen ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-[#C99B63]'
-                }`}
-              />
-              <span>{status.label}</span>
-            </div>
-
             <a
               href={buildWhatsAppLink(
                 'Hola RevesCord! Estuve viendo su web y quiero hacer una consulta directa con ustedes.'
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="group whitespace-nowrap shrink-0 inline-flex items-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-4 xl:px-5 py-2.5 text-xs font-semibold tracking-wide text-[#F6F1E9] shadow-[0_8px_24px_rgba(200,51,43,0.35)] transition-all hover:-translate-y-0.5"
+              className="group whitespace-nowrap shrink-0 inline-flex items-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#F6F1E9] shadow-[0_8px_24px_rgba(200,51,43,0.35)] transition-all hover:-translate-y-0.5"
             >
               <span>Consultá por WhatsApp</span>
               <ArrowUpRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

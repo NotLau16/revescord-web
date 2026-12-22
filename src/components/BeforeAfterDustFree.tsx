@@ -128,19 +128,21 @@ export function BeforeAfterDustFree() {
                 <div className="absolute inset-0 bg-[#1A1410]/12" />
               </div>
 
-              {/* Labels (z-30 & smart fade when divider approaches) */}
+              {/* Labels (compact on mobile so they NEVER overlap, full editorial text on desktop) */}
               <div
-                className="pointer-events-none absolute top-4 left-4 z-30 rounded-full bg-[#1A1410]/85 backdrop-blur-md px-3.5 py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#F6F1E9] border border-[#F6F1E9]/15 transition-opacity duration-200"
-                style={{ opacity: sliderPos > 24 ? 1 : 0 }}
+                className="pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-4 z-30 whitespace-nowrap rounded-full bg-[#1A1410]/85 backdrop-blur-md px-3 py-1 sm:px-3.5 sm:py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#F6F1E9] border border-[#F6F1E9]/15 transition-opacity duration-200"
+                style={{ opacity: sliderPos > 22 ? 1 : 0 }}
               >
-                Antes · Desgastado
+                <span className="sm:hidden">Antes</span>
+                <span className="hidden sm:inline">Antes · Desgastado</span>
               </div>
               <div
-                className="pointer-events-none absolute top-4 right-4 z-30 rounded-full bg-[#C8332B]/92 backdrop-blur-md px-3.5 py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#F6F1E9] shadow-lg flex items-center gap-1.5 transition-opacity duration-200"
-                style={{ opacity: sliderPos < 76 ? 1 : 0 }}
+                className="pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 z-30 whitespace-nowrap rounded-full bg-[#C8332B]/92 backdrop-blur-md px-3 py-1 sm:px-3.5 sm:py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#F6F1E9] shadow-lg flex items-center gap-1.5 transition-opacity duration-200"
+                style={{ opacity: sliderPos < 78 ? 1 : 0 }}
               >
-                <Sparkles className="w-3 h-3" />
-                Después · Hidrolaqueado
+                <Sparkles className="w-3 h-3 shrink-0" />
+                <span className="sm:hidden">Después</span>
+                <span className="hidden sm:inline">Después · Hidrolaqueado</span>
               </div>
 
               {/* Animated Divider Line & Handle */}
@@ -228,8 +230,9 @@ export function BeforeAfterDustFree() {
 
               {/* Bottom Drag Hint (z-30 so divider never cuts through text) */}
               <div className="pointer-events-none absolute bottom-4 inset-x-4 z-30 flex items-center justify-between">
-                <span className="rounded-full bg-[#0E0B09]/72 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-mono text-[#F6F1E9]/90">
-                  Deslizá para comparar la transformación
+                <span className="rounded-full bg-[#0E0B09]/72 backdrop-blur-md px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-[11px] font-mono text-[#F6F1E9]/90 whitespace-nowrap">
+                  <span className="sm:hidden">Deslizá para comparar</span>
+                  <span className="hidden sm:inline">Deslizá para comparar la transformación</span>
                 </span>
                 <span className="hidden sm:inline-block rounded-full bg-[#0E0B09]/72 backdrop-blur-md px-3 py-1.5 text-[11px] font-mono text-[#E2C193] tabular-nums">
                   {Math.round(sliderPos)}% / {Math.round(100 - sliderPos)}%
