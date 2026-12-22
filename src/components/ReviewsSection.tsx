@@ -1,13 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star } from 'lucide-react';
 import { BUSINESS, REVIEWS } from '../data/revescord';
 
+const AUTO_ADVANCE_MS = 4000;
+
 export function ReviewsSection() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   const prev = () => setActive((i) => (i - 1 + REVIEWS.length) % REVIEWS.length);
   const next = () => setActive((i) => (i + 1) % REVIEWS.length);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActive((i) => (i + 1) % REVIEWS.length);
+    }, AUTO_ADVANCE_MS);
+    return () => clearInterval(timer);
+  }, [active, paused]);
 
   return (
     <section
@@ -55,99 +66,91 @@ export function ReviewsSection() {
           </a>
         </div>
 
-        {/* Featured Animated Spotlight Review + Grid */}
-        <div className="grid lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-7 rounded-3xl bg-[#140F0C] text-[#F6F1E9] p-8 sm:p-11 flex flex-col justify-between relative overflow-hidden shadow-[0_24px_70px_rgba(26,20,16,0.2)]">
-            <Quote className="w-12 h-12 text-[#C8332B]/40 mb-6" />
-
-            <div className="min-h-[168px] flex items-center">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active}
-                  initial={{ opacity: 0, x: 24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -24 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <p className="font-serif text-xl sm:text-2xl lg:text-[1.68rem] leading-relaxed text-[#F6F1E9]">
-                    “{REVIEWS[active].quote}”
-                  </p>
-                  <div className="mt-6 flex items-center justify-between">
-                    <div>
-                      <div className="font-semibold text-base text-[#E2C193]">
-                        {REVIEWS[active].author}
-                      </div>
-                      <div className="font-mono text-[11px] text-[#F6F1E9]/55">
-                        {REVIEWS[active].source}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-0.5">
-                      {[...Array(REVIEWS[active].rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 text-[#C99B63] fill-[#C99B63]" />
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-[#F6F1E9]/10 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                {REVIEWS.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setActive(idx)}
-                    aria-label={`Ver reseña ${idx + 1}`}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      active === idx ? 'w-8 bg-[#C8332B]' : 'w-2 bg-[#F6F1E9]/25 hover:bg-[#F6F1E9]/50'
-                    }`}
-                  />
-                ))}
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={prev}
-                  aria-label="Reseña anterior"
-                  className="w-10 h-10 rounded-full border border-[#F6F1E9]/18 hover:bg-[#C8332B] hover:border-[#C8332B] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={next}
-                  aria-label="Siguiente reseña"
-                  className="w-10 h-10 rounded-full border border-[#F6F1E9]/18 hover:bg-[#C8332B] hover:border-[#C8332B] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+        {/* Centered Auto-Advancing Featured Review Card (every 4 seconds) */}
+        <div
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="max-w-4xl mx-auto rounded-3xl bg-[#140F0C] text-[#F6F1E9] p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden shadow-[0_28px_80px_rgba(26,20,16,0.22)]"
+        >
+          {/* Thin animated 4-second progress bar */}
+          <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#F6F1E9]/10 overflow-hidden">
+            {!paused && (
+              <motion.div
+                key={`progress-${active}`}
+                className="h-full bg-gradient-to-r from-[#C8332B] to-[#E2C193] origin-left"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: AUTO_ADVANCE_MS / 1000, ease: 'linear' }}
+              />
+            )}
           </div>
 
-          {/* Side Stack of Real Testimonials */}
-          <div className="lg:col-span-5 flex flex-col gap-3.5 justify-between">
-            {REVIEWS.map((rev, idx) => (
-              <button
-                key={rev.author}
-                type="button"
-                onClick={() => setActive(idx)}
-                className={`text-left rounded-2xl p-4 border transition-all cursor-pointer ${
-                  active === idx
-                    ? 'bg-[#EBE3D6] border-[#C8332B] shadow-md'
-                    : 'bg-white/60 border-[#1A1410]/10 hover:bg-[#EBE3D6]/70'
-                }`}
+          <Quote className="w-12 h-12 text-[#C8332B]/40 mb-6" />
+
+          <div className="min-h-[168px] flex items-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                className="w-full"
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-sm text-[#1A1410]">{rev.author}</span>
-                  <span className="font-mono text-[10px] text-[#C8332B]">★★★★★</span>
-                </div>
-                <p className="mt-1 text-xs text-[#52463C] line-clamp-2 leading-relaxed">
-                  “{rev.quote}”
+                <p className="font-serif text-xl sm:text-2xl lg:text-[1.82rem] leading-relaxed text-[#F6F1E9]">
+                  “{REVIEWS[active].quote}”
                 </p>
+                <div className="mt-7 flex items-center justify-between gap-4">
+                  <div>
+                    <div className="font-semibold text-base sm:text-lg text-[#E2C193]">
+                      {REVIEWS[active].author}
+                    </div>
+                    <div className="font-mono text-xs text-[#F6F1E9]/55">
+                      {REVIEWS[active].source}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-0.5 shrink-0">
+                    {[...Array(REVIEWS[active].rating)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 text-[#C99B63] fill-[#C99B63]" />
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-9 pt-6 border-t border-[#F6F1E9]/10 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              {REVIEWS.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActive(idx)}
+                  aria-label={`Ver reseña ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    active === idx ? 'w-8 bg-[#C8332B]' : 'w-2 bg-[#F6F1E9]/25 hover:bg-[#F6F1E9]/50'
+                  }`}
+                />
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Reseña anterior"
+                className="w-10 h-10 rounded-full border border-[#F6F1E9]/18 hover:bg-[#C8332B] hover:border-[#C8332B] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
               </button>
-            ))}
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Siguiente reseña"
+                className="w-10 h-10 rounded-full border border-[#F6F1E9]/18 hover:bg-[#C8332B] hover:border-[#C8332B] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
