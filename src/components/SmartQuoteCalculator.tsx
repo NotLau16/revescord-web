@@ -1,13 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  ArrowUpRight,
-  CalendarClock,
-  Check,
-  ChevronDown,
-  MapPin,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, MapPin, MessageCircle } from 'lucide-react';
 import { BUSINESS, buildWhatsAppLink } from '../data/revescord';
 
 interface LuxurySelectProps {
@@ -41,7 +34,7 @@ function LuxurySelect({ label, value, options, onChange }: LuxurySelectProps) {
 
   return (
     <div ref={containerRef} className="relative">
-      <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#C99B63] mb-2.5">
+      <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63] mb-2.5">
         {label}
       </span>
 
@@ -110,14 +103,14 @@ const SERVICES = [
     id: 'pulido-hidro',
     label: 'Pulido Sin Polvillo + Hidrolaqueado',
     daysPer40m2: 2,
-    system: 'Pulido aspiración integrada + Hidrolaca Kekol (Mate o Satinada)',
+    system: 'Pulido con aspiración integrada + Hidrolaca Kekol (mate o satinada)',
     badge: 'Sin polvo · Sin olor',
   },
   {
     id: 'pulido-plast',
     label: 'Pulido Sin Polvillo + Plastificado',
     daysPer40m2: 2.5,
-    system: 'Pulido aspiración integrada + Laca Poliuretánica Kekol',
+    system: 'Pulido con aspiración integrada + Laca Poliuretánica Kekol',
     badge: 'Máxima dureza',
   },
   {
@@ -138,7 +131,7 @@ const SERVICES = [
     id: 'parquet-nuevo',
     label: 'Venta y Colocación Parquet / Entablonado',
     daysPer40m2: 4,
-    system: 'Madera estacionada + Adhesivo Kekol + Pulido y acabado final',
+    system: 'Madera estacionada + Adhesivo Kekol + pulido y acabado final',
     badge: 'Madera maciza',
   },
 ];
@@ -159,6 +152,14 @@ const ZONES = [
   'Villa Allende / Sierras Chicas / Interior',
 ];
 
+function getAreaEquivalence(m2: number): string {
+  if (m2 <= 25) return '1 ambiente (dormitorio, estudio o escritorio)';
+  if (m2 <= 55) return 'Departamento chico o 2 ambientes';
+  if (m2 <= 90) return 'Departamento amplio o planta baja';
+  if (m2 <= 145) return 'Casa mediana (4 a 5 ambientes)';
+  return 'Casa amplia, local comercial u obra';
+}
+
 export function SmartQuoteCalculator() {
   const [serviceId, setServiceId] = useState(SERVICES[0].id);
   const [m2, setM2] = useState(42);
@@ -170,15 +171,22 @@ export function SmartQuoteCalculator() {
   const estimate = useMemo(() => {
     const rawDays = Math.max(1, Math.ceil((m2 / 40) * selectedService.daysPer40m2));
     const maxDays = rawDays + 1;
-    const approxSideA = Math.sqrt(m2 * 1.35).toFixed(1);
-    const approxSideB = (m2 / Number(approxSideA)).toFixed(1);
-    return { rawDays, maxDays, approxSideA, approxSideB };
+    const approxSideA = Math.sqrt(m2 * 1.35);
+    const approxSideB = m2 / approxSideA;
+    const equivalence = getAreaEquivalence(m2);
+    return {
+      rawDays,
+      maxDays,
+      approxSideA: approxSideA.toFixed(1).replace('.', ','),
+      approxSideB: approxSideB.toFixed(1).replace('.', ','),
+      equivalence,
+    };
   }, [m2, selectedService]);
 
   const whatsappMessage = `Hola RevesCord! Estuve viendo su web y quiero hacer una consulta directa sobre mi proyecto:
-• Trabajo a realizar: ${selectedService.label}
-• Superficie aprox.: ${m2} m²
-• Superficie actual: ${surface}
+• Trabajo: ${selectedService.label}
+• Superficie aprox.: ${m2} m² (${estimate.equivalence})
+• Base actual: ${surface}
 • Zona: ${zone}
 ¿Cuándo podemos conversarlo por acá o acercarme al local de Libertad 194?`;
 
@@ -196,37 +204,40 @@ export function SmartQuoteCalculator() {
             Contanos sobre tu piso y{' '}
             <span className="italic font-light text-[#E2C193]">hablalo directo con nosotros.</span>
           </h2>
-          <p className="mt-4 text-base text-[#F6F1E9]/72">
-            Cada madera y cada ambiente necesita una evaluación real. Armá los datos de tu obra en
-            segundos para enviárnoslos directo por WhatsApp, o acercate personalmente a nuestro
-            showroom en <strong className="text-[#F6F1E9]">Libertad 194</strong>.
+          <p className="mt-4 text-base text-[#F6F1E9]/74 leading-relaxed">
+            Elegí los datos aproximados de tu obra y envianos la consulta ya ordenada por WhatsApp,
+            o acercate personalmente a nuestro local en{' '}
+            <strong className="text-[#F6F1E9]">Libertad 194</strong>.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Interactive Configurator Controls */}
+          {/* Left: Clean Symmetrical Selector Controls */}
           <div className="lg:col-span-7 rounded-3xl border border-[#F6F1E9]/12 bg-[#0E0B09]/92 p-6 sm:p-8 space-y-7">
-            {/* Step 1: Service */}
+            {/* Work Type (5 items cleanly balanced: 2x2 + 1 full-width) */}
             <div>
-              <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#C99B63] mb-3">
-                01 · ¿Qué trabajo necesitás realizar?
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63] mb-3">
+                ¿Qué trabajo necesitás realizar?
               </span>
               <div className="grid sm:grid-cols-2 gap-2.5">
-                {SERVICES.map((srv) => {
+                {SERVICES.map((srv, idx) => {
                   const active = srv.id === serviceId;
+                  const isLastOdd = idx === SERVICES.length - 1;
                   return (
                     <button
                       key={srv.id}
                       type="button"
                       onClick={() => setServiceId(srv.id)}
                       className={`text-left rounded-2xl p-4 border transition-all cursor-pointer ${
+                        isLastOdd ? 'sm:col-span-2' : ''
+                      } ${
                         active
                           ? 'bg-[#C8332B]/18 border-[#C8332B] text-[#F6F1E9] shadow-[0_0_24px_rgba(200,51,43,0.2)]'
-                          : 'bg-[#17120E]/70 border-[#F6F1E9]/10 text-[#F6F1E9]/72 hover:border-[#C99B63]/40'
+                          : 'bg-[#17120E]/70 border-[#F6F1E9]/10 text-[#F6F1E9]/76 hover:border-[#C99B63]/40'
                       }`}
                     >
                       <div className="text-sm font-semibold leading-snug">{srv.label}</div>
-                      <div className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-[#E2C193]">
+                      <div className="mt-1.5 text-[11px] uppercase tracking-wider text-[#E2C193]">
                         {srv.badge}
                       </div>
                     </button>
@@ -235,18 +246,18 @@ export function SmartQuoteCalculator() {
               </div>
             </div>
 
-            {/* Step 2: m² Slider */}
+            {/* Area Slider */}
             <div>
-              <div className="flex items-end justify-between mb-3">
+              <div className="flex items-end justify-between gap-4 mb-3">
                 <label
                   htmlFor="m2-slider"
-                  className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C99B63]"
+                  className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63]"
                 >
-                  02 · Superficie aproximada a intervenir
+                  Superficie aproximada
                 </label>
-                <div className="font-serif text-3xl sm:text-4xl text-[#F6F1E9] tabular-nums">
+                <div className="font-serif text-3xl sm:text-4xl text-[#F6F1E9] tabular-nums leading-none">
                   {m2}{' '}
-                  <span className="font-mono text-sm text-[#C8332B] font-semibold">m²</span>
+                  <span className="font-sans text-sm text-[#C8332B] font-semibold">m²</span>
                 </div>
               </div>
 
@@ -261,24 +272,24 @@ export function SmartQuoteCalculator() {
                 className="w-full reves-range"
               />
 
-              <div className="mt-2 flex justify-between font-mono text-[10px] text-[#F6F1E9]/45">
-                <span>10 m² (1 ambiente)</span>
-                <span>60 m² (Depto)</span>
-                <span>140 m² (Casa)</span>
-                <span>220 m² (Obra)</span>
+              <div className="mt-2.5 flex justify-between text-[11px] text-[#F6F1E9]/50">
+                <span>10 m²</span>
+                <span>60 m²</span>
+                <span>140 m²</span>
+                <span>220 m²</span>
               </div>
             </div>
 
-            {/* Step 3 & 4: Custom Animated Luxury Dropdowns */}
+            {/* Base + Zone */}
             <div className="grid sm:grid-cols-2 gap-5">
               <LuxurySelect
-                label="03 · Estado / Base actual"
+                label="Estado / Base actual"
                 value={surface}
                 options={SURFACES}
                 onChange={setSurface}
               />
               <LuxurySelect
-                label="04 · Zona en Córdoba"
+                label="Zona en Córdoba"
                 value={zone}
                 options={ZONES}
                 onChange={setZone}
@@ -286,85 +297,75 @@ export function SmartQuoteCalculator() {
             </div>
           </div>
 
-          {/* Right: Live Animated Architectural Floorplan Blueprint + Summary */}
+          {/* Right: Crystal-Clear WhatsApp Summary Card (anyone understands it in 1 second) */}
           <div className="lg:col-span-5 rounded-3xl border border-[#C99B63]/35 bg-gradient-to-b from-[#1B1410] to-[#0E0B09] p-6 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
-            <div className="flex items-center justify-between mb-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C99B63]">
-                Plano Estimativo de Obra
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#E2C193] tabular-nums">
-                <Sparkles className="w-3 h-3 text-[#C8332B]" />~{estimate.approxSideA}m ×{' '}
-                {estimate.approxSideB}m
-              </span>
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63] mb-5">
+              <MessageCircle className="w-4 h-4 text-[#C8332B]" />
+              Resumen listo para enviar
             </div>
 
-            {/* Dynamic Animated SVG Floorplan Plank Grid */}
-            <div className="rounded-2xl border border-[#F6F1E9]/10 bg-[#0E0B09] p-4 mb-6">
-              <div className="grid grid-cols-6 gap-1.5 min-h-[126px] items-stretch">
-                {Array.from({ length: 24 }).map((_, idx) => {
-                  const activePlanks = Math.max(3, Math.round((m2 / 220) * 24));
-                  const isFilled = idx < activePlanks;
-                  return (
-                    <motion.div
-                      key={idx}
-                      animate={{
-                        opacity: isFilled ? 1 : 0.16,
-                        scale: isFilled ? 1 : 0.92,
-                        backgroundColor: isFilled
-                          ? idx % 3 === 0
-                            ? '#8E5F38'
-                            : idx % 2 === 0
-                            ? '#6D4728'
-                            : '#A67449'
-                          : '#261D17',
-                      }}
-                      transition={{ duration: 0.25, delay: (idx % 6) * 0.015 }}
-                      className="rounded-sm border border-[#F6F1E9]/10 min-h-[24px]"
-                    />
-                  );
-                })}
+            {/* Clear Human-Readable Surface Callout */}
+            <div className="rounded-2xl border border-[#F6F1E9]/10 bg-[#0E0B09] p-5 mb-6">
+              <div className="flex items-baseline justify-between gap-3">
+                <div className="font-serif text-4xl sm:text-5xl text-[#F6F1E9] tabular-nums leading-none">
+                  {m2} <span className="text-xl text-[#E2C193] font-sans font-semibold">m²</span>
+                </div>
+                <span className="text-xs text-[#F6F1E9]/55 whitespace-nowrap tabular-nums">
+                  Ref. {estimate.approxSideA} m × {estimate.approxSideB} m
+                </span>
               </div>
-              <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#F6F1E9]/55">
-                <span>Escala dinámica · {m2} m²</span>
-                <span className="text-[#C99B63]">Modulación RevesCord</span>
+              <div className="mt-3 pt-3 border-t border-[#F6F1E9]/8 text-sm text-[#E2C193] font-medium">
+                {estimate.equivalence}
               </div>
             </div>
 
-            {/* Summary Specs */}
-            <div className="space-y-3.5 text-sm">
-              <div className="flex items-start gap-3">
+            {/* Exact Details the Owner Will Receive */}
+            <dl className="space-y-3.5 text-sm">
+              <div className="pb-3 border-b border-[#F6F1E9]/8">
+                <dt className="text-[11px] uppercase tracking-wider text-[#F6F1E9]/50">
+                  Trabajo elegido
+                </dt>
+                <dd className="mt-0.5 text-[#F6F1E9] font-medium">{selectedService.label}</dd>
+              </div>
+
+              <div className="pb-3 border-b border-[#F6F1E9]/8">
+                <dt className="text-[11px] uppercase tracking-wider text-[#F6F1E9]/50">
+                  Tratamiento sugerido
+                </dt>
+                <dd className="mt-0.5 text-[#F6F1E9]/90">{selectedService.system}</dd>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 pb-3 border-b border-[#F6F1E9]/8">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-[#F6F1E9]/50">
-                    Sistema Recomendado
-                  </div>
-                  <div className="text-[#F6F1E9] font-medium">{selectedService.system}</div>
+                  <dt className="text-[11px] uppercase tracking-wider text-[#F6F1E9]/50">
+                    Base actual
+                  </dt>
+                  <dd className="mt-0.5 text-xs sm:text-sm text-[#F6F1E9] font-medium leading-snug">
+                    {surface}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] uppercase tracking-wider text-[#F6F1E9]/50">Zona</dt>
+                  <dd className="mt-0.5 text-xs sm:text-sm text-[#F6F1E9] font-medium leading-snug">
+                    {zone}
+                  </dd>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <CalendarClock className="w-4 h-4 text-[#C99B63] shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-[#F6F1E9]/50">
-                    Tiempo Estimado de Obra
-                  </div>
-                  <div className="text-[#F6F1E9] font-medium">
-                    {estimate.rawDays} a {estimate.maxDays} días hábiles{' '}
-                    <span className="text-xs text-[#F6F1E9]/55">(sujeto a diagnóstico)</span>
-                  </div>
-                </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wider text-[#F6F1E9]/50">
+                  Tiempo estimado de obra
+                </dt>
+                <dd className="mt-0.5 text-[#F6F1E9] font-medium">
+                  {estimate.rawDays} a {estimate.maxDays} días hábiles{' '}
+                  <span className="text-xs font-normal text-[#F6F1E9]/55">
+                    (se confirma al ver el piso)
+                  </span>
+                </dd>
               </div>
+            </dl>
 
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#C99B63] shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-[#F6F1E9]/50">
-                    Cobertura
-                  </div>
-                  <div className="text-[#F6F1E9] font-medium">{zone}</div>
-                </div>
-              </div>
-            </div>
-
+            {/* Direct Actions */}
             <div className="mt-7 space-y-2.5">
               <a
                 href={buildWhatsAppLink(whatsappMessage)}
@@ -372,7 +373,7 @@ export function SmartQuoteCalculator() {
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-6 py-4 text-sm font-semibold text-[#F6F1E9] shadow-[0_12px_32px_rgba(200,51,43,0.4)] transition-all hover:-translate-y-0.5"
               >
-                Enviar Consulta Directa por WhatsApp
+                Enviar consulta por WhatsApp
                 <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
@@ -380,10 +381,10 @@ export function SmartQuoteCalculator() {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 hover:border-[#C99B63] bg-[#17120E]/70 px-6 py-3.5 text-xs font-medium text-[#F6F1E9]/88 transition-colors"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#C99B63]" />
-                O acercate a hablarlo al Local · Libertad 194
+                O acercate al Local · Libertad 194
               </a>
-              <p className="text-center font-mono text-[10px] text-[#F6F1E9]/50 pt-1">
-                Atención personalizada con nuestro equipo ({BUSINESS.whatsappPrimary})
+              <p className="text-center text-[11px] text-[#F6F1E9]/50 pt-1">
+                Atención directa sin precios automáticos · {BUSINESS.whatsappPrimary}
               </p>
             </div>
           </div>
