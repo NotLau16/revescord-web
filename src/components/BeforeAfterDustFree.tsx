@@ -196,19 +196,85 @@ export function BeforeAfterDustFree() {
                 </div>
               </div>
 
-              {/* Photorealistic Dust-Free Sander Photo with subtle motion */}
+              {/* Photorealistic Dust-Free Sander Photo with visible cinematic motion graphics */}
               <div className="relative aspect-[16/10] rounded-2xl bg-[#0E0B09] border border-[#F6F1E9]/10 overflow-hidden">
+                {/* Gliding camera pan + zoom across the real photo */}
                 <motion.img
                   src="/images/dust-free-sander.jpg"
                   alt="Pulidora profesional con aspiración ciclónica sin polvillo sobre parquet espiga"
                   className="w-full h-full object-cover"
-                  animate={{ scale: [1.01, 1.06, 1.01] }}
-                  transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+                  animate={{
+                    scale: [1.08, 1.16, 1.08],
+                    x: ['-2.5%', '2.5%', '-2.5%'],
+                  }}
+                  transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0B09]/80 via-transparent to-transparent" />
-                <div className="pointer-events-none absolute inset-x-3.5 bottom-3 flex items-center justify-between text-[11px] font-medium text-[#F6F1E9]/90">
-                  <span>Aspiración ciclónica directa</span>
+
+                {/* Animated polishing sheen beam sweeping continuously across the parquet */}
+                <motion.div
+                  className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-18 bg-gradient-to-r from-transparent via-[#FFE9C2]/32 to-transparent mix-blend-screen"
+                  animate={{ x: ['-120%', '340%'] }}
+                  transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut', repeatDelay: 0.4 }}
+                />
+
+                {/* Fine golden laser inspection line scanning horizontally */}
+                <motion.div
+                  className="pointer-events-none absolute inset-y-0 w-[1.5px] bg-gradient-to-b from-transparent via-[#E2C193]/85 to-transparent shadow-[0_0_16px_rgba(226,193,147,0.85)]"
+                  animate={{ left: ['4%', '96%', '4%'] }}
+                  transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+                />
+
+                {/* Subtle atmospheric captured micro-particles drawn up toward the extractor */}
+                <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                  {[
+                    { left: '28%', delay: 0, dur: 2.2, dx: 14 },
+                    { left: '34%', delay: 0.45, dur: 1.9, dx: 10 },
+                    { left: '41%', delay: 0.9, dur: 2.4, dx: 18 },
+                    { left: '48%', delay: 0.25, dur: 2.0, dx: 6 },
+                    { left: '54%', delay: 1.1, dur: 2.3, dx: -10 },
+                    { left: '61%', delay: 0.65, dur: 2.1, dx: -16 },
+                    { left: '67%', delay: 1.35, dur: 1.85, dx: -12 },
+                  ].map((pt, idx) => (
+                    <motion.span
+                      key={idx}
+                      style={{ left: pt.left, bottom: '18%' }}
+                      className="absolute w-1 h-1 rounded-full bg-[#FFE9C2] shadow-[0_0_8px_rgba(255,233,194,0.9)]"
+                      animate={{
+                        y: [0, -86],
+                        x: [0, pt.dx],
+                        opacity: [0, 0.9, 0],
+                        scale: [0.5, 1.15, 0.3],
+                      }}
+                      transition={{
+                        duration: pt.dur,
+                        repeat: Infinity,
+                        delay: pt.delay,
+                        ease: 'easeOut',
+                      }}
+                    />
+                  ))}
+                </div>
+
+                {/* Readability gradient + animated active extraction progress line */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0B09]/85 via-transparent to-[#0E0B09]/15" />
+                <div className="pointer-events-none absolute inset-x-3.5 bottom-3 flex items-center justify-between text-[11px] font-medium text-[#F6F1E9]/95">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                    </span>
+                    Aspiración ciclónica directa
+                  </span>
                   <span className="text-[#E2C193]">Ambientes protegidos</span>
+                </div>
+
+                {/* Bottom continuous suction airflow shimmer bar */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] bg-[#F6F1E9]/10 overflow-hidden">
+                  <motion.div
+                    className="h-full w-1/2 bg-gradient-to-r from-transparent via-[#C8332B] to-[#E2C193]"
+                    animate={{ x: ['-100%', '220%'] }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
+                  />
                 </div>
               </div>
             </motion.div>
