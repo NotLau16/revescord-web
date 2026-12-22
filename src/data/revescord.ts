@@ -228,8 +228,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     subtitle: 'Hidrolacas · Plastificantes · Adhesivos · Cuidado',
     category: 'kekol',
     categoryLabel: 'Distribuidor Oficial',
-    image: '/images/showroom-fachada.jpg',
-    imageClass: 'object-right',
+    image: '/images/stage-3d-kekol.jpg',
     tag: 'Distribuidor Oficial',
     description:
       'Somos distribuidores oficiales de Kekol en Córdoba. Venta al público y a profesionales colocadores de adhesivos poliuretánicos y vinílicos, hidrolacas base agua, lacas poliuretánicas y limpiadores neutros.',

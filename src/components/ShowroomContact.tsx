@@ -75,8 +75,8 @@ export function ShowroomContact() {
               className="relative rounded-3xl overflow-hidden border border-[#F6F1E9]/15 aspect-[16/10] group"
             >
               <img
-                src="/images/showroom-fachada.jpg"
-                alt="Frente del local comercial RevesCord en Libertad 194, Córdoba"
+                src="/images/showroom-interior.jpg"
+                alt="Showroom RevesCord en Libertad 194, Córdoba"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B09] via-[#0E0B09]/25 to-transparent" />
