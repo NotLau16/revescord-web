@@ -1,12 +1,27 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Maximize2, Minimize2 } from 'lucide-react';
 import { FINISH_OPTIONS, buildWhatsAppLink } from '../data/revescord';
 
 export function FinishSimulator() {
   const [selectedIdx, setSelectedIdx] = useState(1);
+  const [expanded, setExpanded] = useState(false);
   const current = FINISH_OPTIONS[selectedIdx];
   const boardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExpanded(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [expanded]);
 
   const mouseX = useMotionValue(50);
   const mouseY = useMotionValue(42);
@@ -38,8 +53,8 @@ export function FinishSimulator() {
             <span className="italic font-light text-[#E2C193]">Probá la luz sobre la madera.</span>
           </h2>
           <p className="mt-4 text-base text-[#F6F1E9]/72 leading-relaxed">
-            Compará cómo cambia el tono y el reflejo de la luz natural según el tratamiento que
-            elijas con insumos oficiales Kekol.
+            Compará cómo cambia el tono y el reflejo de la luz natural según cada terminación con
+            insumos oficiales Kekol. Tocá la imagen para verla en pantalla completa sin texto.
           </p>
         </div>
 
@@ -49,7 +64,17 @@ export function FinishSimulator() {
             <div
               ref={boardRef}
               onPointerMove={handlePointerMove}
-              className="relative aspect-[16/11] rounded-3xl overflow-hidden border border-[#C99B63]/30 shadow-[0_28px_80px_rgba(0,0,0,0.65)] group cursor-crosshair"
+              onClick={() => setExpanded(true)}
+              role="button"
+              tabIndex={0}
+              aria-label={`Ver ${current.name} en pantalla completa sin texto`}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setExpanded(true);
+                }
+              }}
+              className="relative aspect-[16/11] rounded-3xl overflow-hidden border border-[#C99B63]/30 shadow-[0_28px_80px_rgba(0,0,0,0.65)] group cursor-zoom-in"
             >
               {/* Distinct real photography per finish with smooth cross-fade */}
               <AnimatePresence mode="sync">
@@ -97,10 +122,15 @@ export function FinishSimulator() {
                   <div className="text-sm font-semibold text-[#F6F1E9]">{current.kekolMatch}</div>
                 </div>
 
-                <div className="flex items-center gap-2 whitespace-nowrap rounded-full bg-[#0E0B09]/75 backdrop-blur-md px-3.5 py-1.5 font-mono text-[10px] text-[#F6F1E9]/75">
-                  <Sparkles className="w-3 h-3 text-[#C8332B]" />
-                  Mové el cursor sobre la madera
+                <div className="flex items-center gap-2 whitespace-nowrap rounded-full bg-[#0E0B09]/75 backdrop-blur-md px-3.5 py-1.5 font-mono text-[10px] text-[#F6F1E9]/85 group-hover:bg-[#C8332B] transition-colors">
+                  <Maximize2 className="w-3 h-3" />
+                  Clic para ampliar sin texto
                 </div>
+              </div>
+
+              {/* Discreet mobile-only tap-to-expand corner icon */}
+              <div className="pointer-events-none sm:hidden absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0E0B09]/72 backdrop-blur-md border border-[#F6F1E9]/18 flex items-center justify-center text-[#F6F1E9]">
+                <Maximize2 className="w-3.5 h-3.5" />
               </div>
             </div>
 
@@ -225,6 +255,42 @@ export function FinishSimulator() {
           </div>
         </div>
       </div>
+
+      {/* Pure Full-Screen Floor Viewer (ZERO text over the photograph) */}
+      <AnimatePresence>
+        {expanded && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={current.name}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.24 }}
+            onClick={() => setExpanded(false)}
+            className="fixed inset-0 z-[90] bg-[#090706]/96 backdrop-blur-md flex items-center justify-center p-3 sm:p-8 cursor-zoom-out"
+          >
+            <button
+              type="button"
+              onClick={() => setExpanded(false)}
+              aria-label="Minimizar imagen y volver a ver la información"
+              className="fixed top-5 right-5 z-[95] w-11 h-11 rounded-full bg-[#17120E]/90 hover:bg-[#C8332B] border border-[#F6F1E9]/25 text-[#F6F1E9] flex items-center justify-center shadow-2xl transition-colors cursor-pointer"
+            >
+              <Minimize2 className="w-5 h-5" />
+            </button>
+
+            <motion.img
+              src={current.image}
+              alt={current.name}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-full max-h-[88svh] w-auto h-auto object-contain rounded-2xl shadow-[0_32px_100px_rgba(0,0,0,0.9)]"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
