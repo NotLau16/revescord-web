@@ -51,17 +51,19 @@ export function FinishSimulator() {
               onPointerMove={handlePointerMove}
               className="relative aspect-[16/11] rounded-3xl overflow-hidden border border-[#C99B63]/30 shadow-[0_28px_80px_rgba(0,0,0,0.65)] group cursor-crosshair"
             >
-              {/* Wood Surface Photo with dynamic finish warmth */}
-              <motion.img
-                key={current.id}
-                src="/images/after-floor.jpg"
-                alt={current.name}
-                initial={{ opacity: 0.7, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
-                style={{ filter: current.warmthFilter }}
-                className="w-full h-full object-cover"
-              />
+              {/* Distinct real photography per finish with smooth cross-fade */}
+              <AnimatePresence mode="sync">
+                <motion.img
+                  key={current.id}
+                  src={current.image}
+                  alt={current.name}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </AnimatePresence>
 
               {/* Interactive cursor-tracking specular sheen */}
               <motion.div
@@ -117,10 +119,7 @@ export function FinishSimulator() {
                         : 'bg-[#0E0B09] border-[#F6F1E9]/12 text-[#F6F1E9]/72 hover:border-[#C99B63]/45 hover:text-[#F6F1E9]'
                     }`}
                   >
-                    <div className="font-mono text-[10px] uppercase tracking-wider opacity-75">
-                      0{idx + 1}
-                    </div>
-                    <div className="mt-1 text-xs sm:text-[13px] font-semibold leading-tight">
+                    <div className="text-xs sm:text-[13px] font-semibold leading-tight">
                       {opt.name}
                     </div>
                   </button>
@@ -205,7 +204,7 @@ export function FinishSimulator() {
               rel="noopener noreferrer"
               className="mt-7 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-6 py-4 text-sm font-semibold text-[#F6F1E9] transition-colors"
             >
-              Consultar por {current.name.split(' ')[0]} vía WhatsApp
+              Consultar por {current.shortLabel} vía WhatsApp
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>

@@ -251,6 +251,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
 export interface FinishOption {
   id: string;
   name: string;
+  shortLabel: string;
+  image: string;
   badge: string;
   sheenLevel: number; // 0 to 1
   specularOpacity: number;
@@ -267,10 +269,12 @@ export const FINISH_OPTIONS: FinishOption[] = [
   {
     id: 'hidro-mate',
     name: 'Hidrolaqueado Mate Natural',
+    shortLabel: 'Hidrolaqueado Mate',
+    image: '/images/finish-mate.jpg',
     badge: 'Tendencia Arquitectónica',
-    sheenLevel: 0.18,
-    specularOpacity: 0.22,
-    warmthFilter: 'saturate(0.95) brightness(1.02) contrast(1.02)',
+    sheenLevel: 0.12,
+    specularOpacity: 0.08,
+    warmthFilter: 'none',
     odor: 'Sin olor (Base Acuosa)',
     drying: 'Rápido · Habitable en 24 hs',
     durability: 'Alta resistencia al tránsito',
@@ -282,10 +286,12 @@ export const FINISH_OPTIONS: FinishOption[] = [
   {
     id: 'hidro-satinado',
     name: 'Hidrolaqueado Satinado',
+    shortLabel: 'Hidrolaqueado Satinado',
+    image: '/images/finish-satinado.jpg',
     badge: 'El Más Elegido',
     sheenLevel: 0.48,
-    specularOpacity: 0.42,
-    warmthFilter: 'saturate(1.08) brightness(1.04) contrast(1.05)',
+    specularOpacity: 0.34,
+    warmthFilter: 'none',
     odor: 'Sin olor (Base Acuosa)',
     drying: 'Rápido · Secado limpio',
     durability: 'Excelente resistencia diaria',
@@ -297,10 +303,12 @@ export const FINISH_OPTIONS: FinishOption[] = [
   {
     id: 'plastificado',
     name: 'Plastificado Poliuretánico',
+    shortLabel: 'Plastificado',
+    image: '/images/finish-plastificado.jpg',
     badge: 'Máxima Dureza',
-    sheenLevel: 0.88,
-    specularOpacity: 0.72,
-    warmthFilter: 'saturate(1.25) brightness(1.06) contrast(1.12)',
+    sheenLevel: 0.92,
+    specularOpacity: 0.62,
+    warmthFilter: 'none',
     odor: 'Base Solvente (Ventilar 48 hs)',
     drying: 'Curado profundo 48–72 hs',
     durability: 'Máxima dureza y brillo espejo',
@@ -312,10 +320,12 @@ export const FINISH_OPTIONS: FinishOption[] = [
   {
     id: 'encerado',
     name: 'Pulido y Encerado Tradicional',
+    shortLabel: 'Encerado Tradicional',
+    image: '/images/finish-encerado.jpg',
     badge: 'Clásico Artesanal',
-    sheenLevel: 0.34,
-    specularOpacity: 0.32,
-    warmthFilter: 'saturate(1.12) brightness(0.98) contrast(1.04)',
+    sheenLevel: 0.36,
+    specularOpacity: 0.22,
+    warmthFilter: 'none',
     odor: 'Aroma suave a cera natural',
     drying: 'Uso inmediato tras lustre',
     durability: 'Renovable por zonas sin pulir',
