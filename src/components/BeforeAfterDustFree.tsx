@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowLeftRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { CheckCircle2, Sparkles } from 'lucide-react';
 import { RESTORATION_STEPS, buildWhatsAppLink } from '../data/revescord';
 
 export function BeforeAfterDustFree() {
@@ -159,9 +159,70 @@ export function BeforeAfterDustFree() {
                     transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                     className="absolute w-14 h-14 rounded-full bg-[#C8332B]/40"
                   />
-                  <div className="relative w-12 h-12 rounded-full bg-[#C8332B] border-[3px] border-[#F6F1E9] text-[#F6F1E9] shadow-[0_8px_28px_rgba(0,0,0,0.45)] flex items-center justify-center">
-                    <ArrowLeftRight className="w-5 h-5" />
-                  </div>
+                  <motion.div
+                    animate={{ scale: isDragging ? 1.1 : 1 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+                    className="relative w-14 h-14 rounded-full bg-[#C8332B] border-[3px] border-[#F6F1E9] text-[#F6F1E9] shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex items-center justify-center"
+                  >
+                    {/* Custom rotary floor polisher machine icon */}
+                    <svg
+                      viewBox="0 0 36 36"
+                      className="w-8 h-8"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      {/* Floor sheen baseline */}
+                      <line
+                        x1="5"
+                        y1="28.5"
+                        x2="31"
+                        y2="28.5"
+                        stroke="#F6F1E9"
+                        strokeWidth="1.4"
+                        strokeOpacity="0.45"
+                        strokeLinecap="round"
+                      />
+                      {/* Rotating buffer / sanding pad at base */}
+                      <motion.ellipse
+                        cx="16"
+                        cy="26.5"
+                        rx="9"
+                        ry="2"
+                        stroke="#F6F1E9"
+                        strokeWidth="1.6"
+                        strokeDasharray="4 2.5"
+                        animate={isDragging ? { strokeDashoffset: [0, -13] } : { strokeDashoffset: 0 }}
+                        transition={{ duration: 0.35, repeat: isDragging ? Infinity : 0, ease: 'linear' }}
+                      />
+                      {/* Lower deck shroud */}
+                      <path
+                        d="M7.5 24.5C7.5 22.8 11.3 21.8 16 21.8C20.7 21.8 24.5 22.8 24.5 24.5V25.5H7.5V24.5Z"
+                        fill="#F6F1E9"
+                      />
+                      {/* Vertical motor housing dome */}
+                      <rect x="11.5" y="15.5" width="9" height="6.5" rx="2.5" fill="#F6F1E9" />
+                      {/* Motor cooling vents */}
+                      <line x1="13.8" y1="18" x2="18.2" y2="18" stroke="#C8332B" strokeWidth="1.1" strokeLinecap="round" />
+                      <line x1="13.8" y1="20" x2="18.2" y2="20" stroke="#C8332B" strokeWidth="1.1" strokeLinecap="round" />
+                      {/* Ergonomic angled steel shaft */}
+                      <path
+                        d="M19.5 18.5L26 8.5"
+                        stroke="#F6F1E9"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                      />
+                      {/* T-bar operator grip handle */}
+                      <path
+                        d="M23 7.8L29.2 9.4"
+                        stroke="#F6F1E9"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                      />
+                      {/* Small rear transport wheel */}
+                      <circle cx="22.8" cy="24.2" r="2" fill="#C8332B" stroke="#F6F1E9" strokeWidth="1.4" />
+                    </svg>
+                  </motion.div>
                 </div>
               </div>
 
