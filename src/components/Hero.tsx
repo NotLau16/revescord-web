@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Award, MapPin, Sparkles, Star } from 'lucide-react';
-import { BUSINESS } from '../data/revescord';
+import { ArrowDownRight, ArrowUpRight, Award, MapPin, MessageCircle, Sparkles, Star } from 'lucide-react';
+import { BUSINESS, buildWhatsAppLink } from '../data/revescord';
 
 export function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -196,21 +196,25 @@ export function Hero() {
             className="mt-9 flex flex-wrap items-center gap-4"
           >
             <a
-              href="#cotizador"
+              href={buildWhatsAppLink(
+                'Hola RevesCord! Estuve viendo su página web y quiero hacerles una consulta directa.'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-[#C8332B] px-7 py-4 text-sm font-semibold tracking-wide text-[#F6F1E9] shadow-[0_14px_40px_rgba(200,51,43,0.42)] transition-all hover:bg-[#E0443B] hover:-translate-y-0.5"
             >
-              <span>Cotizá tu Piso en 30 seg</span>
-              <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              <MessageCircle className="w-4 h-4" />
+              <span>Consultá Directo por WhatsApp</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             <a
-              href={BUSINESS.whatsappCatalogUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#showroom"
               className="group inline-flex items-center gap-2.5 rounded-full border border-[#F6F1E9]/25 bg-[#17120E]/65 px-7 py-4 text-sm font-medium text-[#F6F1E9] backdrop-blur-md transition-all hover:border-[#C99B63] hover:bg-[#17120E]/90"
             >
-              <span>Ver Catálogo WhatsApp</span>
-              <ArrowUpRight className="w-4 h-4 text-[#C99B63] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <MapPin className="w-4 h-4 text-[#C99B63]" />
+              <span>Acercate al Local · Libertad 194</span>
+              <ArrowDownRight className="w-4 h-4 text-[#C99B63] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </a>
           </motion.div>
         </div>

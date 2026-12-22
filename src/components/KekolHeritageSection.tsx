@@ -138,7 +138,7 @@ export function KekolHeritageSection() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href={buildWhatsAppLink(
-                  'Hola RevesCord! Quiero consultar stock y precios de insumos oficiales KEKOL.'
+                  'Hola RevesCord! Quiero consultar stock y asesoramiento directo sobre insumos oficiales KEKOL.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

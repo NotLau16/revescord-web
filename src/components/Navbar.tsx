@@ -9,8 +9,8 @@ const NAV_LINKS = [
   { href: '#catalogo', label: 'Catálogo' },
   { href: '#acabados', label: 'Acabados' },
   { href: '#kekol', label: 'Oficial Kekol' },
-  { href: '#cotizador', label: 'Cotizador m²' },
-  { href: '#showroom', label: 'Showroom' },
+  { href: '#asesor', label: 'Asesor de Obra' },
+  { href: '#showroom', label: 'Local Libertad 194' },
 ];
 
 export function Navbar() {
@@ -70,13 +70,13 @@ export function Navbar() {
 
             <a
               href={buildWhatsAppLink(
-                'Hola RevesCord! Estuve viendo su web y quiero solicitar un presupuesto sin compromiso.'
+                'Hola RevesCord! Estuve viendo su web y quiero hacer una consulta directa con ustedes.'
               )}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#F6F1E9] shadow-[0_8px_24px_rgba(200,51,43,0.35)] transition-all hover:-translate-y-0.5"
             >
-              <span>Presupuesto Sin Cargo</span>
+              <span>Consultá por WhatsApp</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
@@ -127,7 +127,7 @@ export function Navbar() {
               </div>
               <a
                 href={buildWhatsAppLink(
-                  'Hola RevesCord! Quiero solicitar asesoramiento y presupuesto sin compromiso.'
+                  'Hola RevesCord! Quiero hacer una consulta directa sobre pisos y asesoramiento.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

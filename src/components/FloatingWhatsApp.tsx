@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, MessageCircle, Phone, X } from 'lucide-react';
+import { MapPin, MessageCircle, Phone, X } from 'lucide-react';
 import { BUSINESS, buildWhatsAppLink } from '../data/revescord';
 
 export function FloatingWhatsApp() {
@@ -21,7 +21,7 @@ export function FloatingWhatsApp() {
               <div>
                 <div className="text-sm font-semibold">RevesCord · Atención Directa</div>
                 <div className="font-mono text-[10px] text-emerald-400">
-                  Presupuestos sin compromiso
+                  Hablá directo o visitá Libertad 194
                 </div>
               </div>
               <button
@@ -37,7 +37,7 @@ export function FloatingWhatsApp() {
             <div className="mt-3 space-y-2">
               <a
                 href={buildWhatsAppLink(
-                  'Hola RevesCord! Quiero consultar por pisos y solicitar un presupuesto.'
+                  'Hola RevesCord! Estuve viendo la web y quiero hacerles una consulta directa.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -53,13 +53,12 @@ export function FloatingWhatsApp() {
               </a>
 
               <a
-                href={BUSINESS.whatsappCatalogUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#showroom"
+                onClick={() => setOpen(false)}
                 className="flex items-center gap-3 rounded-2xl bg-[#F6F1E9]/6 hover:bg-[#F6F1E9]/12 border border-[#F6F1E9]/10 px-3.5 py-2.5 text-xs font-medium transition-colors"
               >
-                <BookOpen className="w-4 h-4 text-[#E2C193] shrink-0" />
-                <span>Ver Catálogo en WhatsApp</span>
+                <MapPin className="w-4 h-4 text-[#E2C193] shrink-0" />
+                <span>Acercate al Local · Libertad 194</span>
               </a>
 
               <a

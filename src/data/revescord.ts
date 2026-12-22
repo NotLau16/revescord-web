@@ -125,7 +125,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Compatible con restauración y pulido sin polvillo a futuro',
     ],
     whatsappQuery:
-      'Hola RevesCord! Me interesa cotizar pisos de Parquet Macizo / Entablonados. ¿Me podrían asesorar?',
+      'Hola RevesCord! Me interesa asesorarme sobre pisos de Parquet Macizo / Entablonados. ¿Podemos conversarlo?',
   },
   {
     id: 'pulido-restauracion',
@@ -246,7 +246,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Insumos para instalación de parquet, flotantes y vinílicos',
     ],
     whatsappQuery:
-      'Hola RevesCord! Quiero consultar precios y stock de productos KEKOL (adhesivos / hidrolacas / mantenimiento).',
+      'Hola RevesCord! Quiero consultar sobre stock y asesoramiento en productos oficiales KEKOL (adhesivos / hidrolacas / mantenimiento).',
   },
 ];
 
@@ -333,7 +333,7 @@ export const RESTORATION_STEPS = [
     step: '01',
     title: 'Diagnóstico & Medición en Obra',
     detail:
-      'Evaluamos especie de madera, humedad, tablas flojas o sectores bajo alfombra para definir el tratamiento exacto y emitir un presupuesto transparente sin compromiso.',
+      'Evaluamos especie de madera, humedad, tablas flojas o sectores bajo alfombra para definir el tratamiento exacto y asesorarte personalmente en obra o en nuestro local.',
     metric: 'Visita técnica',
   },
   {

@@ -132,7 +132,7 @@ export function ShowroomContact() {
             <div className="rounded-3xl border border-[#F6F1E9]/12 bg-[#15100D] p-6 space-y-3">
               <a
                 href={buildWhatsAppLink(
-                  'Hola RevesCord! Quiero consultar por pisos y presupuestos.'
+                  'Hola RevesCord! Quiero hacerles una consulta directa sobre pisos y asesoramiento.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

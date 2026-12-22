@@ -200,13 +200,13 @@ export function FinishSimulator() {
 
             <a
               href={buildWhatsAppLink(
-                `Hola RevesCord! Estuve probando el simulador en la web y me interesa el acabado "${current.name}" (${current.kekolMatch}). ¿Me podrían presupuestar?`
+                `Hola RevesCord! Estuve viendo el laboratorio de acabados en la web y me interesa asesorarme sobre "${current.name}" (${current.kekolMatch}). ¿Podemos conversarlo?`
               )}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-7 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-6 py-4 text-sm font-semibold text-[#F6F1E9] transition-colors"
             >
-              Consultar por {current.name.split(' ')[0]}
+              Consultar por {current.name.split(' ')[0]} vía WhatsApp
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>

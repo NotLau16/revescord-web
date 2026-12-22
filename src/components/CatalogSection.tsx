@@ -50,12 +50,14 @@ export function CatalogSection() {
           </div>
 
           <a
-            href={BUSINESS.whatsappCatalogUrl}
+            href={buildWhatsAppLink(
+              'Hola RevesCord! Estuve viendo los productos en la web y quiero consultar directamente con ustedes.'
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="group self-start lg:self-end inline-flex items-center gap-2.5 rounded-full border border-[#C99B63]/35 bg-[#17120E] hover:border-[#C8332B] hover:bg-[#C8332B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-all"
           >
-            <span>Abrir Catálogo en WhatsApp</span>
+            <span>Consultar Directo por WhatsApp</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
@@ -242,15 +244,15 @@ export function CatalogSection() {
                       rel="noopener noreferrer"
                       className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-5 py-3.5 text-xs sm:text-sm font-semibold text-[#F6F1E9] transition-colors"
                     >
-                      Cotizar por WhatsApp
+                      Consultar por WhatsApp
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
                     <a
-                      href="#cotizador"
+                      href="#showroom"
                       onClick={() => setSelectedItem(null)}
                       className="inline-flex items-center justify-center rounded-full border border-[#F6F1E9]/20 hover:border-[#C99B63] px-5 py-3.5 text-xs sm:text-sm font-medium text-[#F6F1E9] transition-colors"
                     >
-                      Calcular m²
+                      Ver en el Local
                     </a>
                   </div>
                 </div>

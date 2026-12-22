@@ -177,16 +177,16 @@ export function SmartQuoteCalculator() {
     return { rawDays, maxDays, approxSideA, approxSideB };
   }, [m2, selectedService]);
 
-  const whatsappMessage = `Hola RevesCord! Usé el cotizador web y quiero pedir un presupuesto sin compromiso:
-• Servicio: ${selectedService.label}
+  const whatsappMessage = `Hola RevesCord! Estuve viendo su web y quiero hacer una consulta directa sobre mi proyecto:
+• Trabajo a realizar: ${selectedService.label}
 • Superficie aprox.: ${m2} m²
 • Superficie actual: ${surface}
 • Zona: ${zone}
-¿Cuándo podríamos coordinar asesoramiento?`;
+¿Cuándo podemos conversarlo por acá o acercarme al local de Libertad 194?`;
 
   return (
     <section
-      id="cotizador"
+      id="asesor"
       className="relative bg-[#15100D] text-[#F6F1E9] py-24 sm:py-32 border-t border-[#F6F1E9]/10 overflow-x-clip"
     >
       <div className="pointer-events-none absolute inset-0 architectural-grid opacity-50" />
@@ -196,15 +196,16 @@ export function SmartQuoteCalculator() {
         <div className="max-w-3xl mb-14">
           <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C99B63] mb-4">
             <Calculator className="w-3.5 h-3.5 text-[#C8332B]" />
-            Presupuesto Sin Compromiso en 30 Segundos
+            Asesoramiento Directo y Personalizado
           </div>
           <h2 className="font-serif text-4xl sm:text-5xl leading-[1.04] tracking-tight">
-            Configurá tu obra y{' '}
-            <span className="italic font-light text-[#E2C193]">recibí asesoramiento directo.</span>
+            Contanos sobre tu piso y{' '}
+            <span className="italic font-light text-[#E2C193]">hablalo directo con nosotros.</span>
           </h2>
           <p className="mt-4 text-base text-[#F6F1E9]/72">
-            Indicá los metros cuadrados estimados y el tipo de superficie. Generamos la ficha de tu
-            proyecto para enviarla directo al equipo técnico de RevesCord por WhatsApp.
+            Cada madera y cada ambiente necesita una evaluación real. Armá los datos de tu obra en
+            segundos para enviárnoslos directo por WhatsApp, o acercate personalmente a nuestro
+            showroom en <strong className="text-[#F6F1E9]">Libertad 194</strong>.
           </p>
         </div>
 
@@ -378,11 +379,18 @@ export function SmartQuoteCalculator() {
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-6 py-4 text-sm font-semibold text-[#F6F1E9] shadow-[0_12px_32px_rgba(200,51,43,0.4)] transition-all hover:-translate-y-0.5"
               >
-                Enviar Cotización por WhatsApp
+                Enviar Consulta Directa por WhatsApp
                 <ArrowUpRight className="w-4 h-4" />
               </a>
-              <p className="text-center font-mono text-[10px] text-[#F6F1E9]/50">
-                Respuesta directa de nuestro equipo ({BUSINESS.whatsappPrimary}) · Sin compromiso
+              <a
+                href="#showroom"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 hover:border-[#C99B63] bg-[#17120E]/70 px-6 py-3.5 text-xs font-medium text-[#F6F1E9]/88 transition-colors"
+              >
+                <MapPin className="w-3.5 h-3.5 text-[#C99B63]" />
+                O acercate a hablarlo al Local · Libertad 194
+              </a>
+              <p className="text-center font-mono text-[10px] text-[#F6F1E9]/50 pt-1">
+                Atención personalizada con César Grillo y su equipo ({BUSINESS.whatsappPrimary})
               </p>
             </div>
           </div>

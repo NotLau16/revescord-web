@@ -1,5 +1,5 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
-import { BUSINESS } from '../data/revescord';
+import { BUSINESS, buildWhatsAppLink } from '../data/revescord';
 import { RevesCordLogo } from './RevesCordLogo';
 import { FacebookIcon, InstagramIcon } from './SocialIcons';
 
@@ -30,8 +30,8 @@ export function Footer() {
               { href: '#catalogo', label: 'Catálogo de Pisos' },
               { href: '#acabados', label: 'Simulador de Acabados' },
               { href: '#kekol', label: 'Distribuidor Oficial Kekol' },
-              { href: '#cotizador', label: 'Cotizador Inteligente m²' },
-              { href: '#showroom', label: 'Showroom & Horarios' },
+              { href: '#asesor', label: 'Asesor de Obra' },
+              { href: '#showroom', label: 'Showroom Libertad 194' },
             ].map((l) => (
               <a
                 key={l.href}
@@ -54,12 +54,14 @@ export function Footer() {
             </div>
             <div className="pt-2 flex flex-wrap gap-2.5">
               <a
-                href={BUSINESS.whatsappCatalogUrl}
+                href={buildWhatsAppLink(
+                  'Hola RevesCord! Estuve viendo su página web y quiero hacer una consulta directa.'
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-4 py-2 text-xs font-semibold text-[#F6F1E9] transition-colors"
               >
-                Catálogo WhatsApp
+                WhatsApp Directo
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <a
