@@ -1,0 +1,152 @@
+import { useState } from 'react';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
+import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
+import { RevesCordLogo } from './RevesCordLogo';
+import { BUSINESS, buildWhatsAppLink, getCordobaOpenStatus } from '../data/revescord';
+
+const NAV_LINKS = [
+  { href: '#sin-polvillo', label: 'Sin Polvillo' },
+  { href: '#catalogo', label: 'Catálogo' },
+  { href: '#acabados', label: 'Acabados' },
+  { href: '#kekol', label: 'Oficial Kekol' },
+  { href: '#cotizador', label: 'Cotizador m²' },
+  { href: '#showroom', label: 'Showroom' },
+];
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollY, scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
+  const status = getCordobaOpenStatus();
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setScrolled(latest > 48);
+  });
+
+  return (
+    <>
+      {/* Continuous top scroll progress laser beam */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 z-[70] h-[2.5px] bg-gradient-to-r from-[#C8332B] via-[#E0443B] to-[#C99B63] origin-left pointer-events-none"
+        style={{ scaleX: smoothProgress }}
+      />
+
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? 'py-3 bg-[#0E0B09]/88 backdrop-blur-xl border-b border-[#F6F1E9]/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
+            : 'py-5 bg-gradient-to-b from-[#0E0B09]/85 via-[#0E0B09]/40 to-transparent'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
+          <a href="#inicio" aria-label="RevesCord Inicio" className="group">
+            <RevesCordLogo size="sm" showFounder />
+          </a>
+
+          {/* Desktop nav */}
+          <nav className="hidden lg:flex items-center gap-1 rounded-full border border-[#F6F1E9]/10 bg-[#17120E]/65 px-2 py-1.5 backdrop-blur-md">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide text-[#F6F1E9]/78 hover:text-[#F6F1E9] hover:bg-[#F6F1E9]/8 transition-all"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Right actions */}
+          <div className="hidden md:flex items-center gap-3">
+            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#F6F1E9]/10 bg-[#17120E]/70 text-[11px] font-mono text-[#F6F1E9]/75">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  status.isOpen ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-[#C99B63]'
+                }`}
+              />
+              <span>{status.label}</span>
+            </div>
+
+            <a
+              href={buildWhatsAppLink(
+                'Hola RevesCord! Estuve viendo su web y quiero solicitar un presupuesto sin compromiso.'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#F6F1E9] shadow-[0_8px_24px_rgba(200,51,43,0.35)] transition-all hover:-translate-y-0.5"
+            >
+              <span>Presupuesto Sin Cargo</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+
+          {/* Mobile menu trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#F6F1E9]/15 bg-[#17120E]/80 text-[#F6F1E9] cursor-pointer"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[65] lg:hidden bg-[#0E0B09]/98 backdrop-blur-2xl pt-24 px-6 pb-8 flex flex-col justify-between"
+          >
+            <nav className="flex flex-col gap-2">
+              {NAV_LINKS.map((link, idx) => (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 * idx }}
+                  className="py-3.5 border-b border-[#F6F1E9]/10 font-serif text-2xl text-[#F6F1E9] flex items-center justify-between"
+                >
+                  <span>{link.label}</span>
+                  <span className="font-mono text-xs text-[#C99B63]">0{idx + 1}</span>
+                </motion.a>
+              ))}
+            </nav>
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs font-mono text-[#F6F1E9]/65 px-1">
+                <span>{BUSINESS.addressShort}</span>
+                <span>{status.label}</span>
+              </div>
+              <a
+                href={buildWhatsAppLink(
+                  'Hola RevesCord! Quiero solicitar asesoramiento y presupuesto sin compromiso.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] px-6 py-4 text-sm font-semibold text-[#F6F1E9]"
+              >
+                Consultar por WhatsApp ({BUSINESS.whatsappPrimary})
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <a
+                href={BUSINESS.phoneLandlineHref}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/15 px-6 py-3.5 text-sm text-[#F6F1E9]/85"
+              >
+                <Phone className="w-4 h-4 text-[#C99B63]" />
+                Llamar al Showroom: {BUSINESS.phoneLandline}
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

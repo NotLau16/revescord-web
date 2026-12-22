@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0e0b09;
+  --color-walnut: #17120e;
+  --color-smoked: #221a15;
+  --color-crimson: #c8332b;
+  --color-crimson-bright: #e0443b;
+  --color-brass: #c99b63;
+  --color-brass-soft: #e2c193;
+  --color-alabaster: #f6f1e9;
+  --color-travertine: #ebe3d6;
+  --color-espresso: #1a1410;
+  --color-muted-ink: #6a5d52;
+}
+
+@layer base {
+  html {
+    background-color: #0e0b09;
+    color: #f6f1e9;
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Architectural grain overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Subtle architectural wood-plank grid */
+.architectural-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(201, 155, 99, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 155, 99, 0.06) 1px, transparent 1px);
+}
+
+.architectural-grid-light {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(26, 20, 16, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 20, 16, 0.055) 1px, transparent 1px);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0b09;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a2e25;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c8332b;
+}
+
+/* Custom range slider for m2 calculator */
+input[type="range"].reves-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].reves-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(246, 241, 233, 0.16);
+}
+input[type="range"].reves-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #c8332b;
+  border: 3px solid #f6f1e9;
+  margin-top: -9px;
+  box-shadow: 0 0 20px rgba(200, 51, 43, 0.55);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+input[type="range"].reves-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #e0443b;
+}
+
+/* Marquee smooth loop */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
