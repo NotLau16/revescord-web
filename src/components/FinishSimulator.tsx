@@ -38,8 +38,8 @@ export function FinishSimulator() {
             <span className="italic font-light text-[#E2C193]">Probá la luz sobre la madera.</span>
           </h2>
           <p className="mt-4 text-base text-[#F6F1E9]/72 leading-relaxed">
-            Mové el cursor sobre la muestra de roble para simular cómo refleja la luz natural según
-            el tratamiento superficial que elijas con insumos oficiales Kekol.
+            Compará cómo cambia el tono y el reflejo de la luz natural según el tratamiento que
+            elijas con insumos oficiales Kekol.
           </p>
         </div>
 
@@ -79,17 +79,17 @@ export function FinishSimulator() {
                 className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-24 bg-gradient-to-r from-transparent via-[#FFF7E6]/65 to-transparent mix-blend-overlay"
               />
 
-              {/* Gloss HUD Overlay */}
-              <div className="pointer-events-none absolute inset-x-5 top-5 flex items-center justify-between gap-3">
-                <div className="rounded-full bg-[#0E0B09]/80 backdrop-blur-md border border-[#F6F1E9]/15 px-3.5 py-1.5 font-mono text-[11px] text-[#E2C193]">
+              {/* Gloss HUD Overlay — desktop only so mobile photos stay 100% unobstructed */}
+              <div className="pointer-events-none hidden sm:flex absolute inset-x-5 top-5 items-center justify-between gap-3">
+                <div className="whitespace-nowrap rounded-full bg-[#0E0B09]/80 backdrop-blur-md border border-[#F6F1E9]/15 px-3.5 py-1.5 font-mono text-[11px] text-[#E2C193]">
                   {current.badge}
                 </div>
-                <div className="rounded-full bg-[#0E0B09]/80 backdrop-blur-md border border-[#F6F1E9]/15 px-3.5 py-1.5 font-mono text-[11px] text-[#F6F1E9] tabular-nums">
+                <div className="whitespace-nowrap rounded-full bg-[#0E0B09]/80 backdrop-blur-md border border-[#F6F1E9]/15 px-3.5 py-1.5 font-mono text-[11px] text-[#F6F1E9] tabular-nums">
                   Índice de Brillo: {Math.round(current.sheenLevel * 100)}° GU
                 </div>
               </div>
 
-              <div className="pointer-events-none absolute inset-x-5 bottom-5 flex items-end justify-between">
+              <div className="pointer-events-none hidden sm:flex absolute inset-x-5 bottom-5 items-end justify-between gap-3">
                 <div className="rounded-2xl bg-[#0E0B09]/80 backdrop-blur-md border border-[#F6F1E9]/12 px-4 py-3">
                   <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C99B63]">
                     Sistema Recomendado
@@ -97,10 +97,25 @@ export function FinishSimulator() {
                   <div className="text-sm font-semibold text-[#F6F1E9]">{current.kekolMatch}</div>
                 </div>
 
-                <div className="hidden sm:flex items-center gap-2 rounded-full bg-[#0E0B09]/75 backdrop-blur-md px-3.5 py-1.5 font-mono text-[10px] text-[#F6F1E9]/75">
+                <div className="flex items-center gap-2 whitespace-nowrap rounded-full bg-[#0E0B09]/75 backdrop-blur-md px-3.5 py-1.5 font-mono text-[10px] text-[#F6F1E9]/75">
                   <Sparkles className="w-3 h-3 text-[#C8332B]" />
                   Mové el cursor sobre la madera
                 </div>
+              </div>
+            </div>
+
+            {/* Clean mobile-only caption strip BELOW the photo (never covers the wood!) */}
+            <div className="sm:hidden rounded-2xl border border-[#F6F1E9]/10 bg-[#0E0B09] px-4 py-3 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-[10px] uppercase tracking-[0.14em] text-[#C99B63]">
+                  {current.badge}
+                </div>
+                <div className="text-xs font-semibold text-[#F6F1E9] truncate mt-0.5">
+                  {current.kekolMatch}
+                </div>
+              </div>
+              <div className="shrink-0 rounded-full border border-[#F6F1E9]/15 bg-[#17120E] px-2.5 py-1 text-[11px] font-semibold text-[#E2C193] tabular-nums">
+                {Math.round(current.sheenLevel * 100)}° GU
               </div>
             </div>
 
