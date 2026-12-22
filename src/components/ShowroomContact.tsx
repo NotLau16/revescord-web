@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS, buildWhatsAppLink, getCordobaOpenStatus } from '../data/revescord';
 import { FacebookIcon, InstagramIcon } from './SocialIcons';
+import { RevesCordCustomMap } from './RevesCordCustomMap';
 
 export function ShowroomContact() {
   const [copied, setCopied] = useState(false);
@@ -212,39 +213,9 @@ export function ShowroomContact() {
             </div>
           </div>
 
-          {/* Right: Interactive Embedded Google Map + Location Card */}
+          {/* Right: Custom Brand-Styled Interactive MapLibre Map */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="relative flex-1 min-h-[420px] rounded-3xl overflow-hidden border border-[#C99B63]/30 bg-[#17120E] shadow-[0_28px_80px_rgba(0,0,0,0.55)]">
-              <iframe
-                title="Ubicación RevesCord — Libertad 194, Córdoba"
-                src="https://maps.google.com/maps?q=-31.4089451,-64.1782481&hl=es&z=16&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full min-h-[420px] border-0 grayscale-[20%] contrast-[1.05]"
-              />
-
-              {/* Floating Map Action Pill */}
-              <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
-                <div className="pointer-events-auto rounded-2xl bg-[#0E0B09]/92 backdrop-blur-md border border-[#F6F1E9]/15 px-4 py-3 shadow-xl">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-[#C99B63]">
-                    {BUSINESS.coords.label} · A pasos de Mercado Norte
-                  </div>
-                  <div className="text-sm font-semibold text-[#F6F1E9]">
-                    {BUSINESS.address} · {BUSINESS.postalCode}
-                  </div>
-                </div>
-
-                <a
-                  href={BUSINESS.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-5 py-3 text-xs font-semibold text-[#F6F1E9] shadow-xl transition-colors"
-                >
-                  Cómo Llegar en Google Maps
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
+            <RevesCordCustomMap />
           </div>
         </div>
       </div>

@@ -149,3 +149,174 @@ input[type="range"].reves-range::-webkit-slider-thumb:hover {
 .preserve-3d {
   transform-style: preserve-3d;
 }
+
+/* RevesCord custom MapLibre GL JS marker & controls */
+.reves-map-marker {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.reves-map-marker-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reves-map-marker.is-dropped .reves-map-marker-inner {
+  animation: reves-pin-drop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes reves-pin-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -48px, 0) scale(0.75);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, 6px, 0) scale(1.06);
+  }
+  78% {
+    transform: translate3d(0, -4px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.reves-map-marker-pulse {
+  position: absolute;
+  bottom: -2px;
+  width: 28px;
+  height: 12px;
+  border-radius: 9999px;
+  background: rgba(200, 51, 43, 0.55);
+  animation: reves-pin-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes reves-pin-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.reves-map-marker-circle {
+  position: relative;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  padding: 3px;
+  background: linear-gradient(135deg, #e2c193, #c8332b);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reves-map-marker:hover .reves-map-marker-circle {
+  transform: scale(1.1) translateY(-2px);
+}
+
+.reves-map-marker-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: #0e0b09;
+  border: 2px solid #f6f1e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.reves-map-marker-tip {
+  position: relative;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  margin-top: -2px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 11px solid #c8332b;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
+}
+
+/* Stylized MapLibre +/- zoom controls */
+.reves-map-shell .maplibregl-ctrl-group {
+  background: rgba(20, 15, 12, 0.92) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(201, 155, 99, 0.35) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55) !important;
+}
+
+.reves-map-shell .maplibregl-ctrl-group button {
+  width: 36px !important;
+  height: 36px !important;
+  background: transparent !important;
+  color: #f6f1e9 !important;
+  border-color: rgba(246, 241, 233, 0.1) !important;
+  transition: background-color 0.2s ease;
+}
+
+.reves-map-shell .maplibregl-ctrl-group button:hover {
+  background: rgba(200, 51, 43, 0.85) !important;
+}
+
+.reves-map-shell .maplibregl-ctrl-icon {
+  filter: invert(1) sepia(0.12) brightness(1.05);
+}
+
+/* Compact OpenStreetMap / OpenFreeMap attribution */
+.reves-map-shell .maplibregl-ctrl-attrib {
+  background: rgba(14, 11, 9, 0.88) !important;
+  color: rgba(246, 241, 233, 0.72) !important;
+  font-size: 10px !important;
+  border-radius: 8px 0 0 0 !important;
+  border-top: 1px solid rgba(201, 155, 99, 0.2);
+  border-left: 1px solid rgba(201, 155, 99, 0.2);
+}
+
+.reves-map-shell .maplibregl-ctrl-attrib a {
+  color: #e2c193 !important;
+}
+
+.reves-map-shell .maplibregl-ctrl-attrib-button {
+  background-color: rgba(201, 155, 99, 0.22) !important;
+  filter: invert(0.92);
+}
+
+@keyframes reves-card-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reves-map-card-in {
+  animation: reves-card-fade 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reves-map-marker.is-dropped .reves-map-marker-inner,
+  .reves-map-marker-pulse,
+  .reves-map-card-in {
+    animation: none !important;
+  }
+}
