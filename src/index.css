@@ -106,12 +106,29 @@ input[type="range"].reves-range::-webkit-slider-thumb:hover {
   }
 }
 
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-marquee-slow {
   animation: marquee-left 36s linear infinite;
 }
 
 .animate-marquee-slow:hover {
   animation-play-state: paused;
+}
+
+.animate-cinema-left {
+  animation: marquee-left 30s linear infinite;
+}
+
+.animate-cinema-right {
+  animation: marquee-right 34s linear infinite;
 }
 
 /* Immersive 3D & ETERNA-style layered outline typography */

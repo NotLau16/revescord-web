@@ -3,6 +3,32 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { buildWhatsAppLink } from '../data/revescord';
 
+function LineOne() {
+  return (
+    <span className="inline-flex items-center pr-10 sm:pr-14">
+      <span className="text-outline-ivory">PARQUET MACIZO</span>
+      <span className="mx-6 sm:mx-8 text-[#C8332B]">·</span>
+      <span className="italic font-light text-[#E2C193]">PULIDO SIN POLVILLO</span>
+      <span className="mx-6 sm:mx-8 text-[#C8332B]">·</span>
+      <span className="text-outline-ivory">ENTABLONADOS</span>
+      <span className="mx-6 sm:mx-8 text-[#C8332B]">·</span>
+    </span>
+  );
+}
+
+function LineTwo() {
+  return (
+    <span className="inline-flex items-center pr-10 sm:pr-14">
+      <span className="text-[#F6F1E9]">VINÍLICOS SPC</span>
+      <span className="mx-6 sm:mx-8 text-[#C99B63]">·</span>
+      <span className="text-outline-gold">OFICIAL KEKOL</span>
+      <span className="mx-6 sm:mx-8 text-[#C99B63]">·</span>
+      <span className="italic font-light text-[#F6F1E9]">LIBERTAD 194</span>
+      <span className="mx-6 sm:mx-8 text-[#C99B63]">·</span>
+    </span>
+  );
+}
+
 export function CinematicCraftBanner() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -10,8 +36,9 @@ export function CinematicCraftBanner() {
     offset: ['start end', 'end start'],
   });
 
-  const line1X = useTransform(scrollYProgress, [0, 1], ['8%', '-14%']);
-  const line2X = useTransform(scrollYProgress, [0, 1], ['-12%', '10%']);
+  // Subtle parallax boost layered on top of continuous autonomous motion
+  const line1X = useTransform(scrollYProgress, [0, 1], ['3%', '-5%']);
+  const line2X = useTransform(scrollYProgress, [0, 1], ['-5%', '3%']);
   const imgScale = useTransform(scrollYProgress, [0, 1], [1.14, 1.0]);
 
   return (
@@ -28,28 +55,20 @@ export function CinematicCraftBanner() {
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E0B09] via-[#0E0B09]/55 to-[#0E0B09]" />
 
-      {/* ETERNA-style Dual-Layer Kinetic Typography */}
+      {/* Dual-Layer Continuous Infinite Kinetic Typography + Scroll Parallax */}
       <div className="relative z-10 flex flex-col gap-3 sm:gap-5 overflow-hidden">
-        <motion.div
-          style={{ x: line1X }}
-          className="whitespace-nowrap font-serif uppercase text-[11vw] sm:text-[7.5vw] leading-[0.92] tracking-[-0.03em]"
-        >
-          <span className="text-outline-ivory">PARQUET MACIZO</span>
-          <span className="mx-6 text-[#C8332B]">·</span>
-          <span className="italic font-light text-[#E2C193]">PULIDO SIN POLVILLO</span>
-          <span className="mx-6 text-[#C8332B]">·</span>
-          <span className="text-outline-ivory">ENTABLONADOS</span>
+        <motion.div style={{ x: line1X }} className="w-full overflow-hidden">
+          <div className="flex w-max animate-cinema-left whitespace-nowrap font-serif uppercase text-[11vw] sm:text-[7.5vw] leading-[0.92] tracking-[-0.03em] will-change-transform">
+            <LineOne />
+            <LineOne />
+          </div>
         </motion.div>
 
-        <motion.div
-          style={{ x: line2X }}
-          className="whitespace-nowrap font-serif uppercase text-[11vw] sm:text-[7.5vw] leading-[0.92] tracking-[-0.03em]"
-        >
-          <span className="text-[#F6F1E9]">VINÍLICOS SPC</span>
-          <span className="mx-6 text-[#C99B63]">·</span>
-          <span className="text-outline-gold">OFICIAL KEKOL</span>
-          <span className="mx-6 text-[#C99B63]">·</span>
-          <span className="italic font-light text-[#F6F1E9]">LIBERTAD 194</span>
+        <motion.div style={{ x: line2X }} className="w-full overflow-hidden">
+          <div className="flex w-max animate-cinema-right whitespace-nowrap font-serif uppercase text-[11vw] sm:text-[7.5vw] leading-[0.92] tracking-[-0.03em] will-change-transform">
+            <LineTwo />
+            <LineTwo />
+          </div>
         </motion.div>
       </div>
 
