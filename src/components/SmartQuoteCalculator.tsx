@@ -2,11 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
-  Calculator,
   CalendarClock,
   Check,
   ChevronDown,
-  Layers,
   MapPin,
   Sparkles,
 } from 'lucide-react';
@@ -194,10 +192,6 @@ export function SmartQuoteCalculator() {
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C99B63] mb-4">
-            <Calculator className="w-3.5 h-3.5 text-[#C8332B]" />
-            Asesoramiento Directo y Personalizado
-          </div>
           <h2 className="font-serif text-4xl sm:text-5xl leading-[1.04] tracking-tight">
             Contanos sobre tu piso y{' '}
             <span className="italic font-light text-[#E2C193]">hablalo directo con nosotros.</span>
@@ -339,7 +333,6 @@ export function SmartQuoteCalculator() {
             {/* Summary Specs */}
             <div className="space-y-3.5 text-sm">
               <div className="flex items-start gap-3">
-                <Layers className="w-4 h-4 text-[#C8332B] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-wider text-[#F6F1E9]/50">
                     Sistema Recomendado

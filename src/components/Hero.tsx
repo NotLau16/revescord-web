@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Award, MapPin, MessageCircle, Sparkles, Star } from 'lucide-react';
-import { BUSINESS, buildWhatsAppLink } from '../data/revescord';
+import { ArrowDownRight, ArrowUpRight, MapPin, MessageCircle } from 'lucide-react';
+import { buildWhatsAppLink } from '../data/revescord';
 
 export function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -123,22 +123,6 @@ export function Hero() {
         className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 my-auto py-8"
       >
         <div className="max-w-3xl">
-          {/* Top Eyebrow Pills */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="flex flex-wrap items-center gap-2.5 mb-7"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C8332B]/50 bg-[#C8332B]/18 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#F6F1E9] backdrop-blur-md">
-              <Sparkles className="w-3.5 h-3.5 text-[#E0443B]" />
-              Nuevo · Pulido 100% Sin Polvillo
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C99B63]/30 bg-[#17120E]/70 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#E2C193] backdrop-blur-md">
-              Desde 1985 · +41 Años en Córdoba
-            </span>
-          </motion.div>
-
           {/* Masked Kinetic Display Headline */}
           <h1 className="font-serif text-[2.85rem] sm:text-6xl lg:text-[5.25rem] leading-[0.98] tracking-[-0.025em] text-[#F6F1E9]">
             <span className="block overflow-hidden">
@@ -217,72 +201,6 @@ export function Hero() {
               <ArrowDownRight className="w-4 h-4 text-[#C99B63] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </a>
           </motion.div>
-        </div>
-      </motion.div>
-
-      {/* Bottom Architectural Telemetry & Credibility Strip */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.85, delay: 0.85 }}
-        className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-6"
-      >
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 rounded-2xl border border-[#F6F1E9]/12 bg-[#140F0C]/75 p-4 sm:p-5 backdrop-blur-xl">
-          <a
-            href={BUSINESS.googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-start gap-3 pr-2 hover:opacity-95"
-          >
-            <MapPin className="w-4 h-4 text-[#C8332B] shrink-0 mt-0.5" />
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C99B63]">
-                Showroom Centro
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-[#F6F1E9] group-hover:text-[#E2C193] transition-colors">
-                Libertad 194, Córdoba
-              </div>
-            </div>
-          </a>
-
-          <div className="flex items-start gap-3">
-            <Award className="w-4 h-4 text-[#C99B63] shrink-0 mt-0.5" />
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C99B63]">
-                Insumos Oficiales
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-[#F6F1E9]">
-                Distribuidor Oficial Kekol
-              </div>
-            </div>
-          </div>
-
-          <a href="#resenas" className="group flex items-start gap-3">
-            <Star className="w-4 h-4 text-[#C99B63] fill-[#C99B63] shrink-0 mt-0.5" />
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C99B63]">
-                Google Maps
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-[#F6F1E9] group-hover:text-[#E2C193] transition-colors">
-                {BUSINESS.googleRating} ★ ({BUSINESS.googleReviewsCount} reseñas)
-              </div>
-            </div>
-          </a>
-
-          <div className="flex items-start gap-3 justify-between">
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C99B63]">
-                Atención Directa
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-[#F6F1E9] tabular-nums">
-                {BUSINESS.whatsappPrimary}
-              </div>
-            </div>
-            <div className="hidden sm:flex flex-col items-end font-mono text-[9px] text-[#F6F1E9]/45">
-              <span>31°24&apos;S</span>
-              <span>64°10&apos;W</span>
-            </div>
-          </div>
         </div>
       </motion.div>
     </section>

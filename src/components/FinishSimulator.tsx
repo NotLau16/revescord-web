@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowUpRight, Sparkles, SunMedium } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { FINISH_OPTIONS, buildWhatsAppLink } from '../data/revescord';
 
 export function FinishSimulator() {
@@ -30,8 +30,7 @@ export function FinishSimulator() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C99B63] mb-4">
-            <SunMedium className="w-4 h-4 text-[#C8332B]" />
+          <div className="inline-flex items-center font-mono text-[11px] uppercase tracking-[0.2em] text-[#C99B63] mb-4">
             Laboratorio Interactivo de Acabados
           </div>
           <h2 className="font-serif text-4xl sm:text-5xl leading-[1.05] tracking-tight">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowLeftRight, CheckCircle2, Sparkles, Wind } from 'lucide-react';
+import { ArrowLeftRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { RESTORATION_STEPS, buildWhatsAppLink } from '../data/revescord';
 
 export function BeforeAfterDustFree() {
@@ -58,16 +58,6 @@ export function BeforeAfterDustFree() {
         {/* Section Header */}
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#C8332B]/25 bg-[#C8332B]/8 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C8332B] mb-5"
-            >
-              <Wind className="w-3.5 h-3.5" />
-              Tecnología de Última Generación
-            </motion.div>
-
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -184,29 +174,6 @@ export function BeforeAfterDustFree() {
                   {Math.round(sliderPos)}% / {Math.round(100 - sliderPos)}%
                 </span>
               </div>
-            </div>
-
-            {/* Quick interactive preset buttons */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                {[
-                  { label: 'Antes', val: 85 },
-                  { label: '50 / 50', val: 50 },
-                  { label: 'Restaurado', val: 14 },
-                ].map((preset) => (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    onClick={() => setSliderPos(preset.val)}
-                    className="rounded-full border border-[#1A1410]/15 bg-[#EBE3D6] hover:bg-[#1A1410] hover:text-[#F6F1E9] px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#1A1410] transition-colors cursor-pointer"
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-              <span className="font-mono text-[11px] text-[#6A5D52]">
-                * Simulación editorial del proceso de pulido e hidrolaqueado
-              </span>
             </div>
           </motion.div>
 

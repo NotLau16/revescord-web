@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, Layers, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowUpRight, Check, SlidersHorizontal, X } from 'lucide-react';
 import {
-  BUSINESS,
   CATALOG_CATEGORIES,
   CATALOG_ITEMS,
   CatalogCategory,
@@ -37,29 +36,13 @@ export function CatalogSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+        <div className="mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C99B63] mb-4">
-              <Layers className="w-3.5 h-3.5 text-[#C8332B]" />
-              Soluciones Integrales en Pisos
-            </div>
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.04] tracking-tight">
               Materiales nobles,{' '}
               <span className="italic font-light text-[#E2C193]">colocación de precisión.</span>
             </h2>
           </div>
-
-          <a
-            href={buildWhatsAppLink(
-              'Hola RevesCord! Estuve viendo los productos en la web y quiero consultar directamente con ustedes.'
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group self-start lg:self-end inline-flex items-center gap-2.5 rounded-full border border-[#C99B63]/35 bg-[#17120E] hover:border-[#C8332B] hover:bg-[#C8332B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-all"
-          >
-            <span>Consultar Directo por WhatsApp</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
         </div>
 
         {/* Animated layoutId Category Filter Bar */}
