@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import { RevesCordLogo } from './RevesCordLogo';
@@ -24,6 +24,20 @@ export function Navbar() {
     setScrolled(latest > 48);
   });
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileOpen]);
+
   return (
     <>
       {/* Continuous top scroll progress laser beam */}
@@ -33,14 +47,21 @@ export function Navbar() {
       />
 
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? 'py-3 bg-[#0E0B09]/88 backdrop-blur-xl border-b border-[#F6F1E9]/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
-            : 'py-5 bg-gradient-to-b from-[#0E0B09]/85 via-[#0E0B09]/40 to-transparent'
+        className={`fixed top-0 inset-x-0 z-[68] transition-all duration-500 ${
+          mobileOpen
+            ? 'py-4 bg-[#0E0B09] border-b border-[#F6F1E9]/10'
+            : scrolled
+              ? 'py-3 bg-[#0E0B09]/88 backdrop-blur-xl border-b border-[#F6F1E9]/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
+              : 'py-5 bg-gradient-to-b from-[#0E0B09]/85 via-[#0E0B09]/40 to-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
-          <a href="#inicio" aria-label="RevesCord Inicio" className="group">
+          <a
+            href="#inicio"
+            aria-label="RevesCord Inicio"
+            onClick={() => setMobileOpen(false)}
+            className="group"
+          >
             <RevesCordLogo size="sm" showFounder />
           </a>
 
@@ -112,10 +133,9 @@ export function Navbar() {
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * idx }}
-                  className="py-3.5 border-b border-[#F6F1E9]/10 font-serif text-2xl text-[#F6F1E9] flex items-center justify-between"
+                  className="py-3.5 border-b border-[#F6F1E9]/10 font-serif text-2xl text-[#F6F1E9] hover:text-[#E2C193] transition-colors flex items-center"
                 >
                   <span>{link.label}</span>
-                  <span className="font-mono text-xs text-[#C99B63]">0{idx + 1}</span>
                 </motion.a>
               ))}
             </nav>
