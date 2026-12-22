@@ -177,153 +177,36 @@ export function BeforeAfterDustFree() {
             </div>
           </motion.div>
 
-          {/* RIGHT: Custom Animated SVG Dust-Free Motion Graphic + 4-Step Timeline */}
+          {/* RIGHT: Photorealistic Dust-Free Machine Card + 4-Step Timeline */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            {/* Motion Graphic Card: Dust-Free Vacuum Extraction Visualizer */}
+            {/* Editorial Card: Dust-Free Vacuum Extraction Machine */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="rounded-3xl bg-[#140F0C] text-[#F6F1E9] p-6 border border-[#1A1410]/15 shadow-xl overflow-hidden relative"
+              className="rounded-3xl bg-[#140F0C] text-[#F6F1E9] p-5 sm:p-6 border border-[#1A1410]/15 shadow-xl overflow-hidden relative group"
             >
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C99B63]">
-                    Sistema de Aspiración Activa
-                  </div>
-                  <div className="font-serif text-xl text-[#F6F1E9]">
-                    Pulido Limpio · 0% Nube de Polvo
-                  </div>
+              <div className="mb-4">
+                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C99B63] font-medium">
+                  Sistema de Aspiración Activa
                 </div>
-                <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-1 font-mono text-[10px] text-emerald-300 uppercase">
-                  En vivo
-                </span>
+                <div className="font-serif text-xl sm:text-2xl text-[#F6F1E9] mt-0.5">
+                  Pulido Limpio · 0% Nube de Polvo
+                </div>
               </div>
 
-              {/* Bespoke Framer Motion SVG Animation of Dust-Free Sander */}
-              <div className="relative rounded-2xl bg-[#0E0B09] border border-[#F6F1E9]/10 p-3 overflow-hidden">
-                <svg viewBox="0 0 380 128" className="w-full h-auto" fill="none">
-                  {/* Wood plank base */}
-                  <rect x="8" y="96" width="364" height="22" rx="4" fill="#2A1E16" />
-                  {[48, 108, 168, 228, 288, 340].map((x) => (
-                    <line
-                      key={x}
-                      x1={x}
-                      y1="96"
-                      x2={x}
-                      y2="118"
-                      stroke="#140F0C"
-                      strokeWidth="1.5"
-                    />
-                  ))}
-
-                  {/* Restored glowing trail behind moving machine */}
-                  <motion.rect
-                    x="10"
-                    y="96"
-                    height="4"
-                    rx="2"
-                    fill="url(#shineGrad)"
-                    animate={{ width: [70, 290, 70] }}
-                    transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-
-                  {/* Moving Dust-Free Sanding Unit */}
-                  <motion.g
-                    animate={{ x: [18, 228, 18] }}
-                    transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                  >
-                    {/* Vacuum suction cone */}
-                    <path
-                      d="M42 94 L56 54 L88 54 L102 94 Z"
-                      fill="url(#suctionGrad)"
-                      opacity="0.35"
-                    />
-                    {/* Animated captured dust particles sucked UPWARD into filter */}
-                    {[0, 1, 2, 3, 4].map((p) => (
-                      <motion.circle
-                        key={p}
-                        cx={56 + p * 8}
-                        r={1.8}
-                        fill="#E2C193"
-                        animate={{
-                          cy: [94, 58, 36],
-                          opacity: [0, 1, 0],
-                        }}
-                        transition={{
-                          duration: 1.15,
-                          repeat: Infinity,
-                          delay: p * 0.2,
-                          ease: 'easeOut',
-                        }}
-                      />
-                    ))}
-
-                    {/* Machine chassis */}
-                    <rect
-                      x="38"
-                      y="64"
-                      width="68"
-                      height="26"
-                      rx="6"
-                      fill="#221A15"
-                      stroke="#C99B63"
-                      strokeWidth="1.2"
-                    />
-                    {/* Rotating drum indicator */}
-                    <motion.circle
-                      cx="56"
-                      cy="84"
-                      r="7"
-                      stroke="#C8332B"
-                      strokeWidth="2"
-                      strokeDasharray="6 4"
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
-                      style={{ originX: '56px', originY: '84px' }}
-                    />
-                    {/* Crimson Cyclone Filter Tank */}
-                    <rect
-                      x="58"
-                      y="22"
-                      width="28"
-                      height="36"
-                      rx="7"
-                      fill="#C8332B"
-                      stroke="#F6F1E9"
-                      strokeOpacity="0.4"
-                      strokeWidth="1"
-                    />
-                    <path
-                      d="M65 34 H79 M65 40 H79 M65 46 H75"
-                      stroke="#F6F1E9"
-                      strokeWidth="1.4"
-                      strokeLinecap="round"
-                    />
-                    {/* Handle */}
-                    <path
-                      d="M96 66 L112 24 L124 24"
-                      stroke="#F6F1E9"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </motion.g>
-
-                  <defs>
-                    <linearGradient id="shineGrad" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#C99B63" stopOpacity="0.2" />
-                      <stop offset="100%" stopColor="#E2C193" stopOpacity="0.95" />
-                    </linearGradient>
-                    <linearGradient id="suctionGrad" x1="0" y1="1" x2="0" y2="0">
-                      <stop offset="0%" stopColor="#E2C193" stopOpacity="0.7" />
-                      <stop offset="100%" stopColor="#C8332B" stopOpacity="0.1" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-
-                <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-[#F6F1E9]/65 px-1">
+              {/* Photorealistic Dust-Free Sander Photo with subtle motion */}
+              <div className="relative aspect-[16/10] rounded-2xl bg-[#0E0B09] border border-[#F6F1E9]/10 overflow-hidden">
+                <motion.img
+                  src="/images/dust-free-sander.jpg"
+                  alt="Pulidora profesional con aspiración ciclónica sin polvillo sobre parquet espiga"
+                  className="w-full h-full object-cover"
+                  animate={{ scale: [1.01, 1.06, 1.01] }}
+                  transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0B09]/80 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-x-3.5 bottom-3 flex items-center justify-between text-[11px] font-medium text-[#F6F1E9]/90">
                   <span>Aspiración ciclónica directa</span>
                   <span className="text-[#E2C193]">Ambientes protegidos</span>
                 </div>
