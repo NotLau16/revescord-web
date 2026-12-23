@@ -84,7 +84,7 @@ export function Hero() {
           >
             <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 pt-14">
               <div className="max-w-3xl">
-                <h1 className="font-serif text-[2.7rem] sm:text-6xl lg:text-[5.35rem] leading-[0.97] tracking-[-0.025em] text-[#F6F1E9]">
+                <h1 className="font-serif text-[2.65rem] sm:text-6xl lg:text-[5rem] leading-[0.98] tracking-[-0.025em] text-[#F6F1E9]">
                   <span className="block overflow-hidden">
                     <motion.span
                       className="block"
@@ -92,7 +92,7 @@ export function Hero() {
                       animate={{ y: '0%' }}
                       transition={{ duration: 0.78, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      La marca del
+                      Venta, colocación y
                     </motion.span>
                   </span>
                   <span className="block overflow-hidden">
@@ -102,8 +102,8 @@ export function Hero() {
                       animate={{ y: '0%' }}
                       transition={{ duration: 0.78, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      parquet{' '}
-                      <span className="not-italic font-normal text-[#F6F1E9]">en Córdoba.</span>
+                      restauración{' '}
+                      <span className="not-italic font-normal text-[#F6F1E9]">de pisos.</span>
                     </motion.span>
                   </span>
                 </h1>
@@ -121,11 +121,10 @@ export function Hero() {
                     className="hidden sm:block mt-3 h-[2px] w-12 shrink-0 bg-[#C8332B]"
                   />
                   <p className="text-base sm:text-lg leading-relaxed text-[#F6F1E9]/84 font-light">
-                    Venta, colocación y restauración artesanal de{' '}
                     <strong className="font-semibold text-[#F6F1E9]">
-                      parquet, entablonados, pisos vinílicos SPC y flotantes
-                    </strong>
-                    . Pulido e hidrolaqueado{' '}
+                      Parquet, entablonados, pisos vinílicos SPC y flotantes
+                    </strong>{' '}
+                    en Córdoba. Pulido e hidrolaqueado{' '}
                     <strong className="font-semibold text-[#E2C193]">sin polvillo</strong> y
                     distribución oficial <strong className="font-semibold text-[#F6F1E9]">Kekol</strong>.
                   </p>
