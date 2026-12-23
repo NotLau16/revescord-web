@@ -226,19 +226,30 @@ export function ShowroomContact() {
               </a>
             </div>
 
-            <div className="pt-3 border-t border-[#F6F1E9]/10 flex flex-col gap-2">
+            <div className="pt-3 border-t border-[#F6F1E9]/10 flex flex-col gap-3">
               <a
                 href={BUSINESS.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Facebook de RevesCord"
-                className="flex items-center justify-between rounded-xl border border-[#F6F1E9]/12 hover:border-[#C99B63]/45 bg-[#0E0B09]/80 px-3.5 py-2 text-xs font-medium text-[#F6F1E9]/82 hover:text-[#F6F1E9] transition-colors"
+                aria-label="Seguinos en Facebook RevesCord"
+                className="group w-full flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#1877F2] via-[#3B82F6] to-[#C99B63] p-[1.5px] shadow-[0_10px_28px_rgba(24,119,242,0.28)] transition-transform hover:-translate-y-0.5"
               >
-                <span className="inline-flex items-center gap-2">
-                  <FacebookIcon className="w-3.5 h-3.5 text-[#E2C193]" />
-                  Facebook
-                </span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                <div className="w-full flex items-center justify-between gap-2 rounded-[14.5px] bg-[#160F0D]/90 group-hover:bg-[#160F0D]/75 px-4 py-3 transition-colors">
+                  <span className="inline-flex items-center gap-2.5 min-w-0">
+                    <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#1877F2] to-[#4A9BF6] flex items-center justify-center shrink-0">
+                      <FacebookIcon className="w-4 h-4 text-white" />
+                    </span>
+                    <span className="flex flex-col leading-tight min-w-0">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E2C193]">
+                        Facebook
+                      </span>
+                      <span className="text-sm font-bold text-[#F6F1E9] truncate">
+                        RevesCord
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#E2C193] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
               </a>
 
               <a
