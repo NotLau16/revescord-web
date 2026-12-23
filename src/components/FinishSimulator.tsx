@@ -170,7 +170,7 @@ export function FinishSimulator() {
                             initial={{ width: 0 }}
                             animate={{ width: `${meter.pct}%` }}
                             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                            className="h-full rounded-full bg-gradient-to-r from-[#C8332B] to-[#C99B63]"
+                            className="h-full rounded-full bg-[#E86A2C]"
                           />
                         </div>
                       </div>
