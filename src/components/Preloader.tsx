@@ -93,12 +93,13 @@ export function Preloader({ onComplete }: PreloaderProps) {
               />
             </div>
 
-            <div className="mt-4 flex items-center gap-4 text-xs tracking-[0.18em] text-[#C99B63]/90 uppercase font-medium">
-              <span>Córdoba</span>
-              <span className="h-1 w-1 rounded-full bg-[#C8332B]" />
-              <span className="tabular-nums text-[#F6F1E9] font-semibold">{year}</span>
-              <span className="h-1 w-1 rounded-full bg-[#C8332B]" />
-              <span>La Marca del Parquet</span>
+            <div className="mt-4 flex flex-col items-center gap-1.5 text-xs tracking-[0.18em] text-[#C99B63]/90 uppercase font-medium">
+              <div className="flex items-center gap-3">
+                <span>Córdoba</span>
+                <span className="h-1 w-1 rounded-full bg-[#C8332B]" />
+                <span className="tabular-nums text-[#F6F1E9] font-semibold">{year}</span>
+              </div>
+              <span className="text-[11px] tracking-[0.2em]">La Marca del Parquet</span>
             </div>
           </motion.div>
         </motion.div>
