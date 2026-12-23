@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { ArrowUpRight, Clock, MapPin, X } from 'lucide-react';
+import { ArrowUpRight, MapPin, X } from 'lucide-react';
 import { BUSINESS } from '../data/revescord';
 
 maplibregl.setWorkerUrl(workerUrl);
@@ -285,17 +285,6 @@ export const RevesCordCustomMap: React.FC = () => {
               >
                 <X className="w-4 h-4" />
               </button>
-            </div>
-
-            <div className="text-xs text-[#F6F1E9]/80 space-y-1.5">
-              <p className="font-semibold text-[#F6F1E9]">
-                {BUSINESS.address} · {BUSINESS.postalCode}
-              </p>
-              <p className="text-[11px] text-[#F6F1E9]/60">A pasos de Mercado Norte</p>
-              <div className="flex items-start gap-1.5 text-[11px] text-[#E2C193] pt-0.5">
-                <Clock className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                <span>Lun–Vie 9:00–13:30 / 14:00–17:30 · Sáb 9:00–11:00</span>
-              </div>
             </div>
 
             <a
