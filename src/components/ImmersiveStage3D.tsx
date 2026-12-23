@@ -203,10 +203,6 @@ export function ImmersiveStage3D() {
             Explorá cada sistema{' '}
             <span className="italic font-light text-[#E2C193]">en perspectiva.</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#F6F1E9]/68 font-light">
-            Girá el escenario para comparar la estructura y terminación de nuestras líneas
-            principales.
-          </p>
         </div>
 
         {/* 3D PERSPECTIVE CAROUSEL STAGE + MONUMENTAL BACKDROP WORDMARK */}

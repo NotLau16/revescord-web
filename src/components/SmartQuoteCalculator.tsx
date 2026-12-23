@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, ChevronDown, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, MapPin } from 'lucide-react';
 import { BUSINESS, buildWhatsAppLink } from '../data/revescord';
 
 interface LuxurySelectProps {
@@ -299,8 +299,7 @@ export function SmartQuoteCalculator() {
 
           {/* Right: Crystal-Clear WhatsApp Summary Card (anyone understands it in 1 second) */}
           <div className="lg:col-span-5 rounded-3xl border border-[#C99B63]/35 bg-gradient-to-b from-[#1B1410] to-[#0E0B09] p-6 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63] mb-5">
-              <MessageCircle className="w-4 h-4 text-[#C8332B]" />
+            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63] mb-5">
               Resumen listo para enviar
             </div>
 

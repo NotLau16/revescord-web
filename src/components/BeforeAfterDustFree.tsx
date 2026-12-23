@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { CheckCircle2, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { RESTORATION_STEPS, buildWhatsAppLink } from '../data/revescord';
 
 export function BeforeAfterDustFree() {
@@ -305,9 +305,8 @@ export function BeforeAfterDustFree() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1A1410] hover:bg-[#C8332B] text-[#F6F1E9] px-6 py-4 text-sm font-semibold transition-colors shadow-lg"
+              className="inline-flex items-center justify-center rounded-full bg-[#1A1410] hover:bg-[#C8332B] text-[#F6F1E9] px-6 py-4 text-sm font-semibold transition-colors shadow-lg"
             >
-              <CheckCircle2 className="w-4 h-4 text-[#E2C193]" />
               Solicitar Diagnóstico Sin Polvillo por WhatsApp
             </a>
           </div>

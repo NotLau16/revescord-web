@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowUpRight, Award, ShieldCheck } from 'lucide-react';
-import { BUSINESS, KEKOL_LINES, buildWhatsAppLink } from '../data/revescord';
+import { ArrowUpRight, Award } from 'lucide-react';
+import { KEKOL_LINES, buildWhatsAppLink } from '../data/revescord';
 
 function AnimatedStat({
   value,
@@ -58,22 +58,18 @@ export function KekolHeritageSection() {
             {
               num: <AnimatedStat value={41} prefix="+" />,
               label: 'Años de trayectoria',
-              sub: 'Experiencia en pisos en Córdoba',
             },
             {
               num: <AnimatedStat value={0} suffix="%" />,
               label: 'Polvillo en obra',
-              sub: 'Máquinas con aspiración integrada',
             },
             {
               num: <AnimatedStat value={4.2} suffix="★" decimals={1} />,
               label: 'Calificación Google',
-              sub: `${BUSINESS.googleReviewsCount} reseñas de clientes reales`,
             },
             {
               num: <AnimatedStat value={100} suffix="%" />,
               label: 'Respaldo oficial Kekol',
-              sub: 'Venta a particulares y colocadores',
             },
           ].map((stat, idx) => (
             <motion.div
@@ -88,7 +84,6 @@ export function KekolHeritageSection() {
               <div className="mt-2 font-semibold text-sm sm:text-base text-[#F6F1E9]">
                 {stat.label}
               </div>
-              <div className="mt-1 text-xs text-[#F6F1E9]/55 leading-relaxed">{stat.sub}</div>
             </motion.div>
           ))}
         </div>
@@ -147,10 +142,6 @@ export function KekolHeritageSection() {
                 Consultar Insumos Kekol
                 <ArrowUpRight className="w-4 h-4" />
               </a>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#F6F1E9]/15 px-4 py-3 text-xs font-mono text-[#E2C193]">
-                <ShieldCheck className="w-4 h-4 text-[#C8332B]" />
-                Stock original en Libertad 194
-              </div>
             </div>
           </div>
 

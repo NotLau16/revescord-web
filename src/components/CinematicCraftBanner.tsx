@@ -1,7 +1,5 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
-import { buildWhatsAppLink } from '../data/revescord';
 
 function LineOne() {
   return (
@@ -78,19 +76,6 @@ export function CinematicCraftBanner() {
           Asesoramiento directo en nuestro showroom del centro de Córdoba para particulares,
           arquitectos y colocadores.
         </p>
-        <div className="mt-6">
-          <a
-            href={buildWhatsAppLink(
-              'Hola RevesCord! Quiero consultarles directamente por pisos y asesoramiento para mi ambiente.'
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 rounded-full border border-[#C99B63]/45 bg-[#16110D]/85 hover:bg-[#C8332B] hover:border-[#C8332B] px-7 py-3.5 text-xs sm:text-sm font-semibold text-[#F6F1E9] backdrop-blur-md transition-all"
-          >
-            <span>Hablar Directo con RevesCord</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </div>
       </div>
     </section>
   );
