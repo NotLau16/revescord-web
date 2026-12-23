@@ -193,7 +193,7 @@ export function SmartQuoteCalculator() {
   return (
     <section
       id="asesor"
-      className="relative bg-[#15100D] text-[#F6F1E9] py-14 sm:py-24 border-t border-[#F6F1E9]/10 overflow-x-clip"
+      className="relative z-20 bg-[#15100D] text-[#F6F1E9] py-14 sm:py-24 border-t border-[#F6F1E9]/10 overflow-x-clip"
     >
       <div className="pointer-events-none absolute inset-0 architectural-grid opacity-50" />
 
