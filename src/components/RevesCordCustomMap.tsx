@@ -148,7 +148,12 @@ export const RevesCordCustomMap: React.FC = () => {
         pitch: 0,
         bearing: 0,
         attributionControl: false,
-        cooperativeGestures: false,
+        cooperativeGestures: true,
+        locale: {
+          'CooperativeGesturesHandler.WindowsHelpText': 'Usá Ctrl + rueda para hacer zoom en el mapa',
+          'CooperativeGesturesHandler.MacHelpText': 'Usá ⌘ + rueda para hacer zoom en el mapa',
+          'CooperativeGesturesHandler.MobileHelpText': 'Usá dos dedos para mover el mapa',
+        },
       });
     } catch {
       window.clearTimeout(fallbackTimer);
