@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, ChevronDown, MapPin } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import { BUSINESS, buildWhatsAppLink } from '../data/revescord';
 
 interface LuxurySelectProps {
@@ -360,7 +360,6 @@ export function SmartQuoteCalculator() {
                 href="#showroom"
                 className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 hover:border-[#C99B63] bg-[#17120E]/70 px-5 py-3 text-xs font-medium text-[#F6F1E9]/88 transition-colors"
               >
-                <MapPin className="w-3.5 h-3.5 text-[#C99B63]" />
                 O acercate al Local · Libertad 190
               </a>
               <p className="text-center text-[10px] text-[#F6F1E9]/48 pt-0.5">

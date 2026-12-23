@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { buildWhatsAppLink } from '../data/revescord';
 
 export function Hero() {
@@ -144,7 +144,6 @@ export function Hero() {
                     rel="noopener noreferrer"
                     className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-[#C8332B] px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-semibold tracking-wide text-[#F6F1E9] shadow-[0_14px_34px_rgba(200,51,43,0.4)] transition-all hover:bg-[#E0443B] hover:-translate-y-0.5"
                   >
-                    <MessageCircle className="w-4 h-4" />
                     <span>Consultá Directo por WhatsApp</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
@@ -153,7 +152,6 @@ export function Hero() {
                     href="#showroom"
                     className="group inline-flex items-center gap-2.5 rounded-full border border-[#F6F1E9]/25 bg-[#17120E]/75 px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-medium text-[#F6F1E9] transition-all hover:border-[#C99B63] hover:bg-[#17120E]/95"
                   >
-                    <MapPin className="w-4 h-4 text-[#C99B63]" />
                     <span>Acercate al Local · Libertad 190</span>
                     <ArrowDownRight className="w-4 h-4 text-[#C99B63] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                   </a>

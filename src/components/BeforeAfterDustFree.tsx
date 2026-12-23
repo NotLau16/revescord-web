@@ -273,16 +273,7 @@ export function BeforeAfterDustFree() {
                       />
                     )}
                     <div className="flex items-center justify-between gap-3 pl-2">
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={`font-mono text-xs font-semibold ${
-                            isActive ? 'text-[#C8332B]' : 'text-[#6A5D52]'
-                          }`}
-                        >
-                          {item.step}
-                        </span>
-                        <span className="font-semibold text-sm sm:text-[15px]">{item.title}</span>
-                      </div>
+                      <span className="font-semibold text-sm sm:text-[15px]">{item.title}</span>
                       <span
                         className={`font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0 ${
                           isActive
@@ -297,7 +288,7 @@ export function BeforeAfterDustFree() {
                       <motion.p
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
-                        className="mt-2.5 pl-9 pr-2 text-xs sm:text-sm leading-relaxed text-[#F6F1E9]/78"
+                        className="mt-2.5 pl-2 pr-2 text-xs sm:text-sm leading-relaxed text-[#F6F1E9]/78"
                       >
                         {item.detail}
                       </motion.p>
