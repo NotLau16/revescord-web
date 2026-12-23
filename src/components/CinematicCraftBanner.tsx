@@ -21,7 +21,7 @@ function LineTwo() {
       <span className="mx-6 sm:mx-8 text-[#C99B63]">·</span>
       <span className="text-outline-gold">OFICIAL KEKOL</span>
       <span className="mx-6 sm:mx-8 text-[#C99B63]">·</span>
-      <span className="italic font-light text-[#F6F1E9]">LIBERTAD 194</span>
+      <span className="italic font-light text-[#F6F1E9]">LIBERTAD 190</span>
       <span className="mx-6 sm:mx-8 text-[#C99B63]">·</span>
     </span>
   );

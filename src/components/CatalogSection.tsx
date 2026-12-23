@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, SlidersHorizontal, X } from 'lucide-react';
 import {
   CATALOG_CATEGORIES,
   CATALOG_ITEMS,
@@ -9,8 +9,12 @@ import {
   buildWhatsAppLink,
 } from '../data/revescord';
 
+const SECTION_CATEGORIES = CATALOG_CATEGORIES.filter(
+  (cat): cat is { id: Exclude<CatalogCategory, 'todos'>; label: string } => cat.id !== 'todos'
+);
+
 export function CatalogSection() {
-  const [activeCategory, setActiveCategory] = useState<CatalogCategory>('todos');
+  const [openCategories, setOpenCategories] = useState<Exclude<CatalogCategory, 'todos'>[]>([]);
   const [selectedItem, setSelectedItem] = useState<CatalogItem | null>(null);
 
   useEffect(() => {
@@ -22,10 +26,11 @@ export function CatalogSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedItem]);
 
-  const filtered =
-    activeCategory === 'todos'
-      ? CATALOG_ITEMS
-      : CATALOG_ITEMS.filter((item) => item.category === activeCategory);
+  const toggleCategory = (id: Exclude<CatalogCategory, 'todos'>) => {
+    setOpenCategories((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   return (
     <section
@@ -36,107 +41,190 @@ export function CatalogSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-10 sm:mb-12">
           <div className="max-w-2xl">
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.04] tracking-tight">
               Materiales nobles,{' '}
               <span className="italic font-light text-[#E2C193]">colocación de precisión.</span>
             </h2>
+            <p className="mt-4 text-sm sm:text-base text-[#F6F1E9]/68 leading-relaxed">
+              Tocá las secciones que te interese ver para desplegar los materiales y sus fichas técnicas.
+            </p>
           </div>
         </div>
 
-        {/* Animated layoutId Category Filter Bar */}
-        <div className="flex flex-wrap items-center gap-2 mb-12 p-2 rounded-2xl border border-[#F6F1E9]/10 bg-[#140F0C]/90 w-fit">
-          {CATALOG_CATEGORIES.map((cat) => {
-            const active = activeCategory === cat.id;
+        {/* Collapsible Category Sections (all closed by default) */}
+        <div className="space-y-3 sm:space-y-4">
+          {SECTION_CATEGORIES.map((cat) => {
+            const items = CATALOG_ITEMS.filter((item) => item.category === cat.id);
+            const isOpen = openCategories.includes(cat.id);
+            const panelId = `catalog-section-${cat.id}`;
+            const countLabel = items.length === 1 ? '1 opción' : `${items.length} opciones`;
+
             return (
-              <button
+              <div
                 key={cat.id}
-                type="button"
-                onClick={() => setActiveCategory(cat.id)}
-                className={`relative px-4 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
-                  active ? 'text-[#F6F1E9]' : 'text-[#F6F1E9]/62 hover:text-[#F6F1E9]'
+                className={`rounded-3xl border transition-colors overflow-hidden ${
+                  isOpen
+                    ? 'border-[#C99B63]/40 bg-[#140F0C]'
+                    : 'border-[#F6F1E9]/10 bg-[#140F0C]/80 hover:border-[#C99B63]/30'
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="catalogFilterPill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-[#C8332B] shadow-[0_6px_20px_rgba(200,51,43,0.4)]"
-                  />
-                )}
-                <span className="relative z-10">{cat.label}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => toggleCategory(cat.id)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  className="w-full px-5 sm:px-7 py-5 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <span
+                      className={`w-2.5 h-2.5 rounded-full shrink-0 transition-colors ${
+                        isOpen ? 'bg-[#C8332B] shadow-[0_0_12px_rgba(200,51,43,0.7)]' : 'bg-[#C99B63]/55 group-hover:bg-[#E2C193]'
+                      }`}
+                    />
+                    <div className="min-w-0">
+                      <h3
+                        className={`font-serif text-xl sm:text-2xl leading-snug transition-colors ${
+                          isOpen ? 'text-[#E2C193]' : 'text-[#F6F1E9] group-hover:text-[#E2C193]'
+                        }`}
+                      >
+                        {cat.label}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-[#F6F1E9]/52 truncate">
+                        {countLabel} · {items.map((item) => item.categoryLabel).filter((v, i, a) => a.indexOf(v) === i).join(' / ')}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span
+                      className={`hidden sm:inline-block rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${
+                        isOpen
+                          ? 'bg-[#C8332B]/18 text-[#E2C193]'
+                          : 'bg-[#F6F1E9]/6 text-[#F6F1E9]/65 group-hover:text-[#F6F1E9]'
+                      }`}
+                    >
+                      {isOpen ? 'Ocultar' : 'Ver'}
+                    </span>
+                    <span
+                      className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all ${
+                        isOpen
+                          ? 'bg-[#C8332B] border-[#C8332B] text-[#F6F1E9]'
+                          : 'border-[#F6F1E9]/15 text-[#F6F1E9]/80 group-hover:border-[#C99B63] group-hover:text-[#E2C193]'
+                      }`}
+                    >
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-300 ${
+                          isOpen ? 'rotate-180' : 'rotate-0'
+                        }`}
+                      />
+                    </span>
+                  </div>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={panelId}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 sm:px-7 pb-6 sm:pb-7 pt-1 border-t border-[#F6F1E9]/8">
+                        <div
+                          className={`mt-5 grid gap-5 sm:gap-6 ${
+                            items.length > 1 ? 'md:grid-cols-2' : 'grid-cols-1'
+                          }`}
+                        >
+                          {items.map((item) => {
+                            const isSingle = items.length === 1;
+                            return (
+                              <article
+                                key={item.id}
+                                onClick={() => setSelectedItem(item)}
+                                className={`group relative rounded-3xl border border-[#F6F1E9]/10 bg-[#15100D] overflow-hidden cursor-pointer hover:border-[#C99B63]/45 transition-all hover:-translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.45)] ${
+                                  isSingle ? 'grid md:grid-cols-12' : 'flex flex-col'
+                                }`}
+                              >
+                                {/* Image container */}
+                                <div
+                                  className={`relative overflow-hidden bg-[#1D1611] ${
+                                    isSingle
+                                      ? 'aspect-[4/3] md:aspect-auto md:col-span-5 md:min-h-[260px]'
+                                      : 'aspect-[4/3]'
+                                  }`}
+                                >
+                                  <img
+                                    src={item.image}
+                                    alt={item.title}
+                                    className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108 ${item.imageClass ?? 'object-center'}`}
+                                  />
+                                  <div
+                                    className={`absolute inset-0 bg-gradient-to-t from-[#15100D] via-[#15100D]/20 to-transparent ${
+                                      isSingle ? 'md:bg-gradient-to-r md:from-transparent md:to-[#15100D]/80' : ''
+                                    }`}
+                                  />
+
+                                  {/* Animated Blueprint Corner Brackets on Hover */}
+                                  <div className="pointer-events-none absolute inset-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#E2C193]" />
+                                    <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#E2C193]" />
+                                    <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#C8332B]" />
+                                    <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#C8332B]" />
+                                  </div>
+
+                                  {/* Top Tag */}
+                                  <div className="absolute top-4 left-4 rounded-full bg-[#0E0B09]/80 backdrop-blur-md border border-[#F6F1E9]/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E2C193]">
+                                    {item.tag}
+                                  </div>
+                                </div>
+
+                                {/* Card Body */}
+                                <div
+                                  className={`p-6 flex-1 flex flex-col justify-between ${
+                                    isSingle ? 'md:col-span-7 md:p-8' : ''
+                                  }`}
+                                >
+                                  <div>
+                                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8332B] mb-2">
+                                      {item.categoryLabel}
+                                    </div>
+                                    <h4 className="font-serif text-2xl sm:text-[1.7rem] leading-snug text-[#F6F1E9] group-hover:text-[#E2C193] transition-colors">
+                                      {item.title}
+                                    </h4>
+                                    <p className="mt-1.5 font-mono text-xs text-[#C99B63]/85">
+                                      {item.subtitle}
+                                    </p>
+                                    <p className="mt-3 text-sm leading-relaxed text-[#F6F1E9]/68">
+                                      {item.description}
+                                    </p>
+                                  </div>
+
+                                  <div className="mt-6 pt-4 border-t border-[#F6F1E9]/10 flex items-center justify-between">
+                                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#F6F1E9]/75 group-hover:text-[#F6F1E9]">
+                                      <SlidersHorizontal className="w-3.5 h-3.5 text-[#C8332B]" />
+                                      Ver ficha técnica
+                                    </span>
+                                    <span className="w-9 h-9 rounded-full border border-[#F6F1E9]/15 group-hover:bg-[#C8332B] group-hover:border-[#C8332B] flex items-center justify-center transition-colors">
+                                      <ArrowUpRight className="w-4 h-4 text-[#F6F1E9]" />
+                                    </span>
+                                  </div>
+                                </div>
+                              </article>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             );
           })}
         </div>
-
-        {/* Morphing Editorial Cards Grid */}
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((item) => (
-              <motion.article
-                key={item.id}
-                layout
-                initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => setSelectedItem(item)}
-                className="group relative flex flex-col rounded-3xl border border-[#F6F1E9]/10 bg-[#15100D] overflow-hidden cursor-pointer hover:border-[#C99B63]/45 transition-all hover:-translate-y-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
-              >
-                {/* Image container */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#1D1611]">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108 ${item.imageClass ?? 'object-center'}`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#15100D] via-[#15100D]/20 to-transparent" />
-
-                  {/* Animated Blueprint Corner Brackets on Hover */}
-                  <div className="pointer-events-none absolute inset-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#E2C193]" />
-                    <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#E2C193]" />
-                    <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#C8332B]" />
-                    <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#C8332B]" />
-                  </div>
-
-                  {/* Top Tag */}
-                  <div className="absolute top-4 left-4 rounded-full bg-[#0E0B09]/80 backdrop-blur-md border border-[#F6F1E9]/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E2C193]">
-                    {item.tag}
-                  </div>
-                </div>
-
-                {/* Card Body */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8332B] mb-2">
-                      {item.categoryLabel}
-                    </div>
-                    <h3 className="font-serif text-2xl leading-snug text-[#F6F1E9] group-hover:text-[#E2C193] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 font-mono text-xs text-[#C99B63]/85">{item.subtitle}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-[#F6F1E9]/68 line-clamp-3">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-[#F6F1E9]/10 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#F6F1E9]/75 group-hover:text-[#F6F1E9]">
-                      <SlidersHorizontal className="w-3.5 h-3.5 text-[#C8332B]" />
-                      Ver ficha técnica
-                    </span>
-                    <span className="w-9 h-9 rounded-full border border-[#F6F1E9]/15 group-hover:bg-[#C8332B] group-hover:border-[#C8332B] flex items-center justify-center transition-colors">
-                      <ArrowUpRight className="w-4 h-4 text-[#F6F1E9]" />
-                    </span>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
       </div>
 
       {/* Animated Technical Spec Modal */}

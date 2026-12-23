@@ -23,18 +23,18 @@ export function ReviewsSection() {
   return (
     <section
       id="resenas"
-      className="relative bg-[#F6F1E9] text-[#1A1410] py-24 sm:py-32 overflow-hidden"
+      className="relative bg-[#F6F1E9] text-[#1A1410] py-12 sm:py-16 overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 architectural-grid-light opacity-70" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C8332B] mb-4">
-              <Star className="w-3.5 h-3.5 fill-[#C8332B]" />
-              Reseñas Verificadas en Córdoba
+            <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#C8332B] mb-2">
+              <Star className="w-3 h-3 fill-[#C8332B]" />
+              Reseñas Verificadas
             </div>
-            <h2 className="font-serif text-4xl sm:text-5xl leading-[1.05] tracking-tight">
+            <h2 className="font-serif text-2xl sm:text-4xl leading-[1.08] tracking-tight">
               La confianza construida{' '}
               <span className="italic font-light text-[#C8332B]">obra tras obra.</span>
             </h2>
@@ -44,36 +44,36 @@ export function ReviewsSection() {
             href={BUSINESS.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-2xl border border-[#1A1410]/15 bg-[#EBE3D6] hover:bg-[#1A1410] hover:text-[#F6F1E9] px-5 py-3.5 transition-colors group self-start md:self-end"
+            className="inline-flex items-center gap-2.5 rounded-xl border border-[#1A1410]/15 bg-[#EBE3D6] hover:bg-[#1A1410] hover:text-[#F6F1E9] px-4 py-2.5 transition-colors self-start sm:self-end shrink-0"
           >
             <div>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-0.5">
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
-                    className={`w-3.5 h-3.5 ${
+                    className={`w-3 h-3 ${
                       i < 4 ? 'text-[#C8332B] fill-[#C8332B]' : 'text-[#C8332B]/40 fill-[#C8332B]/40'
                     }`}
                   />
                 ))}
-                <span className="ml-1.5 font-mono text-xs font-bold">{BUSINESS.googleRating}</span>
+                <span className="ml-1 font-mono text-[11px] font-bold">{BUSINESS.googleRating}</span>
               </div>
-              <div className="font-mono text-[10px] uppercase tracking-wider opacity-70 mt-0.5">
-                Ver {BUSINESS.googleReviewsCount} reseñas en Google Maps
+              <div className="font-mono text-[9.5px] uppercase tracking-wider opacity-70 mt-0.5">
+                {BUSINESS.googleReviewsCount} reseñas en Google
               </div>
             </div>
-            <ArrowUpRight className="w-4 h-4 shrink-0" />
+            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
           </a>
         </div>
 
-        {/* Centered Auto-Advancing Featured Review Card (every 4 seconds) */}
+        {/* Compact Auto-Advancing Featured Review Card (every 4 seconds) */}
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="max-w-4xl mx-auto rounded-3xl bg-[#140F0C] text-[#F6F1E9] p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden shadow-[0_28px_80px_rgba(26,20,16,0.22)]"
+          className="max-w-3xl mx-auto rounded-2xl sm:rounded-3xl bg-[#140F0C] text-[#F6F1E9] p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-[0_18px_50px_rgba(26,20,16,0.18)]"
         >
           {/* Thin animated 4-second progress bar */}
-          <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#F6F1E9]/10 overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-[#F6F1E9]/10 overflow-hidden">
             {!paused && (
               <motion.div
                 key={`progress-${active}`}
@@ -85,33 +85,33 @@ export function ReviewsSection() {
             )}
           </div>
 
-          <Quote className="w-12 h-12 text-[#C8332B]/40 mb-6" />
+          <Quote className="w-7 h-7 sm:w-8 sm:h-8 text-[#C8332B]/45 mb-3" />
 
-          <div className="min-h-[168px] flex items-center">
+          <div className="min-h-[112px] sm:min-h-[120px] flex items-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}
                 className="w-full"
-                initial={{ opacity: 0, x: 24 }}
+                initial={{ opacity: 0, x: 18 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, x: -18 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="font-serif text-xl sm:text-2xl lg:text-[1.82rem] leading-relaxed text-[#F6F1E9]">
+                <p className="font-serif text-base sm:text-xl leading-relaxed text-[#F6F1E9]">
                   “{REVIEWS[active].quote}”
                 </p>
-                <div className="mt-7 flex items-center justify-between gap-4">
+                <div className="mt-4 sm:mt-5 flex items-center justify-between gap-3">
                   <div>
-                    <div className="font-semibold text-base sm:text-lg text-[#E2C193]">
+                    <div className="font-semibold text-sm sm:text-base text-[#E2C193]">
                       {REVIEWS[active].author}
                     </div>
-                    <div className="font-mono text-xs text-[#F6F1E9]/55">
+                    <div className="font-mono text-[11px] text-[#F6F1E9]/55">
                       {REVIEWS[active].source}
                     </div>
                   </div>
                   <div className="flex items-center gap-0.5 shrink-0">
                     {[...Array(REVIEWS[active].rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-[#C99B63] fill-[#C99B63]" />
+                      <Star key={i} className="w-3.5 h-3.5 text-[#C99B63] fill-[#C99B63]" />
                     ))}
                   </div>
                 </div>
@@ -119,36 +119,36 @@ export function ReviewsSection() {
             </AnimatePresence>
           </div>
 
-          <div className="mt-9 pt-6 border-t border-[#F6F1E9]/10 flex items-center justify-between">
-            <div className="flex items-center gap-2">
+          <div className="mt-5 pt-4 border-t border-[#F6F1E9]/10 flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
               {REVIEWS.map((_, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setActive(idx)}
                   aria-label={`Ver reseña ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    active === idx ? 'w-8 bg-[#C8332B]' : 'w-2 bg-[#F6F1E9]/25 hover:bg-[#F6F1E9]/50'
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    active === idx ? 'w-6 bg-[#C8332B]' : 'w-1.5 bg-[#F6F1E9]/25 hover:bg-[#F6F1E9]/50'
                   }`}
                 />
               ))}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={prev}
                 aria-label="Reseña anterior"
-                className="w-10 h-10 rounded-full border border-[#F6F1E9]/18 hover:bg-[#C8332B] hover:border-[#C8332B] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#F6F1E9]/18 hover:bg-[#C8332B] hover:border-[#C8332B] flex items-center justify-center transition-colors cursor-pointer"
               >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={next}
                 aria-label="Siguiente reseña"
-                className="w-10 h-10 rounded-full border border-[#F6F1E9]/18 hover:bg-[#C8332B] hover:border-[#C8332B] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#F6F1E9]/18 hover:bg-[#C8332B] hover:border-[#C8332B] flex items-center justify-center transition-colors cursor-pointer"
               >
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>

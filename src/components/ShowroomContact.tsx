@@ -20,7 +20,7 @@ export function ShowroomContact() {
 
   const handleCopyAddress = async () => {
     try {
-      await navigator.clipboard.writeText('Libertad 194, X5000FGD, Córdoba, Argentina');
+      await navigator.clipboard.writeText('Libertad 190, X5000FGD, Córdoba, Argentina');
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -62,7 +62,7 @@ export function ShowroomContact() {
           >
             <img
               src="/images/showroom-fachada.jpg"
-              alt="Frente del local RevesCord en Libertad 194, Córdoba"
+              alt="Frente del local RevesCord en Libertad 190, Córdoba"
               className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B09]/95 via-[#0E0B09]/18 to-transparent" />
@@ -72,7 +72,7 @@ export function ShowroomContact() {
                   Local Comercial · Córdoba Capital
                 </div>
                 <div className="font-serif text-xl sm:text-2xl text-[#F6F1E9] mt-0.5">
-                  Libertad 194 (casi esq. Alvear)
+                  Libertad 190 (casi esq. Alvear)
                 </div>
               </div>
               <button

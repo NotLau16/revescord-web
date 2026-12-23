@@ -21,7 +21,7 @@ export function FloatingWhatsApp() {
               <div>
                 <div className="text-sm font-semibold">RevesCord · Atención Directa</div>
                 <div className="font-mono text-[10px] text-emerald-400">
-                  Hablá directo o visitá Libertad 194
+                  Hablá directo o visitá Libertad 190
                 </div>
               </div>
               <button
@@ -58,7 +58,7 @@ export function FloatingWhatsApp() {
                 className="flex items-center gap-3 rounded-2xl bg-[#F6F1E9]/6 hover:bg-[#F6F1E9]/12 border border-[#F6F1E9]/10 px-3.5 py-2.5 text-xs font-medium transition-colors"
               >
                 <MapPin className="w-4 h-4 text-[#E2C193] shrink-0" />
-                <span>Acercate al Local · Libertad 194</span>
+                <span>Acercate al Local · Libertad 190</span>
               </a>
 
               <a

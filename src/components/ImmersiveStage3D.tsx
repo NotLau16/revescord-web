@@ -104,7 +104,7 @@ const STAGE_ITEMS: StageItem[] = [
     accentHex: '#E0443B',
     glowRgba: 'rgba(224, 68, 59, 0.34)',
     description:
-      'Toda la línea original Kekol en nuestro local de Libertad 194: hidrolacas poliuretánicas sin olor, plastificantes de máxima dureza, adhesivos especiales y limpiadores neutros post-obra.',
+      'Toda la línea original Kekol en nuestro local de Libertad 190: hidrolacas poliuretánicas sin olor, plastificantes de máxima dureza, adhesivos especiales y limpiadores neutros post-obra.',
     specs: [
       { label: 'Respaldo', value: 'Distribuidor Oficial Córdoba' },
       { label: 'Opciones', value: 'Mate · Satinado · Brillante' },
@@ -125,19 +125,19 @@ function getCircularOffset(index: number, active: number, length: number) {
 export function ImmersiveStage3D() {
   const [active, setActive] = useState(0);
   const current = STAGE_ITEMS[active];
-  const touchStartX = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
-  // Interactive 3D tilt on active center render card
+  // Lightweight 3D tilt on active center render card (desktop hover only)
   const rotX = useMotionValue(0);
   const rotY = useMotionValue(0);
-  const springRotX = useSpring(rotX, { stiffness: 160, damping: 20 });
-  const springRotY = useSpring(rotY, { stiffness: 160, damping: 20 });
+  const springRotX = useSpring(rotX, { stiffness: 220, damping: 26 });
+  const springRotY = useSpring(rotY, { stiffness: 220, damping: 26 });
   const glowX = useMotionValue(50);
   const glowY = useMotionValue(40);
-  const smoothGlowX = useSpring(glowX, { stiffness: 140, damping: 22 });
-  const smoothGlowY = useSpring(glowY, { stiffness: 140, damping: 22 });
+  const smoothGlowX = useSpring(glowX, { stiffness: 180, damping: 26 });
+  const smoothGlowY = useSpring(glowY, { stiffness: 180, damping: 26 });
 
-  const activeCardSheen = useMotionTemplate`radial-gradient(380px circle at ${smoothGlowX}% ${smoothGlowY}%, rgba(255, 244, 224, 0.24), transparent 68%)`;
+  const activeCardSheen = useMotionTemplate`radial-gradient(380px circle at ${smoothGlowX}% ${smoothGlowY}%, rgba(255, 244, 224, 0.2), transparent 68%)`;
 
   const resetTilt = useCallback(() => {
     rotX.set(0);
@@ -154,14 +154,15 @@ export function ImmersiveStage3D() {
     setActive((i) => (i + 1) % STAGE_ITEMS.length);
   }, [resetTilt]);
 
-  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width;
     const ny = (e.clientY - rect.top) / rect.height;
     glowX.set(nx * 100);
     glowY.set(ny * 100);
-    rotY.set((nx - 0.5) * 16);
-    rotX.set((0.5 - ny) * 13);
+    rotY.set((nx - 0.5) * 14);
+    rotX.set((0.5 - ny) * 11);
   };
 
   return (
@@ -173,27 +174,23 @@ export function ImmersiveStage3D() {
       }}
       tabIndex={0}
       aria-label="Escenario 3D interactivo de pisos y maderas RevesCord"
-      className="relative bg-[#090706] text-[#F6F1E9] py-24 sm:py-32 overflow-hidden focus:outline-none select-none"
+      className="relative bg-[#090706] text-[#F6F1E9] py-24 sm:py-32 overflow-x-clip focus:outline-none select-none"
     >
-      {/* Dynamic Morphing Volumetric Studio Atmosphere */}
-      <motion.div
-        key={`glow-${current.id}`}
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.85, ease: 'easeOut' }}
+      {/* Static GPU-friendly Volumetric Studio Atmosphere */}
+      <div
         style={{
           background: `radial-gradient(circle at 50% 44%, ${current.glowRgba}, rgba(14, 11, 9, 0) 68%)`,
         }}
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
       />
 
       {/* Luminous Metallic Glass Arch Ring (Showcase 2 Halo) */}
       <div className="pointer-events-none absolute top-[14%] left-1/2 -translate-x-1/2 w-[340px] h-[340px] sm:w-[510px] sm:h-[510px] rounded-full border border-[#F6F1E9]/10 shadow-[inset_0_0_80px_rgba(201,155,99,0.09)]" />
       <motion.div
         animate={{ rotate: 360 }}
-        transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
+        transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
         style={{ borderColor: `${current.accentHex}33` }}
-        className="pointer-events-none absolute top-[11.5%] left-1/2 -translate-x-1/2 w-[380px] h-[380px] sm:w-[560px] sm:h-[560px] rounded-full border border-dashed"
+        className="pointer-events-none absolute top-[11.5%] left-1/2 -translate-x-1/2 w-[380px] h-[380px] sm:w-[560px] sm:h-[560px] rounded-full border border-dashed will-change-transform"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
@@ -208,70 +205,75 @@ export function ImmersiveStage3D() {
         {/* 3D PERSPECTIVE CAROUSEL STAGE + MONUMENTAL BACKDROP WORDMARK */}
         <div
           onTouchStart={(e) => {
-            touchStartX.current = e.touches[0]?.clientX ?? null;
+            const touch = e.touches[0];
+            if (!touch) return;
+            touchStart.current = { x: touch.clientX, y: touch.clientY };
           }}
           onTouchEnd={(e) => {
-            if (touchStartX.current === null) return;
-            const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
-            if (delta > 42) prev();
-            if (delta < -42) next();
-            touchStartX.current = null;
+            if (!touchStart.current) return;
+            const touch = e.changedTouches[0];
+            if (!touch) return;
+            const dx = touch.clientX - touchStart.current.x;
+            const dy = touch.clientY - touchStart.current.y;
+            if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+              if (dx > 0) prev();
+              else next();
+            }
+            touchStart.current = null;
           }}
-          className="relative h-[340px] sm:h-[440px] lg:h-[480px] flex items-center justify-center perspective-stage"
+          className="relative h-[340px] sm:h-[440px] lg:h-[480px] flex items-center justify-center perspective-stage touch-pan-y"
         >
-          {/* Giant Outlined Kinetic Wordmark behind 3D cards (ETERNA × NEXT GEN) */}
+          {/* Giant Outlined Kinetic Wordmark behind 3D cards */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false}>
               <motion.div
                 key={current.backdropWord}
-                initial={{ opacity: 0, y: 28, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -24, scale: 1.04 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="font-serif font-bold uppercase text-[20vw] sm:text-[14.5vw] leading-none tracking-[-0.04em] text-outline-ivory whitespace-nowrap opacity-80"
+                initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                animate={{ opacity: 0.78, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -14, scale: 1.02 }}
+                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute font-serif font-bold uppercase text-[20vw] sm:text-[14.5vw] leading-none tracking-[-0.04em] text-outline-ivory whitespace-nowrap will-change-transform"
               >
                 {current.backdropWord}
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* 3D Illuminated Studio Floor Podium beneath active floating render */}
+          {/* 3D Illuminated Studio Floor Podium beneath active floating render (no blur filter!) */}
           <div className="pointer-events-none absolute bottom-1 sm:bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center">
-            <motion.div
-              animate={{ opacity: [0.65, 1, 0.65], scale: [0.98, 1.03, 0.98] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            <div
               style={{
-                background: `radial-gradient(ellipse at center, ${current.glowRgba} 0%, rgba(14,11,9,0) 72%)`,
+                background: `radial-gradient(ellipse at center, ${current.glowRgba} 0%, rgba(14,11,9,0) 70%)`,
               }}
-              className="w-[290px] sm:w-[460px] h-16 sm:h-20 rounded-[100%] blur-md"
+              className="w-[300px] sm:w-[480px] h-20 sm:h-24 rounded-[100%] opacity-85"
             />
             <div
               style={{
                 borderColor: `${current.accentHex}66`,
-                boxShadow: `0 0 35px ${current.glowRgba}`,
               }}
-              className=" -mt-12 sm:-mt-14 w-[240px] sm:w-[390px] h-10 sm:h-12 rounded-[100%] border transition-colors duration-500"
+              className="-mt-14 sm:-mt-16 w-[240px] sm:w-[390px] h-10 sm:h-12 rounded-[100%] border transition-colors duration-300"
             />
           </div>
 
-          {/* 3D Coverflow Cards */}
+          {/* 3D Coverflow Cards — pure GPU transform + opacity only */}
           {STAGE_ITEMS.map((item, idx) => {
             const offset = getCircularOffset(idx, active, STAGE_ITEMS.length);
             const isCenter = offset === 0;
             const isNeighbor = Math.abs(offset) === 1;
+            const isHiddenMobile = Math.abs(offset) > 1;
 
-            // Spatial coordinates in 3D stage
             const xPct = offset === 0 ? 0 : offset * 66;
-            const zPx = offset === 0 ? 0 : Math.abs(offset) === 1 ? -210 : -390;
-            const rotateYDeg = offset === 0 ? 0 : offset * -32;
-            const scaleVal = offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.77 : 0.56;
-            const opacityVal = offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.55 : 0.14;
+            const zPx = offset === 0 ? 0 : Math.abs(offset) === 1 ? -190 : -360;
+            const rotateYDeg = offset === 0 ? 0 : offset * -28;
+            const scaleVal = offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.78 : 0.58;
+            const opacityVal = offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.6 : 0.16;
             const zIndex = offset === 0 ? 30 : Math.abs(offset) === 1 ? 20 : 10;
 
             return (
               <motion.div
                 key={item.id}
                 style={{ zIndex }}
+                initial={false}
                 animate={{
                   x: `${xPct}%`,
                   z: zPx,
@@ -279,20 +281,25 @@ export function ImmersiveStage3D() {
                   scale: scaleVal,
                   opacity: opacityVal,
                 }}
-                transition={{ type: 'spring', stiffness: 170, damping: 24, mass: 0.95 }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 290,
+                  damping: 32,
+                  mass: 0.75,
+                }}
                 onClick={() => {
                   if (!isCenter) {
                     resetTilt();
                     setActive(idx);
                   }
                 }}
-                className={`absolute w-[285px] sm:w-[400px] lg:w-[450px] aspect-[4/3] preserve-3d ${
-                  Math.abs(offset) > 1 ? 'hidden md:block pointer-events-none' : ''
+                className={`absolute w-[285px] sm:w-[400px] lg:w-[450px] aspect-[4/3] preserve-3d will-change-transform ${
+                  isHiddenMobile ? 'hidden md:block pointer-events-none' : ''
                 } ${isNeighbor ? 'cursor-pointer' : ''}`}
               >
                 <motion.div
-                  onMouseMove={isCenter ? handleCardMouseMove : undefined}
-                  onMouseLeave={isCenter ? resetTilt : undefined}
+                  onPointerMove={isCenter ? handleCardPointerMove : undefined}
+                  onPointerLeave={isCenter ? resetTilt : undefined}
                   style={
                     isCenter
                       ? {
@@ -302,30 +309,29 @@ export function ImmersiveStage3D() {
                         }
                       : { borderColor: 'rgba(246, 241, 233, 0.12)' }
                   }
-                  animate={isCenter ? { y: [0, -8, 0] } : { y: 0 }}
-                  transition={
-                    isCenter
-                      ? { y: { duration: 4.4, repeat: Infinity, ease: 'easeInOut' } }
-                      : undefined
-                  }
-                  className={`relative w-full h-full rounded-[1.85rem] overflow-hidden border bg-[#120E0B] transition-shadow duration-500 ${
-                    isCenter
-                      ? 'shadow-[0_36px_90px_rgba(0,0,0,0.88)] cursor-grab active:cursor-grabbing'
-                      : 'shadow-[0_20px_50px_rgba(0,0,0,0.65)] brightness-75 hover:brightness-95'
-                  }`}
+                  className="relative w-full h-full rounded-[1.85rem] overflow-hidden border bg-[#120E0B] shadow-[0_24px_55px_rgba(0,0,0,0.72)] will-change-transform"
                 >
                   <img
                     src={item.image}
                     alt={item.title}
                     draggable={false}
+                    loading="eager"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
 
-                  {/* Cursor-tracking specular light sheen on active 3D slab */}
+                  {/* GPU-friendly dark scrim instead of expensive CSS filter:brightness */}
+                  <div
+                    className={`pointer-events-none absolute inset-0 bg-[#090706] transition-opacity duration-300 ${
+                      isCenter ? 'opacity-0' : 'opacity-35 hover:opacity-15'
+                    }`}
+                  />
+
+                  {/* Cursor-tracking specular light sheen on active 3D slab (desktop only) */}
                   {isCenter && (
                     <motion.div
                       style={{ background: activeCardSheen }}
-                      className="pointer-events-none absolute inset-0 mix-blend-screen"
+                      className="pointer-events-none hidden md:block absolute inset-0 opacity-70"
                     />
                   )}
 
@@ -338,7 +344,7 @@ export function ImmersiveStage3D() {
                     </span>
                     <span
                       style={{ backgroundColor: item.accentHex }}
-                      className="w-2 h-2 rounded-full shadow-[0_0_10px_currentColor]"
+                      className="w-2 h-2 rounded-full"
                     />
                   </div>
                 </motion.div>
@@ -347,13 +353,13 @@ export function ImmersiveStage3D() {
           })}
         </div>
 
-        {/* NEXT GEN-style Navigation Controls (< ANTERIOR · DOTS · SIGUIENTE >) */}
+        {/* Navigation Controls (< ANTERIOR · DOTS · SIGUIENTE >) */}
         <div className="mt-5 sm:mt-7 flex items-center justify-center gap-4 sm:gap-8">
           <button
             type="button"
             onClick={prev}
             aria-label="Material anterior"
-            className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-all cursor-pointer"
+            className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:-translate-x-0.5" />
             <span className="hidden sm:inline">Anterior</span>
@@ -384,22 +390,22 @@ export function ImmersiveStage3D() {
             type="button"
             onClick={next}
             aria-label="Siguiente material"
-            className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-all cursor-pointer"
+            className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-colors cursor-pointer"
           >
             <span className="hidden sm:inline">Siguiente</span>
             <ArrowRight className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </button>
         </div>
 
-        {/* Active 3D Item Editorial Details & Direct Conversion Panel */}
-        <div className="mt-10 max-w-5xl mx-auto rounded-3xl border border-[#F6F1E9]/12 bg-[#130F0C]/90 backdrop-blur-xl p-6 sm:p-9 shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
-          <AnimatePresence mode="wait">
+        {/* Active 3D Item Editorial Details & Direct Conversion Panel (no backdrop-blur-xl!) */}
+        <div className="mt-10 max-w-5xl mx-auto rounded-3xl border border-[#F6F1E9]/12 bg-[#130F0C] p-6 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={current.id}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="grid lg:grid-cols-12 gap-7 items-center"
             >
               <div className="lg:col-span-7">
@@ -436,7 +442,7 @@ export function ImmersiveStage3D() {
                   href={buildWhatsAppLink(current.whatsappText)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-6 py-4 text-sm font-semibold text-[#F6F1E9] shadow-[0_12px_32px_rgba(200,51,43,0.38)] transition-all hover:-translate-y-0.5"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-6 py-4 text-sm font-semibold text-[#F6F1E9] shadow-[0_12px_28px_rgba(200,51,43,0.34)] transition-transform hover:-translate-y-0.5"
                 >
                   <span>Consultar por WhatsApp</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -446,7 +452,7 @@ export function ImmersiveStage3D() {
                   className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 hover:border-[#C99B63] bg-[#1A1410]/65 px-6 py-3.5 text-xs sm:text-sm font-medium text-[#F6F1E9]/90 transition-colors"
                 >
                   <MapPin className="w-4 h-4 text-[#C99B63]" />
-                  <span>Ver muestras reales en Libertad 194</span>
+                  <span>Ver muestras reales en Libertad 190</span>
                 </a>
               </div>
             </motion.div>

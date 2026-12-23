@@ -100,17 +100,6 @@ export function Preloader({ onComplete }: PreloaderProps) {
               <span className="h-1 w-1 rounded-full bg-[#C8332B]" />
               <span>La Marca del Parquet</span>
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setVisible(false);
-                onComplete();
-              }}
-              className="mt-8 text-[11px] uppercase tracking-[0.18em] text-[#F6F1E9]/45 hover:text-[#F6F1E9]/90 transition-colors cursor-pointer"
-            >
-              Ingresar →
-            </button>
           </motion.div>
         </motion.div>
       )}

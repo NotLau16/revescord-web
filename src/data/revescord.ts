@@ -3,8 +3,8 @@ export const BUSINESS = {
   tagline: 'La marca del parquet en Córdoba',
   yearsExperience: 41,
   foundedYear: 1985,
-  address: 'Libertad 194 (y 190), casi esq. Gral. Alvear',
-  addressShort: 'Libertad 194, Centro, Córdoba',
+  address: 'Libertad 190, casi esq. Gral. Alvear',
+  addressShort: 'Libertad 190, Centro, Córdoba',
   postalCode: 'X5000FGD',
   city: 'Córdoba Capital, Argentina',
   coords: { lat: -31.4089451, lng: -64.1782481, label: '31°24\'32"S · 64°10\'41"W' },
@@ -71,7 +71,7 @@ export function getCordobaOpenStatus(): { isOpen: boolean; label: string; nextHi
     }
     return { isOpen: false, label: 'Showroom Cerrado', nextHint: 'Atención Lun–Vie 09:00 hs' };
   } catch {
-    return { isOpen: true, label: 'Libertad 194, Córdoba', nextHint: 'Lun–Vie 09:00 a 17:30 hs' };
+    return { isOpen: true, label: 'Libertad 190, Córdoba', nextHint: 'Lun–Vie 09:00 a 17:30 hs' };
   }
 }
 
@@ -205,7 +205,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     category: 'terminaciones',
     categoryLabel: 'Terminaciones',
     image: '/images/wood-craft-kekol.jpg',
-    tag: 'Showroom Libertad 194',
+    tag: 'Showroom Libertad 190',
     description:
       'El detalle que eleva toda la obra: zócalos en madera maciza, MDF prepintado y PVC, perfilería metálica, línea Choys y selección de porcellanatos para un cierre impecable entre piso y muro.',
     specs: [
@@ -215,7 +215,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       { label: 'Disponibilidad', value: 'Muestrario en showroom' },
     ],
     highlights: [
-      'Muestrario físico de tonos y perfiles en Libertad 194',
+      'Muestrario físico de tonos y perfiles en Libertad 190',
       'Asesoramiento conjunto para arquitectos, estudios y particulares',
       'Combinación exacta de color entre piso, zócalo y escalera',
     ],

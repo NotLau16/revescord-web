@@ -154,7 +154,7 @@ export function Hero() {
                     className="group inline-flex items-center gap-2.5 rounded-full border border-[#F6F1E9]/25 bg-[#17120E]/75 px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-medium text-[#F6F1E9] transition-all hover:border-[#C99B63] hover:bg-[#17120E]/95"
                   >
                     <MapPin className="w-4 h-4 text-[#C99B63]" />
-                    <span>Acercate al Local · Libertad 194</span>
+                    <span>Acercate al Local · Libertad 190</span>
                     <ArrowDownRight className="w-4 h-4 text-[#C99B63] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                   </a>
                 </motion.div>

@@ -86,7 +86,7 @@ export function Navbar() {
         <span className="text-[#F6F1E9]/78 whitespace-nowrap truncate">{status.nextHint}</span>
         <span className="hidden sm:inline text-[#F6F1E9]/35">·</span>
         <span className="hidden sm:inline text-[#F6F1E9]/62 whitespace-nowrap">
-          Libertad 194, Córdoba
+          Libertad 190, Córdoba
         </span>
       </a>
 
@@ -157,9 +157,9 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[65] lg:hidden bg-[#0E0B09]/98 backdrop-blur-2xl pt-32 px-6 pb-8 flex flex-col justify-between"
+            className="fixed inset-0 z-[65] lg:hidden bg-[#0E0B09]/98 backdrop-blur-2xl pt-28 px-6 pb-10 flex flex-col justify-between gap-6 overflow-y-auto overscroll-contain"
           >
-            <nav className="flex flex-col gap-2">
+            <nav className="flex flex-col gap-1 shrink-0">
               {NAV_LINKS.map((link, idx) => (
                 <motion.a
                   key={link.href}
@@ -168,17 +168,17 @@ export function Navbar() {
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * idx }}
-                  className="py-3.5 border-b border-[#F6F1E9]/10 font-serif text-2xl text-[#F6F1E9] hover:text-[#E2C193] transition-colors flex items-center"
+                  className="py-3 border-b border-[#F6F1E9]/10 font-serif text-[1.45rem] text-[#F6F1E9] hover:text-[#E2C193] transition-colors flex items-center"
                 >
                   <span>{link.label}</span>
                 </motion.a>
               ))}
             </nav>
 
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-[#F6F1E9]/65 px-1">
-                <span>{BUSINESS.addressShort}</span>
-                <span>{status.label}</span>
+            <div className="space-y-3 shrink-0 pb-2">
+              <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#F6F1E9]/65 px-1">
+                <span className="truncate">{BUSINESS.addressShort}</span>
+                <span className="shrink-0">{status.label}</span>
               </div>
               <a
                 href={buildWhatsAppLink(
@@ -186,16 +186,16 @@ export function Navbar() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] px-6 py-4 text-sm font-semibold text-[#F6F1E9]"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] px-6 py-3.5 text-sm font-semibold text-[#F6F1E9]"
               >
                 Consultar por WhatsApp ({BUSINESS.whatsappPrimary})
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
               </a>
               <a
                 href={BUSINESS.phoneLandlineHref}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/15 px-6 py-3.5 text-sm text-[#F6F1E9]/85"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/15 px-6 py-3 text-sm text-[#F6F1E9]/85"
               >
-                <Phone className="w-4 h-4 text-[#C99B63]" />
+                <Phone className="w-4 h-4 text-[#C99B63] shrink-0" />
                 Llamar al Showroom: {BUSINESS.phoneLandline}
               </a>
             </div>

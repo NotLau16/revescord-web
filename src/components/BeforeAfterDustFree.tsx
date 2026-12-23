@@ -6,7 +6,7 @@ import { RESTORATION_STEPS, buildWhatsAppLink } from '../data/revescord';
 export function BeforeAfterDustFree() {
   const [sliderPos, setSliderPos] = useState(54);
   const [isDragging, setIsDragging] = useState(false);
-  const [activeStep, setActiveStep] = useState(1);
+  const [activeStep, setActiveStep] = useState<number | null>(1);
   const stageRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.25 });
@@ -40,9 +40,11 @@ export function BeforeAfterDustFree() {
     const onUp = () => setIsDragging(false);
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
     return () => {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
     };
   }, [isDragging, updatePosition]);
 
@@ -97,11 +99,7 @@ export function BeforeAfterDustFree() {
           >
             <div
               ref={stageRef}
-              onPointerDown={(e) => {
-                setIsDragging(true);
-                updatePosition(e.clientX);
-              }}
-              className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(26,20,16,0.22)] border border-[#1A1410]/12 cursor-ew-resize select-none touch-none bg-[#17120E]"
+              className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(26,20,16,0.22)] border border-[#1A1410]/12 select-none bg-[#17120E]"
             >
               {/* AFTER Layer (full base) */}
               <img
@@ -145,7 +143,7 @@ export function BeforeAfterDustFree() {
                 <span className="hidden sm:inline">Después · Hidrolaqueado</span>
               </div>
 
-              {/* Animated Divider Line & Handle */}
+              {/* Animated Divider Line & Interactive Center Handle (ONLY handle captures drag) */}
               <div
                 className="pointer-events-none absolute inset-y-0 z-20 transition-[left] ease-out"
                 style={{
@@ -154,12 +152,21 @@ export function BeforeAfterDustFree() {
                 }}
               >
                 <div className="absolute inset-y-0 -left-[1.5px] w-[3px] bg-[#F6F1E9] shadow-[0_0_20px_rgba(0,0,0,0.65)]" />
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center justify-center">
+                <button
+                  type="button"
+                  aria-label="Arrastrar para comparar Antes y Después"
+                  onPointerDown={(e) => {
+                    e.stopPropagation();
+                    setIsDragging(true);
+                    updatePosition(e.clientX);
+                  }}
+                  className="pointer-events-auto touch-none cursor-ew-resize absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center justify-center p-2 bg-transparent border-0 focus:outline-none"
+                >
                   {/* Pulse ring */}
                   <motion.div
                     animate={{ scale: [1, 1.45, 1], opacity: [0.55, 0, 0.55] }}
                     transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                    className="absolute w-14 h-14 rounded-full bg-[#C8332B]/40"
+                    className="pointer-events-none absolute w-14 h-14 rounded-full bg-[#C8332B]/40"
                   />
                   <motion.div
                     animate={{ scale: isDragging ? 1.1 : 1 }}
@@ -225,7 +232,7 @@ export function BeforeAfterDustFree() {
                       <circle cx="22.8" cy="24.2" r="2" fill="#C8332B" stroke="#F6F1E9" strokeWidth="1.4" />
                     </svg>
                   </motion.div>
-                </div>
+                </button>
               </div>
 
               {/* Bottom Drag Hint (z-30 so divider never cuts through text) */}
@@ -251,7 +258,8 @@ export function BeforeAfterDustFree() {
                   <button
                     key={item.step}
                     type="button"
-                    onClick={() => setActiveStep(idx)}
+                    onClick={() => setActiveStep((prev) => (prev === idx ? null : idx))}
+                    aria-expanded={isActive}
                     className={`w-full text-left rounded-2xl p-4 border transition-all cursor-pointer relative overflow-hidden ${
                       isActive
                         ? 'bg-[#1A1410] text-[#F6F1E9] border-[#1A1410] shadow-lg'

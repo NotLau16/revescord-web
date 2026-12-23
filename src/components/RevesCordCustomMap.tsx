@@ -7,7 +7,7 @@ import { BUSINESS } from '../data/revescord';
 
 maplibregl.setWorkerUrl(workerUrl);
 
-// Libertad 194, Centro, Córdoba Capital ([lng, lat] for MapLibre)
+// Libertad 190, Centro, Córdoba Capital ([lng, lat] for MapLibre)
 const STORE_COORDS: [number, number] = [BUSINESS.coords.lng, BUSINESS.coords.lat];
 const OPENFREEMAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
 
@@ -106,6 +106,7 @@ export const RevesCordCustomMap: React.FC = () => {
   const [showCard, setShowCard] = useState(false);
   const [pinDropped, setPinDropped] = useState(false);
   const [mapReady, setMapReady] = useState(false);
+  const [useFallback, setUseFallback] = useState(false);
 
   // Trigger bounce-drop when map scrolls into view
   useEffect(() => {
@@ -125,18 +126,35 @@ export const RevesCordCustomMap: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!mapContainerRef.current || mapRef.current) return;
+    if (useFallback || !mapContainerRef.current || mapRef.current) return;
 
-    const map = new maplibregl.Map({
-      container: mapContainerRef.current,
-      style: OPENFREEMAP_STYLE,
-      center: STORE_COORDS,
-      zoom: 15.8,
-      pitch: 0,
-      bearing: 0,
-      attributionControl: false,
-      cooperativeGestures: false,
-    });
+    let cancelled = false;
+    let loaded = false;
+
+    // If MapLibre doesn't finish loading within 6s (e.g. mobile WebView blocking worker/tiles), switch to reliable embed
+    const fallbackTimer = window.setTimeout(() => {
+      if (!cancelled && !loaded) {
+        setUseFallback(true);
+      }
+    }, 6000);
+
+    let map: maplibregl.Map;
+    try {
+      map = new maplibregl.Map({
+        container: mapContainerRef.current,
+        style: OPENFREEMAP_STYLE,
+        center: STORE_COORDS,
+        zoom: 15.8,
+        pitch: 0,
+        bearing: 0,
+        attributionControl: false,
+        cooperativeGestures: false,
+      });
+    } catch {
+      window.clearTimeout(fallbackTimer);
+      setUseFallback(true);
+      return;
+    }
 
     map.addControl(
       new maplibregl.NavigationControl({ showCompass: false }),
@@ -153,7 +171,7 @@ export const RevesCordCustomMap: React.FC = () => {
     const markerBtn = document.createElement('button');
     markerBtn.type = 'button';
     markerBtn.className = 'reves-map-marker';
-    markerBtn.setAttribute('aria-label', 'RevesCord — Libertad 194, Córdoba');
+    markerBtn.setAttribute('aria-label', 'RevesCord — Libertad 190, Córdoba');
     markerBtn.innerHTML = `
       <span class="reves-map-marker-inner">
         <span class="reves-map-marker-pulse" aria-hidden="true"></span>
@@ -186,22 +204,41 @@ export const RevesCordCustomMap: React.FC = () => {
       .addTo(map);
 
     map.on('load', () => {
+      loaded = true;
+      window.clearTimeout(fallbackTimer);
       applyRevesCordBrandStyle(map);
+      map.resize();
       setMapReady(true);
+    });
+
+    map.on('error', () => {
+      if (!loaded && !cancelled) {
+        window.clearTimeout(fallbackTimer);
+        setUseFallback(true);
+      }
     });
 
     map.on('click', () => {
       setShowCard(false);
     });
 
+    // Ensure WebGL canvas resizes cleanly after mobile layout settles
+    const ro = new ResizeObserver(() => {
+      map.resize();
+    });
+    ro.observe(mapContainerRef.current);
+
     mapRef.current = map;
 
     return () => {
+      cancelled = true;
+      window.clearTimeout(fallbackTimer);
+      ro.disconnect();
       map.remove();
       mapRef.current = null;
       markerElRef.current = null;
     };
-  }, []);
+  }, [useFallback]);
 
   useEffect(() => {
     const el = markerElRef.current;
@@ -214,14 +251,76 @@ export const RevesCordCustomMap: React.FC = () => {
   return (
     <div
       ref={wrapperRef}
-      className="reves-map-shell relative w-full h-full min-h-[430px] sm:min-h-[480px] rounded-3xl overflow-hidden border border-[#C99B63]/35 bg-[#140F0C] shadow-[0_28px_80px_rgba(0,0,0,0.6)]"
+      className="reves-map-shell relative w-full h-full min-h-[360px] sm:min-h-[480px] rounded-3xl overflow-hidden border border-[#C99B63]/35 bg-[#140F0C] shadow-[0_28px_80px_rgba(0,0,0,0.6)]"
     >
-      {/* Interactive MapLibre Canvas */}
-      <div
-        ref={mapContainerRef}
-        className="absolute inset-0 w-full h-full"
-        aria-label="Mapa interactivo de RevesCord en Libertad 194, Centro, Córdoba"
-      />
+      {useFallback ? (
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#140F0C] overflow-hidden">
+          {/* Stylized dark architectural Córdoba street-grid backdrop */}
+          <svg
+            viewBox="0 0 600 480"
+            preserveAspectRatio="xMidYMid slice"
+            className="pointer-events-none absolute inset-0 w-full h-full opacity-55"
+            aria-hidden="true"
+          >
+            <g stroke="#2B211A" strokeWidth="1.5">
+              <line x1="0" y1="80" x2="600" y2="80" />
+              <line x1="0" y1="160" x2="600" y2="160" />
+              <line x1="0" y1="240" x2="600" y2="240" />
+              <line x1="0" y1="320" x2="600" y2="320" />
+              <line x1="0" y1="400" x2="600" y2="400" />
+              <line x1="100" y1="0" x2="100" y2="480" />
+              <line x1="200" y1="0" x2="200" y2="480" />
+              <line x1="300" y1="0" x2="300" y2="480" />
+              <line x1="400" y1="0" x2="400" y2="480" />
+              <line x1="500" y1="0" x2="500" y2="480" />
+            </g>
+            {/* Libertad & Gral. Alvear highlighted in subtle RevesCord crimson */}
+            <line x1="0" y1="240" x2="600" y2="240" stroke="#C8332B" strokeWidth="4" strokeOpacity="0.65" />
+            <line x1="300" y1="0" x2="300" y2="480" stroke="#C99B63" strokeWidth="2.5" strokeOpacity="0.45" />
+            <text x="18" y="229" fill="#E2C193" fontSize="12" fontFamily="Plus Jakarta Sans, sans-serif" letterSpacing="2">
+              LIBERTAD
+            </text>
+            <text x="312" y="138" fill="#E2C193" fontSize="11" fontFamily="Plus Jakarta Sans, sans-serif" letterSpacing="2" opacity="0.7">
+              GRAL. ALVEAR
+            </text>
+          </svg>
+
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,51,43,0.16),rgba(20,15,12,0.88)_70%)]" />
+
+          <div className="relative z-10 flex flex-col items-center gap-4 max-w-xs">
+            <div className="w-16 h-16 rounded-full bg-[#0E0B09] border-2 border-[#C99B63] shadow-[0_0_32px_rgba(200,51,43,0.45)] flex items-center justify-center">
+              <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path
+                  d="M11 8L49 15L35.5 32L53 56L15 49L28.5 32L11 8Z"
+                  fill="#C8332B"
+                  stroke="#E0443B"
+                  strokeWidth="1.5"
+                />
+              </svg>
+            </div>
+            <div>
+              <p className="font-serif text-2xl text-[#F6F1E9]">{BUSINESS.name}</p>
+              <p className="mt-1 text-sm font-medium text-[#E2C193]">{BUSINESS.address}</p>
+              <p className="mt-0.5 text-xs text-[#F6F1E9]/60">{BUSINESS.coords.label}</p>
+            </div>
+            <a
+              href={BUSINESS.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-6 py-3 text-xs sm:text-sm font-semibold text-[#F6F1E9] shadow-[0_12px_28px_rgba(200,51,43,0.38)] transition-colors"
+            >
+              <span>Abrir en Google Maps</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      ) : (
+        <div
+          ref={mapContainerRef}
+          className="absolute inset-0 w-full h-full"
+          aria-label="Mapa interactivo de RevesCord en Libertad 190, Centro, Córdoba"
+        />
+      )}
 
       {/* Minimal Top-Left Brand Pill + Small Palette Legend (away from attribution) */}
       <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 flex flex-col items-start gap-2">
@@ -273,7 +372,7 @@ export const RevesCordCustomMap: React.FC = () => {
                     {BUSINESS.name}
                   </p>
                   <p className="text-[10px] uppercase tracking-[0.14em] text-[#E2C193] font-medium">
-                    Libertad 194 · Córdoba
+                    Libertad 190 · Córdoba
                   </p>
                 </div>
               </div>

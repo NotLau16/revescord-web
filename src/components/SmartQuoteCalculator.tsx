@@ -34,7 +34,7 @@ function LuxurySelect({ label, value, options, onChange }: LuxurySelectProps) {
 
   return (
     <div ref={containerRef} className="relative">
-      <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63] mb-2.5">
+      <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C99B63] mb-1.5 sm:mb-2">
         {label}
       </span>
 
@@ -43,7 +43,7 @@ function LuxurySelect({ label, value, options, onChange }: LuxurySelectProps) {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`w-full flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left text-sm font-medium transition-all cursor-pointer ${
+        className={`w-full flex items-center justify-between gap-2 rounded-xl border px-3 sm:px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-medium transition-all cursor-pointer ${
           open
             ? 'border-[#C8332B] bg-[#1D1612] text-[#F6F1E9] shadow-[0_0_0_3px_rgba(200,51,43,0.18)]'
             : 'border-[#F6F1E9]/16 bg-[#17120E] text-[#F6F1E9] hover:border-[#C99B63]/55'
@@ -188,38 +188,37 @@ export function SmartQuoteCalculator() {
 • Superficie aprox.: ${m2} m² (${estimate.equivalence})
 • Base actual: ${surface}
 • Zona: ${zone}
-¿Cuándo podemos conversarlo por acá o acercarme al local de Libertad 194?`;
+¿Cuándo podemos conversarlo por acá o acercarme al local de Libertad 190?`;
 
   return (
     <section
       id="asesor"
-      className="relative bg-[#15100D] text-[#F6F1E9] py-24 sm:py-32 border-t border-[#F6F1E9]/10 overflow-x-clip"
+      className="relative bg-[#15100D] text-[#F6F1E9] py-14 sm:py-24 border-t border-[#F6F1E9]/10 overflow-x-clip"
     >
       <div className="pointer-events-none absolute inset-0 architectural-grid opacity-50" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Header */}
-        <div className="max-w-3xl mb-14">
-          <h2 className="font-serif text-4xl sm:text-5xl leading-[1.04] tracking-tight">
+        {/* Compact Header */}
+        <div className="max-w-2xl mb-7 sm:mb-10">
+          <h2 className="font-serif text-3xl sm:text-5xl leading-[1.05] tracking-tight">
             Contanos sobre tu piso y{' '}
-            <span className="italic font-light text-[#E2C193]">hablalo directo con nosotros.</span>
+            <span className="italic font-light text-[#E2C193]">hablalo directo.</span>
           </h2>
-          <p className="mt-4 text-base text-[#F6F1E9]/74 leading-relaxed">
-            Elegí los datos aproximados de tu obra y envianos la consulta ya ordenada por WhatsApp,
-            o acercate personalmente a nuestro local en{' '}
-            <strong className="text-[#F6F1E9]">Libertad 194</strong>.
+          <p className="mt-2.5 text-sm sm:text-base text-[#F6F1E9]/72 leading-relaxed">
+            Armá tu consulta en segundos y enviala por WhatsApp, o pasá por{' '}
+            <strong className="text-[#F6F1E9]">Libertad 190</strong>.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Clean Symmetrical Selector Controls */}
-          <div className="lg:col-span-7 rounded-3xl border border-[#F6F1E9]/12 bg-[#0E0B09]/92 p-6 sm:p-8 space-y-7">
-            {/* Work Type (5 items cleanly balanced: 2x2 + 1 full-width) */}
+        <div className="grid lg:grid-cols-12 gap-4 sm:gap-7 items-start">
+          {/* Left: Compact Symmetrical Selector Controls */}
+          <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl border border-[#F6F1E9]/12 bg-[#0E0B09]/92 p-4 sm:p-7 space-y-4 sm:space-y-6">
+            {/* Work Type (compact 2x2 + 1 full-width even on mobile) */}
             <div>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63] mb-3">
-                ¿Qué trabajo necesitás realizar?
+              <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C99B63] mb-2">
+                ¿Qué trabajo necesitás?
               </span>
-              <div className="grid sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                 {SERVICES.map((srv, idx) => {
                   const active = srv.id === serviceId;
                   const isLastOdd = idx === SERVICES.length - 1;
@@ -228,16 +227,18 @@ export function SmartQuoteCalculator() {
                       key={srv.id}
                       type="button"
                       onClick={() => setServiceId(srv.id)}
-                      className={`text-left rounded-2xl p-4 border transition-all cursor-pointer ${
-                        isLastOdd ? 'sm:col-span-2' : ''
+                      className={`text-left rounded-xl sm:rounded-2xl p-3 sm:p-3.5 border transition-all cursor-pointer ${
+                        isLastOdd ? 'col-span-2' : ''
                       } ${
                         active
-                          ? 'bg-[#C8332B]/18 border-[#C8332B] text-[#F6F1E9] shadow-[0_0_24px_rgba(200,51,43,0.2)]'
+                          ? 'bg-[#C8332B]/18 border-[#C8332B] text-[#F6F1E9] shadow-[0_0_20px_rgba(200,51,43,0.18)]'
                           : 'bg-[#17120E]/70 border-[#F6F1E9]/10 text-[#F6F1E9]/76 hover:border-[#C99B63]/40'
                       }`}
                     >
-                      <div className="text-sm font-semibold leading-snug">{srv.label}</div>
-                      <div className="mt-1.5 text-[11px] uppercase tracking-wider text-[#E2C193]">
+                      <div className="text-xs sm:text-sm font-semibold leading-snug">
+                        {srv.label}
+                      </div>
+                      <div className="hidden sm:block mt-1 text-[10px] uppercase tracking-wider text-[#E2C193]">
                         {srv.badge}
                       </div>
                     </button>
@@ -248,16 +249,18 @@ export function SmartQuoteCalculator() {
 
             {/* Area Slider */}
             <div>
-              <div className="flex items-end justify-between gap-4 mb-3">
+              <div className="flex items-end justify-between gap-4 mb-2">
                 <label
                   htmlFor="m2-slider"
-                  className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63]"
+                  className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C99B63]"
                 >
                   Superficie aproximada
                 </label>
-                <div className="font-serif text-3xl sm:text-4xl text-[#F6F1E9] tabular-nums leading-none">
+                <div className="font-serif text-2xl sm:text-4xl text-[#F6F1E9] tabular-nums leading-none">
                   {m2}{' '}
-                  <span className="font-sans text-sm text-[#C8332B] font-semibold">m²</span>
+                  <span className="font-sans text-xs sm:text-sm text-[#C8332B] font-semibold">
+                    m²
+                  </span>
                 </div>
               </div>
 
@@ -272,7 +275,7 @@ export function SmartQuoteCalculator() {
                 className="w-full reves-range"
               />
 
-              <div className="mt-2.5 flex justify-between text-[11px] text-[#F6F1E9]/50">
+              <div className="mt-1.5 flex justify-between text-[10px] sm:text-[11px] text-[#F6F1E9]/50">
                 <span>10 m²</span>
                 <span>60 m²</span>
                 <span>140 m²</span>
@@ -280,16 +283,16 @@ export function SmartQuoteCalculator() {
               </div>
             </div>
 
-            {/* Base + Zone */}
-            <div className="grid sm:grid-cols-2 gap-5">
+            {/* Base + Zone side-by-side even on mobile */}
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
               <LuxurySelect
-                label="Estado / Base actual"
+                label="Base actual"
                 value={surface}
                 options={SURFACES}
                 onChange={setSurface}
               />
               <LuxurySelect
-                label="Zona en Córdoba"
+                label="Zona"
                 value={zone}
                 options={ZONES}
                 onChange={setZone}
@@ -297,93 +300,71 @@ export function SmartQuoteCalculator() {
             </div>
           </div>
 
-          {/* Right: Crystal-Clear WhatsApp Summary Card (anyone understands it in 1 second) */}
-          <div className="lg:col-span-5 rounded-3xl border border-[#C99B63]/35 bg-gradient-to-b from-[#1B1410] to-[#0E0B09] p-6 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63] mb-5">
-              Resumen listo para enviar
+          {/* Right: Compact WhatsApp Summary Card */}
+          <div className="lg:col-span-5 rounded-2xl sm:rounded-3xl border border-[#C99B63]/35 bg-gradient-to-b from-[#1B1410] to-[#0E0B09] p-4 sm:p-7 shadow-[0_20px_60px_rgba(0,0,0,0.55)]">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C99B63]">
+                Resumen listo para enviar
+              </span>
+              <span className="text-[10px] text-[#F6F1E9]/55 tabular-nums">
+                {estimate.rawDays}–{estimate.maxDays} días háb.
+              </span>
             </div>
 
-            {/* Clear Human-Readable Surface Callout */}
-            <div className="rounded-2xl border border-[#F6F1E9]/10 bg-[#0E0B09] p-5 mb-6">
-              <div className="flex items-baseline justify-between gap-3">
-                <div className="font-serif text-4xl sm:text-5xl text-[#F6F1E9] tabular-nums leading-none">
-                  {m2} <span className="text-xl text-[#E2C193] font-sans font-semibold">m²</span>
+            {/* Compact Surface Callout */}
+            <div className="rounded-xl sm:rounded-2xl border border-[#F6F1E9]/10 bg-[#0E0B09] px-4 py-3 mb-4 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="font-serif text-2xl sm:text-4xl text-[#F6F1E9] tabular-nums leading-none">
+                  {m2}{' '}
+                  <span className="text-sm sm:text-lg text-[#E2C193] font-sans font-semibold">
+                    m²
+                  </span>
                 </div>
-                <span className="text-xs text-[#F6F1E9]/55 whitespace-nowrap tabular-nums">
-                  Ref. {estimate.approxSideA} m × {estimate.approxSideB} m
-                </span>
+                <div className="mt-1 text-xs text-[#E2C193] font-medium truncate">
+                  {estimate.equivalence}
+                </div>
               </div>
-              <div className="mt-3 pt-3 border-t border-[#F6F1E9]/8 text-sm text-[#E2C193] font-medium">
-                {estimate.equivalence}
-              </div>
+              <span className="shrink-0 text-[10px] sm:text-xs text-[#F6F1E9]/55 tabular-nums">
+                {estimate.approxSideA}×{estimate.approxSideB} m
+              </span>
             </div>
 
-            {/* Exact Details the Owner Will Receive */}
-            <dl className="space-y-3.5 text-sm">
-              <div className="pb-3 border-b border-[#F6F1E9]/8">
-                <dt className="text-[11px] uppercase tracking-wider text-[#F6F1E9]/50">
-                  Trabajo elegido
-                </dt>
+            {/* Compact Key Details */}
+            <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs sm:text-sm mb-4">
+              <div className="col-span-2 pb-2 border-b border-[#F6F1E9]/8">
+                <dt className="text-[10px] uppercase tracking-wider text-[#F6F1E9]/50">Trabajo</dt>
                 <dd className="mt-0.5 text-[#F6F1E9] font-medium">{selectedService.label}</dd>
               </div>
-
-              <div className="pb-3 border-b border-[#F6F1E9]/8">
-                <dt className="text-[11px] uppercase tracking-wider text-[#F6F1E9]/50">
-                  Tratamiento sugerido
-                </dt>
-                <dd className="mt-0.5 text-[#F6F1E9]/90">{selectedService.system}</dd>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 pb-3 border-b border-[#F6F1E9]/8">
-                <div>
-                  <dt className="text-[11px] uppercase tracking-wider text-[#F6F1E9]/50">
-                    Base actual
-                  </dt>
-                  <dd className="mt-0.5 text-xs sm:text-sm text-[#F6F1E9] font-medium leading-snug">
-                    {surface}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] uppercase tracking-wider text-[#F6F1E9]/50">Zona</dt>
-                  <dd className="mt-0.5 text-xs sm:text-sm text-[#F6F1E9] font-medium leading-snug">
-                    {zone}
-                  </dd>
-                </div>
-              </div>
-
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-[#F6F1E9]/50">
-                  Tiempo estimado de obra
-                </dt>
-                <dd className="mt-0.5 text-[#F6F1E9] font-medium">
-                  {estimate.rawDays} a {estimate.maxDays} días hábiles{' '}
-                  <span className="text-xs font-normal text-[#F6F1E9]/55">
-                    (se confirma al ver el piso)
-                  </span>
-                </dd>
+                <dt className="text-[10px] uppercase tracking-wider text-[#F6F1E9]/50">Base</dt>
+                <dd className="mt-0.5 text-[#F6F1E9]/90 leading-snug">{surface}</dd>
+              </div>
+              <div>
+                <dt className="text-[10px] uppercase tracking-wider text-[#F6F1E9]/50">Zona</dt>
+                <dd className="mt-0.5 text-[#F6F1E9]/90 leading-snug">{zone}</dd>
               </div>
             </dl>
 
             {/* Direct Actions */}
-            <div className="mt-7 space-y-2.5">
+            <div className="space-y-2">
               <a
                 href={buildWhatsAppLink(whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-6 py-4 text-sm font-semibold text-[#F6F1E9] shadow-[0_12px_32px_rgba(200,51,43,0.4)] transition-all hover:-translate-y-0.5"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-5 py-3.5 text-sm font-semibold text-[#F6F1E9] shadow-[0_10px_28px_rgba(200,51,43,0.36)] transition-colors"
               >
                 Enviar consulta por WhatsApp
                 <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
                 href="#showroom"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 hover:border-[#C99B63] bg-[#17120E]/70 px-6 py-3.5 text-xs font-medium text-[#F6F1E9]/88 transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 hover:border-[#C99B63] bg-[#17120E]/70 px-5 py-3 text-xs font-medium text-[#F6F1E9]/88 transition-colors"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#C99B63]" />
-                O acercate al Local · Libertad 194
+                O acercate al Local · Libertad 190
               </a>
-              <p className="text-center text-[11px] text-[#F6F1E9]/50 pt-1">
-                Atención directa sin precios automáticos · {BUSINESS.whatsappPrimary}
+              <p className="text-center text-[10px] text-[#F6F1E9]/48 pt-0.5">
+                Atención directa · {BUSINESS.whatsappPrimary}
               </p>
             </div>
           </div>
