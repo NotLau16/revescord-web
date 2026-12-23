@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: '#acabados', label: 'Acabados' },
   { href: '#kekol', label: 'Oficial Kekol' },
   { href: '#asesor', label: 'Asesoría' },
-  { href: '#showroom', label: 'Libertad 194' },
+  { href: '#showroom', label: 'Ubicación' },
 ];
 
 export function Navbar() {

@@ -32,7 +32,7 @@ export function Footer() {
               { href: '#acabados', label: 'Simulador de Acabados' },
               { href: '#kekol', label: 'Distribuidor Oficial Kekol' },
               { href: '#asesor', label: 'Asesor de Obra' },
-              { href: '#showroom', label: 'Showroom Libertad 194' },
+              { href: '#showroom', label: 'Ubicación' },
             ].map((l) => (
               <a
                 key={l.href}
