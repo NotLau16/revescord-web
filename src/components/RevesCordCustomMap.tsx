@@ -257,11 +257,8 @@ export const RevesCordCustomMap: React.FC = () => {
       <span class="reves-map-marker-inner">
         <span class="reves-map-marker-pulse" aria-hidden="true"></span>
         <span class="reves-map-marker-circle">
-          <span class="reves-map-marker-core">
-            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M11 8L49 15L35.5 32L53 56L15 49L28.5 32L11 8Z" fill="#C8332B" stroke="#E0443B" stroke-width="1.5" />
-              <path d="M28.5 32H35.5" stroke="#F6F1E9" stroke-width="1.4" stroke-opacity="0.5" />
-            </svg>
+          <span class="reves-map-marker-core" style="background:#FFFFFF;">
+            <img src="/images/revescord-pin-logo.png" alt="RevesCord" width="46" height="46" style="width:100%;height:100%;object-fit:contain;display:block;" />
           </span>
         </span>
         <span class="reves-map-marker-tip" aria-hidden="true"></span>
@@ -369,15 +366,12 @@ export const RevesCordCustomMap: React.FC = () => {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,51,43,0.16),rgba(20,15,12,0.88)_70%)]" />
 
           <div className="relative z-10 flex flex-col items-center gap-4 max-w-xs">
-            <div className="w-16 h-16 rounded-full bg-[#0E0B09] border-2 border-[#C99B63] shadow-[0_0_32px_rgba(200,51,43,0.45)] flex items-center justify-center">
-              <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <path
-                  d="M11 8L49 15L35.5 32L53 56L15 49L28.5 32L11 8Z"
-                  fill="#C8332B"
-                  stroke="#E0443B"
-                  strokeWidth="1.5"
-                />
-              </svg>
+            <div className="w-16 h-16 rounded-full bg-white border-2 border-[#C99B63] shadow-[0_0_32px_rgba(200,51,43,0.45)] flex items-center justify-center overflow-hidden p-1">
+              <img
+                src="/images/revescord-pin-logo.png"
+                alt="RevesCord"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
               <p className="font-serif text-2xl text-[#F6F1E9]">{BUSINESS.name}</p>
@@ -438,15 +432,12 @@ export const RevesCordCustomMap: React.FC = () => {
           <div className="p-4 space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-[#0E0B09] border-2 border-[#C99B63] flex items-center justify-center shrink-0">
-                  <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                    <path
-                      d="M11 8L49 15L35.5 32L53 56L15 49L28.5 32L11 8Z"
-                      fill="#C8332B"
-                      stroke="#E0443B"
-                      strokeWidth="1.5"
-                    />
-                  </svg>
+                <div className="w-10 h-10 rounded-full bg-white border-2 border-[#C99B63] flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+                  <img
+                    src="/images/revescord-pin-logo.png"
+                    alt="RevesCord"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div className="min-w-0">
                   <p className="font-serif font-semibold text-base leading-tight text-[#F6F1E9] truncate">
