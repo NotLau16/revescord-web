@@ -1,10 +1,7 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
-  Check,
   Clock,
-  Copy,
   Mail,
   MapPin,
   MessageCircle,
@@ -15,18 +12,7 @@ import { FacebookIcon, InstagramIcon } from './SocialIcons';
 import { RevesCordCustomMap } from './RevesCordCustomMap';
 
 export function ShowroomContact() {
-  const [copied, setCopied] = useState(false);
   const status = getCordobaOpenStatus();
-
-  const handleCopyAddress = async () => {
-    try {
-      await navigator.clipboard.writeText('Libertad 190, X5000FGD, Córdoba, Argentina');
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      // Fallback silent
-    }
-  };
 
   return (
     <section
@@ -75,23 +61,15 @@ export function ShowroomContact() {
                   Libertad 190 (casi esq. Alvear)
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={handleCopyAddress}
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0E0B09]/85 border border-[#F6F1E9]/20 hover:border-[#C8332B] px-3.5 py-2 text-[11px] font-medium text-[#F6F1E9] cursor-pointer transition-colors"
+              <a
+                href={BUSINESS.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#C8332B] hover:bg-[#E0443B] border border-[#C8332B] px-3.5 py-2 text-[11px] font-semibold text-[#F6F1E9] transition-colors whitespace-nowrap"
               >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    Copiada
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-[#C99B63]" />
-                    Copiar
-                  </>
-                )}
-              </button>
+                <MapPin className="w-3.5 h-3.5" />
+                Abrir ubicación
+              </a>
             </div>
           </motion.div>
         </div>
