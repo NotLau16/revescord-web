@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { href: '#sin-polvillo', label: 'Sin Polvillo' },
   { href: '#catalogo', label: 'Catálogo' },
   { href: '#acabados', label: 'Acabados' },
-  { href: '#kekol', label: 'Oficial Kekol' },
+  { href: '#kekol', label: 'Kekol' },
   { href: '#asesor', label: 'Asesoría' },
   { href: '#showroom', label: 'Ubicación' },
 ];
@@ -60,7 +60,7 @@ export function Navbar() {
       <a
         href="#showroom"
         onClick={() => setMobileOpen(false)}
-        aria-label={`${status.label} — ${status.nextHint}. Ver horarios y ubicación`}
+        aria-label={`${status.label}, ${status.nextHint}. Ver horarios y ubicación`}
         className={`fixed top-0 inset-x-0 z-[69] h-8 px-4 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium border-b transition-colors backdrop-blur-md ${
           status.isOpen
             ? 'bg-[#0C1712]/95 border-emerald-400/20 text-[#F6F1E9]'

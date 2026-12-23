@@ -8,6 +8,7 @@ import {
 } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import { buildWhatsAppLink } from '../data/revescord';
+import { useTheme } from '../context/ThemeContext';
 
 interface StageItem {
   id: string;
@@ -16,6 +17,7 @@ interface StageItem {
   subtitle: string;
   image: string;
   accentHex: string;
+  accentLightHex: string;
   glowRgba: string;
   description: string;
   specs: { label: string; value: string }[];
@@ -30,6 +32,7 @@ const STAGE_ITEMS: StageItem[] = [
     subtitle: 'Madera Maciza Estacionada · Encastre Machihembrado',
     image: '/images/stage-3d-espiga.jpg',
     accentHex: '#D8A662',
+    accentLightHex: '#9A6624',
     glowRgba: 'rgba(216, 166, 98, 0.34)',
     description:
       'Tablas macizas seleccionadas colocadas en espiga clásica o bastón roto con nivelación artesanal. Una inversión eterna que gana carácter con los años y admite múltiples restauraciones sin polvillo.',
@@ -48,6 +51,7 @@ const STAGE_ITEMS: StageItem[] = [
     subtitle: 'Núcleo Rígido Impermeable · Directo sobre Cerámica',
     image: '/images/stage-3d-spc.jpg',
     accentHex: '#C4D1DC',
+    accentLightHex: '#45647E',
     glowRgba: 'rgba(196, 209, 220, 0.28)',
     description:
       'Renová tus ambientes en 24 a 48 horas sin picar ni levantar tu piso actual. Textura sincronizada de veta natural, 100% resistente al agua, silencioso al pisar e ideal para viviendas y locales.',
@@ -66,6 +70,7 @@ const STAGE_ITEMS: StageItem[] = [
     subtitle: 'Tablas Anchas Seleccionadas · Tarugos de Madera Noble',
     image: '/images/stage-3d-entablonado.jpg',
     accentHex: '#CC7B4B',
+    accentLightHex: '#A24D22',
     glowRgba: 'rgba(204, 123, 75, 0.34)',
     description:
       'Presencia arquitectónica inigualable en tablas largas y anchas con tarugado artesanal a la vista. Vetas profundas realzadas con acabado satinado que visten livings y residencias de categoría.',
@@ -84,6 +89,7 @@ const STAGE_ITEMS: StageItem[] = [
     subtitle: 'Revestimiento Integral de Peldaños · Cortes a 45°',
     image: '/images/stage-3d-escalera.jpg',
     accentHex: '#E4C590',
+    accentLightHex: '#8E6323',
     glowRgba: 'rgba(228, 197, 144, 0.30)',
     description:
       'Transformamos escaleras de hormigón o cerámica y dormitorios completos con pisos flotantes de alto tránsito AC4/AC5, narices ensambladas al milímetro y continuidad visual perfecta.',
@@ -102,6 +108,7 @@ const STAGE_ITEMS: StageItem[] = [
     subtitle: 'Distribuidores Oficiales en Córdoba · Acabado Espejo o Mate',
     image: '/images/stage-3d-kekol.jpg',
     accentHex: '#E0443B',
+    accentLightHex: '#B5261E',
     glowRgba: 'rgba(224, 68, 59, 0.34)',
     description:
       'Toda la línea original Kekol en nuestro local de Libertad 190: hidrolacas poliuretánicas sin olor, plastificantes de máxima dureza, adhesivos especiales y limpiadores neutros post-obra.',
@@ -111,7 +118,7 @@ const STAGE_ITEMS: StageItem[] = [
       { label: 'Atención', value: 'Particulares y colocadores' },
     ],
     whatsappText:
-      'Hola RevesCord! Quiero consultar por tratamientos e insumos oficiales KEKOL en su local.',
+      'Hola RevesCord! Quiero consultar por tratamientos y productos oficiales KEKOL en su local.',
   },
 ];
 
@@ -123,6 +130,7 @@ function getCircularOffset(index: number, active: number, length: number) {
 }
 
 export function ImmersiveStage3D() {
+  const { theme } = useTheme();
   const [active, setActive] = useState(0);
   const current = STAGE_ITEMS[active];
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -410,7 +418,7 @@ export function ImmersiveStage3D() {
             >
               <div className="lg:col-span-7">
                 <div
-                  style={{ color: current.accentHex }}
+                  style={{ color: theme === 'light' ? current.accentLightHex : current.accentHex }}
                   className="text-xs font-semibold uppercase tracking-[0.14em]"
                 >
                   {current.subtitle}

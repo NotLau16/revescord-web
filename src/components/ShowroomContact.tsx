@@ -34,44 +34,73 @@ export function ShowroomContact() {
           </h2>
         </div>
 
-        {/* TOP ROW: Map Spotlight (LEFT) + Storefront Photo (RIGHT) */}
+        {/* TOP ROW: Map Spotlight (LEFT) + Storefront & Interior Photos (RIGHT) */}
         <div className="grid lg:grid-cols-12 gap-6 items-stretch">
           <div className="lg:col-span-7 flex flex-col order-2 lg:order-1">
             <RevesCordCustomMap />
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="keep-dark lg:col-span-5 relative rounded-3xl overflow-hidden border border-[#F6F1E9]/15 min-h-[300px] lg:min-h-[480px] group order-1 lg:order-2 shadow-[0_24px_70px_rgba(0,0,0,0.5)]"
-          >
-            <img
-              src="/images/showroom-fachada.jpg"
-              alt="Frente del local RevesCord en Libertad 190, Córdoba"
-              className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B09]/95 via-[#0E0B09]/18 to-transparent" />
-            <div className="absolute bottom-5 inset-x-5 flex items-end justify-between gap-3">
-              <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E2C193]">
-                  Local Comercial · Córdoba Capital
+          <div className="lg:col-span-5 flex flex-col gap-5 order-1 lg:order-2">
+            {/* Storefront Exterior Photo */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="keep-dark relative flex-1 rounded-3xl overflow-hidden border border-[#F6F1E9]/15 min-h-[240px] lg:min-h-[230px] group shadow-[0_24px_70px_rgba(0,0,0,0.45)]"
+            >
+              <img
+                src="/images/showroom-fachada.jpg"
+                alt="Frente del local RevesCord en Libertad 190, Córdoba"
+                className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B09]/92 via-[#0E0B09]/18 to-transparent" />
+              <div className="absolute bottom-4 inset-x-4 flex items-end justify-between gap-3">
+                <div>
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E2C193]">
+                    Local Comercial · Córdoba Capital
+                  </div>
+                  <div className="font-serif text-lg sm:text-xl text-[#F6F1E9] mt-0.5">
+                    Libertad 190 (casi esq. Alvear)
+                  </div>
                 </div>
-                <div className="font-serif text-xl sm:text-2xl text-[#F6F1E9] mt-0.5">
-                  Libertad 190 (casi esq. Alvear)
+                <a
+                  href={BUSINESS.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#C8332B] hover:bg-[#E0443B] border border-[#C8332B] px-3 py-1.5 text-[11px] font-semibold text-[#F6F1E9] transition-colors whitespace-nowrap"
+                >
+                  <MapPin className="w-3.5 h-3.5" />
+                  Abrir ubicación
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Showroom Interior Photo */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.08 }}
+              className="keep-dark relative flex-1 rounded-3xl overflow-hidden border border-[#F6F1E9]/15 min-h-[240px] lg:min-h-[230px] group shadow-[0_24px_70px_rgba(0,0,0,0.45)]"
+            >
+              <img
+                src="/images/showroom-interior.jpg"
+                alt="Interior del showroom RevesCord con exhibidor de muestras de pisos y asesoramiento"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B09]/92 via-[#0E0B09]/15 to-transparent" />
+              <div className="absolute bottom-4 inset-x-4">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E2C193]">
+                  Por dentro · Showroom Real
+                </div>
+                <div className="font-serif text-lg sm:text-xl text-[#F6F1E9] mt-0.5">
+                  Muestrario y asesoramiento en persona
                 </div>
               </div>
-              <a
-                href={BUSINESS.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#C8332B] hover:bg-[#E0443B] border border-[#C8332B] px-3.5 py-2 text-[11px] font-semibold text-[#F6F1E9] transition-colors whitespace-nowrap"
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                Abrir ubicación
-              </a>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
 
         {/* BOTTOM ROW: Balanced 3-Column Bento Info Strip */}

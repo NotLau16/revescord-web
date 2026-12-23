@@ -81,7 +81,7 @@ export function BeforeAfterDustFree() {
           >
             <p className="text-base leading-relaxed text-[#52463C]">
               Incorporamos maquinaria moderna con aspiración integrada para devolverle la vida a tu
-              parquet antiguo —incluso si estuvo años debajo de una alfombra— sin nube de polvo, más
+              parquet antiguo, incluso si estuvo años debajo de una alfombra, sin nube de polvo, más
               rápido y con prolijidad de estudio.
             </p>
           </motion.div>

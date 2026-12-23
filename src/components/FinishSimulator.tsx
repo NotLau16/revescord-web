@@ -54,7 +54,7 @@ export function FinishSimulator() {
           </h2>
           <p className="mt-4 text-base text-[#F6F1E9]/72 leading-relaxed">
             Compará cómo cambia el tono y el reflejo de la luz natural según cada terminación con
-            insumos oficiales Kekol.
+            productos oficiales Kekol.
           </p>
         </div>
 

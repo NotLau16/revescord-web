@@ -252,7 +252,7 @@ export const RevesCordCustomMap: React.FC = () => {
     const markerBtn = document.createElement('button');
     markerBtn.type = 'button';
     markerBtn.className = 'reves-map-marker';
-    markerBtn.setAttribute('aria-label', 'RevesCord — Libertad 190, Córdoba');
+    markerBtn.setAttribute('aria-label', 'RevesCord, Libertad 190, Córdoba');
     markerBtn.innerHTML = `
       <span class="reves-map-marker-inner">
         <span class="reves-map-marker-pulse" aria-hidden="true"></span>
