@@ -195,11 +195,55 @@ export function ImmersiveStage3D() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Clean Editorial Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6">
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.03] tracking-tight">
             Explorá cada sistema{' '}
             <span className="italic font-light text-[#E2C193]">en perspectiva.</span>
           </h2>
+        </div>
+
+        {/* Navigation Controls ABOVE the 3D stage (< ANTERIOR · DOTS · SIGUIENTE >) */}
+        <div className="mb-3 sm:mb-5 flex items-center justify-center gap-4 sm:gap-8">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Material anterior"
+            className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:-translate-x-0.5" />
+            <span className="hidden sm:inline">Anterior</span>
+          </button>
+
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {STAGE_ITEMS.map((item, idx) => {
+              const isAct = idx === active;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    resetTilt();
+                    setActive(idx);
+                  }}
+                  aria-label={`Ver ${item.title}`}
+                  style={isAct ? { backgroundColor: current.accentHex } : undefined}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    isAct ? 'w-7 sm:w-9' : 'w-2 bg-[#F6F1E9]/22 hover:bg-[#F6F1E9]/50'
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Siguiente material"
+            className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-colors cursor-pointer"
+          >
+            <span className="hidden sm:inline">Siguiente</span>
+            <ArrowRight className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          </button>
         </div>
 
         {/* 3D PERSPECTIVE CAROUSEL STAGE + MONUMENTAL BACKDROP WORDMARK */}
@@ -221,7 +265,7 @@ export function ImmersiveStage3D() {
             }
             touchStart.current = null;
           }}
-          className="relative h-[340px] sm:h-[440px] lg:h-[480px] flex items-center justify-center perspective-stage touch-pan-y"
+          className="relative h-[270px] sm:h-[370px] lg:h-[410px] flex items-center justify-center perspective-stage touch-pan-y"
         >
           {/* Giant Outlined Kinetic Wordmark behind 3D cards */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
@@ -240,18 +284,18 @@ export function ImmersiveStage3D() {
           </div>
 
           {/* 3D Illuminated Studio Floor Podium beneath active floating render (no blur filter!) */}
-          <div className="pointer-events-none absolute bottom-1 sm:bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center">
+          <div className="pointer-events-none absolute bottom-0 sm:bottom-1 left-1/2 -translate-x-1/2 flex flex-col items-center">
             <div
               style={{
                 background: `radial-gradient(ellipse at center, ${current.glowRgba} 0%, rgba(14,11,9,0) 70%)`,
               }}
-              className="w-[300px] sm:w-[480px] h-20 sm:h-24 rounded-[100%] opacity-85"
+              className="w-[300px] sm:w-[480px] h-16 sm:h-20 rounded-[100%] opacity-85"
             />
             <div
               style={{
                 borderColor: `${current.accentHex}66`,
               }}
-              className="-mt-14 sm:-mt-16 w-[240px] sm:w-[390px] h-10 sm:h-12 rounded-[100%] border transition-colors duration-300"
+              className="-mt-12 sm:-mt-14 w-[240px] sm:w-[390px] h-8 sm:h-10 rounded-[100%] border transition-colors duration-300"
             />
           </div>
 
@@ -353,52 +397,8 @@ export function ImmersiveStage3D() {
           })}
         </div>
 
-        {/* Navigation Controls (< ANTERIOR · DOTS · SIGUIENTE >) */}
-        <div className="mt-5 sm:mt-7 flex items-center justify-center gap-4 sm:gap-8">
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Material anterior"
-            className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:-translate-x-0.5" />
-            <span className="hidden sm:inline">Anterior</span>
-          </button>
-
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            {STAGE_ITEMS.map((item, idx) => {
-              const isAct = idx === active;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    resetTilt();
-                    setActive(idx);
-                  }}
-                  aria-label={`Ver ${item.title}`}
-                  style={isAct ? { backgroundColor: current.accentHex } : undefined}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    isAct ? 'w-7 sm:w-9' : 'w-2 bg-[#F6F1E9]/22 hover:bg-[#F6F1E9]/50'
-                  }`}
-                />
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Siguiente material"
-            className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-colors cursor-pointer"
-          >
-            <span className="hidden sm:inline">Siguiente</span>
-            <ArrowRight className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
-          </button>
-        </div>
-
         {/* Active 3D Item Editorial Details & Direct Conversion Panel (no backdrop-blur-xl!) */}
-        <div className="mt-10 max-w-5xl mx-auto rounded-3xl border border-[#F6F1E9]/12 bg-[#130F0C] p-6 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+        <div className="mt-4 sm:mt-5 max-w-5xl mx-auto rounded-3xl border border-[#F6F1E9]/12 bg-[#130F0C] p-6 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={current.id}
