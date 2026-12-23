@@ -190,48 +190,63 @@ export function ShowroomContact() {
             </div>
           </div>
 
-          {/* Col 3: Email & Social Networks */}
-          <div className="md:col-span-2 lg:col-span-3 rounded-3xl border border-[#F6F1E9]/12 bg-[#15100D] p-6 flex flex-col justify-between gap-4">
+          {/* Col 3: Highlighted Instagram Spotlight + Facebook & Email */}
+          <div className="md:col-span-2 lg:col-span-3 rounded-3xl border border-[#C99B63]/45 bg-gradient-to-br from-[#231413] via-[#17110E] to-[#120E0B] p-6 flex flex-col justify-between gap-4 shadow-[0_16px_45px_rgba(200,51,43,0.14)]">
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63] mb-4">
-                Correo y Redes
+              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E2C193] mb-2">
+                Nuestras Redes y Obras
               </div>
-              <a
-                href={`mailto:${BUSINESS.email}`}
-                className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#F6F1E9]/85 hover:text-[#E2C193] transition-colors break-all"
-              >
-                <Mail className="w-4 h-4 text-[#C8332B] shrink-0" />
-                {BUSINESS.email}
-              </a>
-            </div>
+              <p className="text-xs leading-relaxed text-[#F6F1E9]/72 mb-4">
+                Mirá trabajos reales, restauraciones y novedades que subimos en Instagram.
+              </p>
 
-            <div className="flex flex-col gap-2.5">
               <a
                 href={BUSINESS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram de RevesCord"
-                className="flex items-center justify-between rounded-xl border border-[#F6F1E9]/12 hover:border-[#C8332B] bg-[#0E0B09] px-4 py-2.5 text-xs font-medium text-[#F6F1E9]/88 hover:text-[#F6F1E9] transition-colors"
+                aria-label="Seguinos en Instagram @revescord"
+                className="group w-full flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#C8332B] via-[#C9485B] to-[#C99B63] p-[1.5px] shadow-[0_10px_28px_rgba(200,51,43,0.32)] transition-transform hover:-translate-y-0.5"
               >
-                <span className="inline-flex items-center gap-2">
-                  <InstagramIcon className="w-3.5 h-3.5 text-[#E2C193]" />
-                  {BUSINESS.instagramHandle}
-                </span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                <div className="w-full flex items-center justify-between gap-2 rounded-[14.5px] bg-[#160F0D]/90 group-hover:bg-[#160F0D]/75 px-4 py-3 transition-colors">
+                  <span className="inline-flex items-center gap-2.5 min-w-0">
+                    <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] flex items-center justify-center shrink-0">
+                      <InstagramIcon className="w-4 h-4 text-white" />
+                    </span>
+                    <span className="flex flex-col leading-tight min-w-0">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E2C193]">
+                        Instagram
+                      </span>
+                      <span className="text-sm font-bold text-[#F6F1E9] truncate">
+                        {BUSINESS.instagramHandle}
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#E2C193] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
               </a>
+            </div>
 
+            <div className="pt-3 border-t border-[#F6F1E9]/10 flex flex-col gap-2">
               <a
                 href={BUSINESS.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook de RevesCord"
-                className="flex items-center justify-between rounded-xl border border-[#F6F1E9]/12 hover:border-[#C8332B] bg-[#0E0B09] px-4 py-2.5 text-xs font-medium text-[#F6F1E9]/88 hover:text-[#F6F1E9] transition-colors"
+                className="flex items-center justify-between rounded-xl border border-[#F6F1E9]/12 hover:border-[#C99B63]/45 bg-[#0E0B09]/80 px-3.5 py-2 text-xs font-medium text-[#F6F1E9]/82 hover:text-[#F6F1E9] transition-colors"
               >
                 <span className="inline-flex items-center gap-2">
                   <FacebookIcon className="w-3.5 h-3.5 text-[#E2C193]" />
                   Facebook
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+              </a>
+
+              <a
+                href={`mailto:${BUSINESS.email}`}
+                className="inline-flex items-center gap-2 px-1 pt-1 text-[11px] sm:text-xs text-[#F6F1E9]/68 hover:text-[#E2C193] transition-colors break-all"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#C8332B] shrink-0" />
+                {BUSINESS.email}
               </a>
             </div>
           </div>
