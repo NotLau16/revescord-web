@@ -19,7 +19,14 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
-  const status = getCordobaOpenStatus();
+  const [status, setStatus] = useState(() => getCordobaOpenStatus());
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setStatus(getCordobaOpenStatus());
+    }, 60_000);
+    return () => clearInterval(interval);
+  }, []);
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     setScrolled(latest > 48);
@@ -43,17 +50,53 @@ export function Navbar() {
     <>
       {/* Continuous top scroll progress laser beam */}
       <motion.div
-        className="fixed top-0 left-0 right-0 z-[70] h-[2.5px] bg-gradient-to-r from-[#C8332B] via-[#E0443B] to-[#C99B63] origin-left pointer-events-none"
+        className="fixed top-0 left-0 right-0 z-[72] h-[2.5px] bg-gradient-to-r from-[#C8332B] via-[#E0443B] to-[#C99B63] origin-left pointer-events-none"
         style={{ scaleX: smoothProgress }}
       />
 
+      {/* Live Open / Closed Status Strip at the very top */}
+      <a
+        href="#showroom"
+        onClick={() => setMobileOpen(false)}
+        aria-label={`${status.label} — ${status.nextHint}. Ver horarios y ubicación`}
+        className={`fixed top-0 inset-x-0 z-[69] h-8 px-4 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium border-b transition-colors backdrop-blur-md ${
+          status.isOpen
+            ? 'bg-[#0C1712]/95 border-emerald-400/20 text-[#F6F1E9]'
+            : 'bg-[#120E0B]/95 border-[#C99B63]/20 text-[#F6F1E9]/90'
+        }`}
+      >
+        <span className="relative flex h-2 w-2 shrink-0">
+          {status.isOpen && (
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+          )}
+          <span
+            className={`relative inline-flex rounded-full h-2 w-2 ${
+              status.isOpen ? 'bg-emerald-400' : 'bg-[#C99B63]'
+            }`}
+          />
+        </span>
+        <span
+          className={`font-semibold whitespace-nowrap ${
+            status.isOpen ? 'text-emerald-300' : 'text-[#E2C193]'
+          }`}
+        >
+          {status.isOpen ? 'Abierto ahora' : status.label === 'Receso Mediodía' ? 'Receso mediodía' : 'Cerrado ahora'}
+        </span>
+        <span className="text-[#F6F1E9]/35">·</span>
+        <span className="text-[#F6F1E9]/78 whitespace-nowrap truncate">{status.nextHint}</span>
+        <span className="hidden sm:inline text-[#F6F1E9]/35">·</span>
+        <span className="hidden sm:inline text-[#F6F1E9]/62 whitespace-nowrap">
+          Libertad 194, Córdoba
+        </span>
+      </a>
+
       <header
-        className={`fixed top-0 inset-x-0 z-[68] transition-all duration-500 ${
+        className={`fixed top-8 inset-x-0 z-[68] transition-all duration-500 ${
           mobileOpen
             ? 'py-4 bg-[#0E0B09] border-b border-[#F6F1E9]/10'
             : scrolled
               ? 'py-3 bg-[#0E0B09]/88 backdrop-blur-xl border-b border-[#F6F1E9]/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
-              : 'py-5 bg-gradient-to-b from-[#0E0B09]/85 via-[#0E0B09]/40 to-transparent'
+              : 'py-4 sm:py-5 bg-gradient-to-b from-[#0E0B09]/85 via-[#0E0B09]/40 to-transparent'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 flex items-center justify-between gap-6">
@@ -114,7 +157,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[65] lg:hidden bg-[#0E0B09]/98 backdrop-blur-2xl pt-24 px-6 pb-8 flex flex-col justify-between"
+            className="fixed inset-0 z-[65] lg:hidden bg-[#0E0B09]/98 backdrop-blur-2xl pt-32 px-6 pb-8 flex flex-col justify-between"
           >
             <nav className="flex flex-col gap-2">
               {NAV_LINKS.map((link, idx) => (
