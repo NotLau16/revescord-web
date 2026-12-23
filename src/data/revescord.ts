@@ -61,7 +61,7 @@ export function getCordobaOpenStatus(): { isOpen: boolean; label: string; nextHi
     }
     // Mon-Fri: 9:00-13:30 and 14:00-17:30
     if (mins >= 9 * 60 && mins < 13 * 60 + 30) {
-      return { isOpen: true, label: 'Showroom Abierto', nextHint: 'Hasta 13:30 hs' };
+      return { isOpen: true, label: 'Showroom Abierto', nextHint: 'Hasta las 13:30 hs' };
     }
     if (mins >= 13 * 60 + 30 && mins < 14 * 60) {
       return { isOpen: false, label: 'Receso Mediodía', nextHint: 'Reabre a las 14:00 hs' };
