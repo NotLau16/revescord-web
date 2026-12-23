@@ -23,8 +23,8 @@ export const BUSINESS = {
   googleRating: 4.2,
   googleReviewsCount: 27,
   hours: [
-    { days: 'Lunes a Viernes', schedule: '09:00 – 13:30 hs · 14:00 – 17:30 hs' },
-    { days: 'Sábados', schedule: '09:00 – 11:00 hs' },
+    { days: 'Lunes a Viernes', schedule: '08:30 – 13:30 hs · 14:00 – 17:30 hs' },
+    { days: 'Sábados', schedule: '09:00 – 13:00 hs' },
     { days: 'Domingos y Feriados', schedule: 'Cerrado' },
   ],
 };
@@ -51,16 +51,16 @@ export function getCordobaOpenStatus(): { isOpen: boolean; label: string; nextHi
     const mins = hour * 60 + minute;
 
     if (weekday === 'Sun') {
-      return { isOpen: false, label: 'Showroom Cerrado', nextHint: 'Abre Lun 09:00 hs' };
+      return { isOpen: false, label: 'Showroom Cerrado', nextHint: 'Abre Lun 08:30 hs' };
     }
     if (weekday === 'Sat') {
-      if (mins >= 9 * 60 && mins < 11 * 60) {
-        return { isOpen: true, label: 'Showroom Abierto', nextHint: 'Hasta las 11:00 hs' };
+      if (mins >= 9 * 60 && mins < 13 * 60) {
+        return { isOpen: true, label: 'Showroom Abierto', nextHint: 'Hasta las 13:00 hs' };
       }
-      return { isOpen: false, label: 'Showroom Cerrado', nextHint: 'Lun a Vie desde 09:00 hs' };
+      return { isOpen: false, label: 'Showroom Cerrado', nextHint: 'Lun a Vie desde 08:30 hs' };
     }
-    // Mon-Fri: 9:00-13:30 and 14:00-17:30
-    if (mins >= 9 * 60 && mins < 13 * 60 + 30) {
+    // Mon-Fri: 8:30-13:30 and 14:00-17:30
+    if (mins >= 8 * 60 + 30 && mins < 13 * 60 + 30) {
       return { isOpen: true, label: 'Showroom Abierto', nextHint: 'Hasta las 13:30 hs' };
     }
     if (mins >= 13 * 60 + 30 && mins < 14 * 60) {
@@ -69,9 +69,9 @@ export function getCordobaOpenStatus(): { isOpen: boolean; label: string; nextHi
     if (mins >= 14 * 60 && mins < 17 * 60 + 30) {
       return { isOpen: true, label: 'Showroom Abierto', nextHint: 'Hasta las 17:30 hs' };
     }
-    return { isOpen: false, label: 'Showroom Cerrado', nextHint: 'Atención Lun–Vie 09:00 hs' };
+    return { isOpen: false, label: 'Showroom Cerrado', nextHint: 'Atención Lun–Vie 08:30 hs' };
   } catch {
-    return { isOpen: true, label: 'Libertad 190, Córdoba', nextHint: 'Lun–Vie 09:00 a 17:30 hs' };
+    return { isOpen: true, label: 'Libertad 190, Córdoba', nextHint: 'Lun–Vie 08:30 a 17:30 hs' };
   }
 }
 
