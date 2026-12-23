@@ -92,7 +92,7 @@ export function Hero() {
                       animate={{ y: '0%' }}
                       transition={{ duration: 0.78, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      Venta, colocación y
+                      Venta, colocación
                     </motion.span>
                   </span>
                   <span className="block overflow-hidden">
@@ -102,8 +102,11 @@ export function Hero() {
                       animate={{ y: '0%' }}
                       transition={{ duration: 0.78, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
+                      <span className="not-italic font-normal text-[#F6F1E9]">y</span>{' '}
                       restauración{' '}
-                      <span className="not-italic font-normal text-[#F6F1E9]">de pisos.</span>
+                      <span className="not-italic font-normal text-[#F6F1E9] whitespace-nowrap">
+                        de pisos.
+                      </span>
                     </motion.span>
                   </span>
                 </h1>
