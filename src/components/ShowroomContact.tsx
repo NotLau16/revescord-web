@@ -36,85 +36,90 @@ export function ShowroomContact() {
       <div className="pointer-events-none absolute inset-0 architectural-grid opacity-45" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section Heading */}
-        <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C99B63] mb-4">
-              <MapPin className="w-3.5 h-3.5 text-[#C8332B]" />
-              Visitá Nuestro Showroom en el Centro de Córdoba
-            </div>
-            <h2 className="font-serif text-4xl sm:text-5xl leading-[1.04] tracking-tight">
-              Tocá las maderas y elegí tu{' '}
-              <span className="italic font-light text-[#E2C193]">piso en persona.</span>
-            </h2>
+        {/* Clean Editorial Heading */}
+        <div className="max-w-3xl mb-12">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C99B63] mb-3.5">
+            <MapPin className="w-3.5 h-3.5 text-[#C8332B]" />
+            Visitá Nuestro Showroom en el Centro de Córdoba
           </div>
-
-          <div className="lg:col-span-5 flex lg:justify-end">
-            <div className="inline-flex items-center gap-3 rounded-2xl border border-[#F6F1E9]/12 bg-[#17120E] px-5 py-3.5">
-              <span
-                className={`h-2.5 w-2.5 rounded-full ${
-                  status.isOpen ? 'bg-emerald-400 shadow-[0_0_10px_#34d399]' : 'bg-[#C99B63]'
-                }`}
-              />
-              <div>
-                <div className="text-sm font-semibold text-[#F6F1E9]">{status.label}</div>
-                <div className="font-mono text-[11px] text-[#F6F1E9]/60">{status.nextHint}</div>
-              </div>
-            </div>
-          </div>
+          <h2 className="font-serif text-4xl sm:text-5xl leading-[1.04] tracking-tight">
+            Tocá las maderas y elegí tu{' '}
+            <span className="italic font-light text-[#E2C193]">piso en persona.</span>
+          </h2>
         </div>
 
-        {/* Main Showroom Grid */}
-        <div className="grid lg:grid-cols-12 gap-8">
-          {/* Left: Real Showroom Details & Direct Contact Cards */}
-          <div className="lg:col-span-5 flex flex-col gap-5">
-            {/* Real Storefront Photo Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="relative rounded-3xl overflow-hidden border border-[#F6F1E9]/15 aspect-[16/10] group"
-            >
-              <img
-                src="/images/showroom-fachada.jpg"
-                alt="Frente del local RevesCord en Libertad 194, Córdoba"
-                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B09] via-[#0E0B09]/25 to-transparent" />
-              <div className="absolute bottom-4 inset-x-4 flex items-end justify-between gap-3">
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2C193]">
-                    Local Comercial · Córdoba Capital
-                  </div>
-                  <div className="font-serif text-xl text-[#F6F1E9]">
-                    Libertad 194 (casi esq. Alvear)
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleCopyAddress}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0E0B09]/85 border border-[#F6F1E9]/20 hover:border-[#C8332B] px-3 py-1.5 font-mono text-[10px] text-[#F6F1E9] cursor-pointer transition-colors"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      Copiada
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3 text-[#C99B63]" />
-                      Copiar
-                    </>
-                  )}
-                </button>
-              </div>
-            </motion.div>
+        {/* TOP ROW: Map Spotlight (LEFT) + Storefront Photo (RIGHT) */}
+        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-7 flex flex-col order-2 lg:order-1">
+            <RevesCordCustomMap />
+          </div>
 
-            {/* Hours Card */}
-            <div className="rounded-3xl border border-[#F6F1E9]/12 bg-[#15100D] p-6">
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C99B63] mb-4">
-                <Clock className="w-3.5 h-3.5 text-[#C8332B]" />
-                Horarios de Atención
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-5 relative rounded-3xl overflow-hidden border border-[#F6F1E9]/15 min-h-[300px] lg:min-h-[480px] group order-1 lg:order-2 shadow-[0_24px_70px_rgba(0,0,0,0.5)]"
+          >
+            <img
+              src="/images/showroom-fachada.jpg"
+              alt="Frente del local RevesCord en Libertad 194, Córdoba"
+              className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B09]/95 via-[#0E0B09]/18 to-transparent" />
+            <div className="absolute bottom-5 inset-x-5 flex items-end justify-between gap-3">
+              <div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E2C193]">
+                  Local Comercial · Córdoba Capital
+                </div>
+                <div className="font-serif text-xl sm:text-2xl text-[#F6F1E9] mt-0.5">
+                  Libertad 194 (casi esq. Alvear)
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyAddress}
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0E0B09]/85 border border-[#F6F1E9]/20 hover:border-[#C8332B] px-3.5 py-2 text-[11px] font-medium text-[#F6F1E9] cursor-pointer transition-colors"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    Copiada
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-[#C99B63]" />
+                    Copiar
+                  </>
+                )}
+              </button>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* BOTTOM ROW: Balanced 3-Column Bento Info Strip */}
+        <div className="mt-6 grid md:grid-cols-2 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Col 1: Hours */}
+          <div className="lg:col-span-4 rounded-3xl border border-[#F6F1E9]/12 bg-[#15100D] p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63]">
+                  <Clock className="w-3.5 h-3.5 text-[#C8332B]" />
+                  Horarios de Atención
+                </div>
+                <span
+                  className={`inline-flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-1 rounded-full border ${
+                    status.isOpen
+                      ? 'bg-emerald-500/12 border-emerald-400/30 text-emerald-300'
+                      : 'bg-[#C99B63]/12 border-[#C99B63]/30 text-[#E2C193]'
+                  }`}
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      status.isOpen ? 'bg-emerald-400' : 'bg-[#C99B63]'
+                    }`}
+                  />
+                  {status.isOpen ? 'Abierto' : 'Cerrado'}
+                </span>
               </div>
               <div className="space-y-2.5">
                 {BUSINESS.hours.map((h) => (
@@ -123,99 +128,112 @@ export function ShowroomContact() {
                     className="flex items-center justify-between gap-4 text-xs sm:text-sm py-1.5 border-b border-[#F6F1E9]/8 last:border-0"
                   >
                     <span className="text-[#F6F1E9]/70">{h.days}</span>
-                    <span className="font-mono text-xs text-[#F6F1E9] text-right">{h.schedule}</span>
+                    <span className="text-xs font-medium text-[#F6F1E9] text-right tabular-nums">
+                      {h.schedule}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
+          </div>
 
-            {/* Direct Channels */}
-            <div className="rounded-3xl border border-[#F6F1E9]/12 bg-[#15100D] p-6 space-y-3">
+          {/* Col 2: Direct WhatsApp & Phones */}
+          <div className="lg:col-span-5 rounded-3xl border border-[#F6F1E9]/12 bg-[#15100D] p-6 flex flex-col justify-between gap-3">
+            <a
+              href={buildWhatsAppLink(
+                'Hola RevesCord! Quiero hacerles una consulta directa sobre pisos y asesoramiento.'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between rounded-2xl bg-[#C8332B] hover:bg-[#E0443B] px-5 py-4 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <MessageCircle className="w-5 h-5 shrink-0" />
+                <div>
+                  <div className="text-[10px] font-semibold uppercase tracking-wider opacity-85">
+                    WhatsApp Principal
+                  </div>
+                  <div className="font-semibold text-base tabular-nums">
+                    {BUSINESS.whatsappPrimary}
+                  </div>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </a>
+
+            <div className="grid grid-cols-2 gap-3">
               <a
-                href={buildWhatsAppLink(
-                  'Hola RevesCord! Quiero hacerles una consulta directa sobre pisos y asesoramiento.'
-                )}
+                href={buildWhatsAppLink('Hola RevesCord! Quiero hacer una consulta.', true)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl bg-[#C8332B] hover:bg-[#E0443B] px-5 py-3.5 transition-colors"
+                className="rounded-2xl border border-[#F6F1E9]/12 hover:border-[#C99B63]/50 bg-[#0E0B09] px-4 py-3 transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <MessageCircle className="w-5 h-5" />
-                  <div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider opacity-85">
-                      WhatsApp Principal & Catálogo
-                    </div>
-                    <div className="font-semibold text-sm tabular-nums">
-                      {BUSINESS.whatsappPrimary}
-                    </div>
-                  </div>
+                <div className="text-[10px] font-semibold text-[#C99B63] uppercase">
+                  WhatsApp 2
                 </div>
-                <ArrowUpRight className="w-4 h-4" />
+                <div className="mt-0.5 text-xs sm:text-sm font-medium tabular-nums">
+                  {BUSINESS.whatsappSecondary}
+                </div>
               </a>
 
-              <div className="grid grid-cols-2 gap-3">
-                <a
-                  href={buildWhatsAppLink('Hola RevesCord! Quiero hacer una consulta.', true)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-2xl border border-[#F6F1E9]/12 hover:border-[#C99B63]/50 bg-[#0E0B09] px-4 py-3 transition-colors"
-                >
-                  <div className="font-mono text-[10px] text-[#C99B63] uppercase">WhatsApp 2</div>
-                  <div className="mt-0.5 text-xs sm:text-sm font-medium tabular-nums">
-                    {BUSINESS.whatsappSecondary}
-                  </div>
-                </a>
-
-                <a
-                  href={BUSINESS.phoneLandlineHref}
-                  className="rounded-2xl border border-[#F6F1E9]/12 hover:border-[#C99B63]/50 bg-[#0E0B09] px-4 py-3 transition-colors"
-                >
-                  <div className="font-mono text-[10px] text-[#C99B63] uppercase flex items-center gap-1">
-                    <Phone className="w-3 h-3" /> Fijo Local
-                  </div>
-                  <div className="mt-0.5 text-xs sm:text-sm font-medium tabular-nums">
-                    {BUSINESS.phoneLandline}
-                  </div>
-                </a>
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F6F1E9]/70">
-                <a
-                  href={`mailto:${BUSINESS.email}`}
-                  className="inline-flex items-center gap-1.5 hover:text-[#E2C193] transition-colors"
-                >
-                  <Mail className="w-3.5 h-3.5 text-[#C8332B]" />
-                  {BUSINESS.email}
-                </a>
-                <div className="flex items-center gap-2">
-                  <a
-                    href={BUSINESS.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram de RevesCord"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F1E9]/15 px-3 py-1.5 hover:border-[#C8332B] hover:text-[#F6F1E9] transition-colors"
-                  >
-                    <InstagramIcon className="w-3.5 h-3.5" />
-                    {BUSINESS.instagramHandle}
-                  </a>
-                  <a
-                    href={BUSINESS.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Facebook de RevesCord"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F1E9]/15 px-3 py-1.5 hover:border-[#C8332B] hover:text-[#F6F1E9] transition-colors"
-                  >
-                    <FacebookIcon className="w-3.5 h-3.5" />
-                    Facebook
-                  </a>
+              <a
+                href={BUSINESS.phoneLandlineHref}
+                className="rounded-2xl border border-[#F6F1E9]/12 hover:border-[#C99B63]/50 bg-[#0E0B09] px-4 py-3 transition-colors"
+              >
+                <div className="text-[10px] font-semibold text-[#C99B63] uppercase flex items-center gap-1">
+                  <Phone className="w-3 h-3" /> Fijo Local
                 </div>
-              </div>
+                <div className="mt-0.5 text-xs sm:text-sm font-medium tabular-nums">
+                  {BUSINESS.phoneLandline}
+                </div>
+              </a>
             </div>
           </div>
 
-          {/* Right: Custom Brand-Styled Interactive MapLibre Map */}
-          <div className="lg:col-span-7 flex flex-col">
-            <RevesCordCustomMap />
+          {/* Col 3: Email & Social Networks */}
+          <div className="md:col-span-2 lg:col-span-3 rounded-3xl border border-[#F6F1E9]/12 bg-[#15100D] p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C99B63] mb-4">
+                Correo y Redes
+              </div>
+              <a
+                href={`mailto:${BUSINESS.email}`}
+                className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#F6F1E9]/85 hover:text-[#E2C193] transition-colors break-all"
+              >
+                <Mail className="w-4 h-4 text-[#C8332B] shrink-0" />
+                {BUSINESS.email}
+              </a>
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              <a
+                href={BUSINESS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram de RevesCord"
+                className="flex items-center justify-between rounded-xl border border-[#F6F1E9]/12 hover:border-[#C8332B] bg-[#0E0B09] px-4 py-2.5 text-xs font-medium text-[#F6F1E9]/88 hover:text-[#F6F1E9] transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <InstagramIcon className="w-3.5 h-3.5 text-[#E2C193]" />
+                  {BUSINESS.instagramHandle}
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+              </a>
+
+              <a
+                href={BUSINESS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook de RevesCord"
+                className="flex items-center justify-between rounded-xl border border-[#F6F1E9]/12 hover:border-[#C8332B] bg-[#0E0B09] px-4 py-2.5 text-xs font-medium text-[#F6F1E9]/88 hover:text-[#F6F1E9] transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FacebookIcon className="w-3.5 h-3.5 text-[#E2C193]" />
+                  Facebook
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
