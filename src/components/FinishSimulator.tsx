@@ -54,7 +54,7 @@ export function FinishSimulator() {
           </h2>
           <p className="mt-4 text-base text-[#F6F1E9]/72 leading-relaxed">
             Compará cómo cambia el tono y el reflejo de la luz natural según cada terminación con
-            insumos oficiales Kekol. Tocá la imagen para verla en pantalla completa sin texto.
+            insumos oficiales Kekol.
           </p>
         </div>
 
@@ -89,19 +89,26 @@ export function FinishSimulator() {
               />
             </AnimatePresence>
 
-            {/* Interactive cursor-tracking specular sheen */}
+            {/* Interactive pointer-tracking specular sheen (mobile & desktop) */}
             <motion.div
               style={{ background: sheenBg }}
-              className="pointer-events-none hidden md:block absolute inset-0 mix-blend-screen"
+              className="pointer-events-none absolute inset-0 mix-blend-screen"
+            />
+
+            {/* Ambient moving architectural light reflection beam proportional to finish gloss */}
+            <motion.div
+              animate={{ x: ['-130%', '240%'] }}
+              transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', repeatDelay: 0.9 }}
+              style={{ opacity: Math.max(0.18, current.sheenLevel * 0.72) }}
+              className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-24 bg-gradient-to-r from-transparent via-[#FFF7E6]/75 to-transparent mix-blend-overlay will-change-transform"
             />
 
             {/* Light bottom-only gradient scrim so most of the photo stays clear and bright */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] sm:h-[44%] bg-gradient-to-t from-[#090706]/88 via-[#090706]/42 to-transparent" />
 
-            {/* Minimal top corner expand button */}
-            <div className="pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#0E0B09]/70 border border-[#F6F1E9]/18 px-2.5 py-1.5 sm:px-3 text-[10px] sm:text-[11px] font-medium text-[#F6F1E9] group-hover:bg-[#C8332B] transition-colors">
+            {/* Minimal top corner expand icon */}
+            <div className="pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0E0B09]/70 border border-[#F6F1E9]/18 flex items-center justify-center text-[#F6F1E9] group-hover:bg-[#C8332B] transition-colors">
               <Maximize2 className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Ver foto limpia</span>
             </div>
 
             {/* Compact Info Strip anchored at the bottom of the image */}
