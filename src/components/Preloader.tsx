@@ -40,7 +40,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#090706]"
+          className="keep-dark fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#090706]"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1], delay: 0.15 } }}
         >
@@ -82,7 +82,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             className="relative z-10 flex flex-col items-center text-center px-6"
             exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.32 } }}
           >
-            <RevesCordLogo size="lg" animated />
+            <RevesCordLogo variant="dark" size="lg" animated />
 
             <div className="mt-8 w-64 sm:w-80 h-[2px] bg-[#F6F1E9]/10 overflow-hidden rounded-full">
               <motion.div

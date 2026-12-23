@@ -80,7 +80,7 @@ export function Hero() {
               y: phase1Y,
               pointerEvents: phase1Pointer,
             }}
-            className="absolute inset-0 z-20 flex items-center will-change-transform"
+            className="keep-dark absolute inset-0 z-20 flex items-center will-change-transform"
           >
             <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 pt-14">
               <div className="max-w-3xl">

@@ -42,7 +42,7 @@ export function CinematicCraftBanner() {
   return (
     <section
       ref={ref}
-      className="relative py-28 sm:py-36 bg-[#0B0807] overflow-hidden border-y border-[#C99B63]/20 select-none"
+      className="keep-dark relative py-28 sm:py-36 bg-[#0B0807] overflow-hidden border-y border-[#C99B63]/20 select-none"
     >
       {/* Parallax macro hardwood craft background */}
       <motion.img

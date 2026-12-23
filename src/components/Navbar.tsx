@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
-import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Phone, Sun, X } from 'lucide-react';
 import { RevesCordLogo } from './RevesCordLogo';
 import { BUSINESS, buildWhatsAppLink, getCordobaOpenStatus } from '../data/revescord';
+import { useTheme } from '../context/ThemeContext';
 
 const NAV_LINKS = [
   { href: '#coleccion-3d', label: 'Escenario 3D' },
@@ -17,6 +18,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
   const { scrollY, scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
   const [status, setStatus] = useState(() => getCordobaOpenStatus());
@@ -123,29 +125,39 @@ export function Navbar() {
           </nav>
 
           {/* Right actions */}
-          <div className="hidden md:flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+              title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#F6F1E9]/15 bg-[#17120E]/80 text-[#E2C193] hover:border-[#C99B63] transition-colors cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
             <a
               href={buildWhatsAppLink(
                 'Hola RevesCord! Estuve viendo su web y quiero hacer una consulta directa con ustedes.'
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="group whitespace-nowrap shrink-0 inline-flex items-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#F6F1E9] shadow-[0_8px_24px_rgba(200,51,43,0.35)] transition-all hover:-translate-y-0.5"
+              className="hidden md:inline-flex group whitespace-nowrap shrink-0 items-center gap-2 rounded-full bg-[#C8332B] hover:bg-[#E0443B] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#F6F1E9] shadow-[0_8px_24px_rgba(200,51,43,0.35)] transition-all hover:-translate-y-0.5"
             >
               <span>Consultá por WhatsApp</span>
               <ArrowUpRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-          </div>
 
-          {/* Mobile menu trigger */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#F6F1E9]/15 bg-[#17120E]/80 text-[#F6F1E9] cursor-pointer"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+            {/* Mobile menu trigger */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#F6F1E9]/15 bg-[#17120E]/80 text-[#F6F1E9] cursor-pointer"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </header>
 

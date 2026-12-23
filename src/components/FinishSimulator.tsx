@@ -73,7 +73,7 @@ export function FinishSimulator() {
                 setExpanded(true);
               }
             }}
-            className="relative aspect-[4/3] sm:aspect-[16/10] rounded-3xl overflow-hidden border border-[#C99B63]/30 shadow-[0_28px_80px_rgba(0,0,0,0.65)] group cursor-zoom-in bg-[#0E0B09]"
+            className="keep-dark relative aspect-[4/3] sm:aspect-[16/10] rounded-3xl overflow-hidden border border-[#C99B63]/30 shadow-[0_28px_80px_rgba(0,0,0,0.65)] group cursor-zoom-in bg-[#0E0B09]"
           >
             {/* Distinct real photography per finish with smooth cross-fade */}
             <AnimatePresence mode="sync">

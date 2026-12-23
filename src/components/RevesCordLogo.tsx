@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useTheme } from '../context/ThemeContext';
 
 interface RevesCordLogoProps {
   variant?: 'dark' | 'light';
@@ -7,17 +8,19 @@ interface RevesCordLogoProps {
 }
 
 export function RevesCordLogo({
-  variant = 'dark',
+  variant,
   size = 'md',
   animated = false,
 }: RevesCordLogoProps) {
+  const { theme } = useTheme();
+  const effectiveVariant = variant ?? theme;
   const sizes = {
     sm: { icon: 34, title: 'text-xl' },
     md: { icon: 42, title: 'text-2xl' },
     lg: { icon: 64, title: 'text-4xl sm:text-5xl' },
   }[size];
 
-  const cordColor = variant === 'dark' ? 'text-[#F6F1E9]' : 'text-[#1A1410]';
+  const cordColor = effectiveVariant === 'dark' ? 'text-[#F6F1E9]' : 'text-[#1A1410]';
 
   return (
     <div className="inline-flex items-center gap-3 select-none">

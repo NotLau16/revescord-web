@@ -70,7 +70,7 @@ export function ReviewsSection() {
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="max-w-3xl mx-auto rounded-2xl sm:rounded-3xl bg-[#140F0C] text-[#F6F1E9] p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-[0_18px_50px_rgba(26,20,16,0.18)]"
+          className="keep-dark max-w-3xl mx-auto rounded-2xl sm:rounded-3xl bg-[#140F0C] text-[#F6F1E9] p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-[0_18px_50px_rgba(26,20,16,0.18)]"
         >
           {/* Thin animated 4-second progress bar */}
           <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-[#F6F1E9]/10 overflow-hidden">

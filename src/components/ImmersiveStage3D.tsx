@@ -353,7 +353,7 @@ export function ImmersiveStage3D() {
                         }
                       : { borderColor: 'rgba(246, 241, 233, 0.12)' }
                   }
-                  className="relative w-full h-full rounded-[1.85rem] overflow-hidden border bg-[#120E0B] shadow-[0_24px_55px_rgba(0,0,0,0.72)] will-change-transform"
+                  className="keep-dark relative w-full h-full rounded-[1.85rem] overflow-hidden border bg-[#120E0B] shadow-[0_24px_55px_rgba(0,0,0,0.72)] will-change-transform"
                 >
                   <img
                     src={item.image}

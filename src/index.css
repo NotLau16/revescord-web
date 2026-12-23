@@ -320,3 +320,289 @@ input[type="range"].reves-range::-webkit-slider-thumb:hover {
     animation: none !important;
   }
 }
+
+/* =========================================================
+   LIGHT MODE — Warm Alabaster & High-Contrast Espresso Ink
+   Automatically follows device prefers-color-scheme or toggle
+   ========================================================= */
+html[data-theme="light"] {
+  background-color: #f6f1e9;
+  color: #1a1410;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body {
+  background-color: #f6f1e9;
+  color: #1a1410;
+}
+
+/* Base dark section/app backgrounds become warm cream / travertine */
+html[data-theme="light"] .bg-\[\#0E0B09\],
+html[data-theme="light"] .bg-\[\#090706\],
+html[data-theme="light"] .bg-\[\#0B0807\],
+html[data-theme="light"] .bg-\[\#0E0B09\]\/98,
+html[data-theme="light"] .bg-\[\#0E0B09\]\/92,
+html[data-theme="light"] .bg-\[\#0E0B09\]\/88,
+html[data-theme="light"] .bg-\[\#0E0B09\]\/85 {
+  background-color: #f6f1e9 !important;
+}
+
+html[data-theme="light"] .bg-\[\#15100D\],
+html[data-theme="light"] .bg-\[\#140F0C\],
+html[data-theme="light"] .bg-\[\#130F0C\],
+html[data-theme="light"] .bg-\[\#120E0B\],
+html[data-theme="light"] .bg-\[\#140F0C\]\/90,
+html[data-theme="light"] .bg-\[\#140F0C\]\/88,
+html[data-theme="light"] .bg-\[\#140F0C\]\/80,
+html[data-theme="light"] .bg-\[\#15100D\]\/90,
+html[data-theme="light"] .bg-\[\#15100D\]\/85,
+html[data-theme="light"] .bg-\[\#17120E\],
+html[data-theme="light"] .bg-\[\#17120E\]\/80,
+html[data-theme="light"] .bg-\[\#17120E\]\/75,
+html[data-theme="light"] .bg-\[\#17120E\]\/70,
+html[data-theme="light"] .bg-\[\#17120E\]\/65,
+html[data-theme="light"] .bg-\[\#1A1410\]\/65 {
+  background-color: #fcf9f4 !important;
+}
+
+html[data-theme="light"] .bg-\[\#120E0B\]\/95 {
+  background-color: rgba(246, 241, 233, 0.96) !important;
+}
+
+html[data-theme="light"] .bg-\[\#0C1712\]\/95 {
+  background-color: rgba(232, 245, 238, 0.96) !important;
+}
+
+/* Header top gradient fades softly to cream */
+html[data-theme="light"] header.bg-gradient-to-b {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(246, 241, 233, 0.96),
+    rgba(246, 241, 233, 0.72),
+    transparent
+  ) !important;
+}
+
+/* Gradient card backgrounds (Kekol spotlight, Quote summary, Social card) */
+html[data-theme="light"] #kekol .bg-gradient-to-br,
+html[data-theme="light"] #asesor .bg-gradient-to-b,
+html[data-theme="light"] #showroom .bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, #fcf9f4, #f0e8db) !important;
+}
+
+/* Sub-surface pills & boxes inside light cards */
+html[data-theme="light"] #coleccion-3d .bg-\[\#0B0807\]\/80,
+html[data-theme="light"] #catalogo .bg-\[\#15100D\],
+html[data-theme="light"] #catalogo .bg-\[\#0E0B09\]\/70,
+html[data-theme="light"] #asesor .bg-\[\#0E0B09\],
+html[data-theme="light"] #showroom .bg-\[\#0E0B09\],
+html[data-theme="light"] #kekol .bg-\[\#0E0B09\]\/85 {
+  background-color: #f0e8db !important;
+}
+
+/* Navbar/Status text readability on light */
+html[data-theme="light"] .text-emerald-300 {
+  color: #156243 !important;
+}
+
+/* Main typography flips to high-contrast espresso ink */
+html[data-theme="light"] .text-\[\#F6F1E9\],
+html[data-theme="light"] .text-\[\#F6F1E9\]\/90,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/88,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/85,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/84,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/82,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/80,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/78,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/76,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/75,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/74,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/72,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/70,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/68,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/65,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/62,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/60,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/55,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/52,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/50,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/48,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/45,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/40 {
+  color: #1a1410;
+}
+
+/* Slightly softer muted inks in light mode */
+html[data-theme="light"] .text-\[\#F6F1E9\]\/78,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/76,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/75,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/74,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/72,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/70,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/68,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/65,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/62,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/60 {
+  color: #4b3e33;
+}
+
+html[data-theme="light"] .text-\[\#F6F1E9\]\/55,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/52,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/50,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/48,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/45,
+html[data-theme="light"] .text-\[\#F6F1E9\]\/40 {
+  color: #6b5c4f;
+}
+
+/* Deepen brass/gold accents for crisp WCAG contrast on light backgrounds */
+html[data-theme="light"] .text-\[\#E2C193\],
+html[data-theme="light"] .text-\[\#E2C193\]\/75,
+html[data-theme="light"] .text-\[\#C99B63\],
+html[data-theme="light"] .text-\[\#C99B63\]\/90,
+html[data-theme="light"] .text-\[\#C99B63\]\/85,
+html[data-theme="light"] .text-\[\#C99B63\]\/80 {
+  color: #9a692f;
+}
+
+/* Borders turn warm stone hairline */
+html[data-theme="light"] .border-\[\#F6F1E9\]\/8,
+html[data-theme="light"] .border-\[\#F6F1E9\]\/10,
+html[data-theme="light"] .border-\[\#F6F1E9\]\/12,
+html[data-theme="light"] .border-\[\#F6F1E9\]\/14,
+html[data-theme="light"] .border-\[\#F6F1E9\]\/15,
+html[data-theme="light"] .border-\[\#F6F1E9\]\/16,
+html[data-theme="light"] .border-\[\#F6F1E9\]\/18,
+html[data-theme="light"] .border-\[\#F6F1E9\]\/20,
+html[data-theme="light"] .border-\[\#F6F1E9\]\/22,
+html[data-theme="light"] .border-\[\#F6F1E9\]\/25 {
+  border-color: rgba(26, 20, 16, 0.14);
+}
+
+/* Always keep crisp white text on crimson primary buttons */
+html[data-theme="light"] .bg-\[\#C8332B\],
+html[data-theme="light"] .bg-\[\#C8332B\] *,
+html[data-theme="light"] .bg-\[\#1A1410\],
+html[data-theme="light"] .bg-\[\#1A1410\] * {
+  color: #f6f1e9;
+}
+
+/* Ensure social cards keep dark icon containers readable */
+html[data-theme="light"] #showroom .bg-\[\#160F0D\]\/90 {
+  background-color: #fcf9f4 !important;
+}
+
+/* Subtle architectural grids on light mode */
+html[data-theme="light"] .architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(26, 20, 16, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 20, 16, 0.05) 1px, transparent 1px);
+}
+
+/* Outlined display typography in light mode */
+html[data-theme="light"] .text-outline-ivory {
+  -webkit-text-stroke: 1.4px rgba(26, 20, 16, 0.16);
+}
+html[data-theme="light"] .text-outline-gold {
+  -webkit-text-stroke: 1.35px rgba(154, 105, 47, 0.32);
+}
+
+/* Light mode scrollbar */
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f6f1e9;
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #c7baa9;
+}
+
+/* Light mode range slider track */
+html[data-theme="light"] input[type="range"].reves-range::-webkit-slider-runnable-track {
+  background: rgba(26, 20, 16, 0.18);
+}
+
+/* Light mode MapLibre controls */
+html[data-theme="light"] .reves-map-shell .maplibregl-ctrl-group {
+  background: rgba(252, 249, 244, 0.94) !important;
+  border-color: rgba(154, 105, 47, 0.35) !important;
+  box-shadow: 0 10px 24px rgba(26, 20, 16, 0.16) !important;
+}
+html[data-theme="light"] .reves-map-shell .maplibregl-ctrl-group button {
+  color: #1a1410 !important;
+  border-color: rgba(26, 20, 16, 0.1) !important;
+}
+html[data-theme="light"] .reves-map-shell .maplibregl-ctrl-icon {
+  filter: none;
+}
+html[data-theme="light"] .reves-map-shell .maplibregl-ctrl-attrib {
+  background: rgba(252, 249, 244, 0.9) !important;
+  color: rgba(26, 20, 16, 0.72) !important;
+}
+html[data-theme="light"] .reves-map-shell .maplibregl-ctrl-attrib a {
+  color: #9a692f !important;
+}
+
+/* Photo-backed sections/cards keep crisp dark theme so white text over images stays razor sharp */
+html[data-theme="light"] .keep-dark .bg-\[\#0E0B09\],
+html[data-theme="light"] .keep-dark.bg-\[\#0E0B09\],
+html[data-theme="light"] .keep-dark .bg-\[\#090706\],
+html[data-theme="light"] .keep-dark.bg-\[\#090706\],
+html[data-theme="light"] .keep-dark.bg-\[\#0B0807\],
+html[data-theme="light"] .keep-dark .bg-\[\#140F0C\],
+html[data-theme="light"] .keep-dark .bg-\[\#15100D\],
+html[data-theme="light"] .keep-dark .bg-\[\#17120E\]\/75 {
+  background-color: revert-layer !important;
+}
+html[data-theme="light"] .keep-dark,
+html[data-theme="light"] .keep-dark .text-\[\#F6F1E9\],
+html[data-theme="light"] .keep-dark .text-\[\#F6F1E9\]\/90,
+html[data-theme="light"] .keep-dark .text-\[\#F6F1E9\]\/88,
+html[data-theme="light"] .keep-dark .text-\[\#F6F1E9\]\/84,
+html[data-theme="light"] .keep-dark .text-\[\#F6F1E9\]\/82,
+html[data-theme="light"] .keep-dark .text-\[\#F6F1E9\]\/78,
+html[data-theme="light"] .keep-dark .text-\[\#F6F1E9\]\/62,
+html[data-theme="light"] .keep-dark .text-\[\#F6F1E9\]\/60 {
+  color: #f6f1e9;
+}
+html[data-theme="light"] .keep-dark .text-\[\#E2C193\],
+html[data-theme="light"] .keep-dark .text-\[\#C99B63\] {
+  color: #e2c193;
+}
+html[data-theme="light"] .keep-dark .text-outline-ivory {
+  -webkit-text-stroke: 1.4px rgba(246, 241, 233, 0.24);
+}
+html[data-theme="light"] .keep-dark .text-outline-gold {
+  -webkit-text-stroke: 1.35px rgba(201, 155, 99, 0.34);
+}
+html[data-theme="light"] .keep-dark .border-\[\#F6F1E9\]\/25,
+html[data-theme="light"] .keep-dark .border-\[\#F6F1E9\]\/18,
+html[data-theme="light"] .keep-dark .border-\[\#F6F1E9\]\/15 {
+  border-color: rgba(246, 241, 233, 0.24);
+}
+
+/* Keep light-mode Reviews dark quote card crisp */
+html[data-theme="light"] #resenas .keep-dark {
+  background-color: #140f0c !important;
+  color: #f6f1e9 !important;
+}
+
+/* Light Mode: crisp high-contrast map pills & cooperative gesture overlay */
+html[data-theme="light"] .reves-map-shell .bg-\[\#140F0C\]\/92,
+html[data-theme="light"] .reves-map-shell .bg-\[\#140F0C\]\/88 {
+  background-color: rgba(252, 249, 244, 0.96) !important;
+  border-color: rgba(26, 20, 16, 0.16) !important;
+  color: #1a1410 !important;
+}
+html[data-theme="light"] .reves-map-shell .maplibregl-cooperative-gesture-screen {
+  background: rgba(20, 15, 12, 0.72) !important;
+  color: #f6f1e9 !important;
+}
+html[data-theme="light"] .reves-map-shell .maplibregl-cooperative-gesture-screen > div {
+  color: #f6f1e9 !important;
+}
+
+/* Ensure Hero background typography and 3D stage side labels stay crisp */
+html[data-theme="light"] #coleccion-3d .keep-dark span {
+  color: #f6f1e9;
+}
+
+

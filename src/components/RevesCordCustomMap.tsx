@@ -4,6 +4,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { ArrowUpRight, MapPin, X } from 'lucide-react';
 import { BUSINESS } from '../data/revescord';
+import { useTheme, type Theme } from '../context/ThemeContext';
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -25,7 +26,73 @@ function safePaint(
   }
 }
 
-function applyRevesCordBrandStyle(map: maplibregl.Map) {
+function applyRevesCordBrandStyle(map: maplibregl.Map, theme: Theme) {
+  if (theme === 'light') {
+    // Warm architectural parchment & travertine palette matching RevesCord Light Mode
+    safePaint(map, 'background', 'background-color', '#F6F1E9');
+    safePaint(map, 'landuse_residential', 'fill-color', '#EFE7DA');
+    safePaint(map, 'landuse_residential', 'fill-opacity', 0.85);
+    safePaint(map, 'aeroway-area', 'fill-color', '#EAE1D2');
+
+    safePaint(map, 'park', 'fill-color', '#D6E2CF');
+    safePaint(map, 'park', 'fill-opacity', 0.9);
+    safePaint(map, 'landcover_wood', 'fill-color', '#CBD9C3');
+    safePaint(map, 'landcover_wood', 'fill-opacity', 0.85);
+
+    safePaint(map, 'water', 'fill-color', '#BBD2DB');
+    safePaint(map, 'waterway', 'line-color', '#9BBAC7');
+
+    safePaint(map, 'building', 'fill-color', '#E6DDD0');
+    safePaint(map, 'building', 'fill-outline-color', '#D4C7B6');
+    safePaint(map, 'building', 'fill-opacity', 0.95);
+
+    safePaint(map, 'highway_minor', 'line-color', '#FFFFFF');
+    safePaint(map, 'highway_path', 'line-color', '#E0D5C5');
+
+    safePaint(map, 'highway_major_casing', 'line-color', '#F6F1E9');
+    safePaint(map, 'highway_major_inner', 'line-color', '#C8332B');
+    safePaint(map, 'highway_major_subtle', 'line-color', '#D4574F');
+    safePaint(map, 'highway_motorway_casing', 'line-color', '#F6F1E9');
+    safePaint(map, 'highway_motorway_inner', 'line-color', '#B52B23');
+    safePaint(map, 'highway_motorway_subtle', 'line-color', '#C8332B');
+    safePaint(map, 'highway_motorway_bridge_casing', 'line-color', '#F6F1E9');
+    safePaint(map, 'highway_motorway_bridge_inner', 'line-color', '#B52B23');
+    safePaint(map, 'tunnel_motorway_casing', 'line-color', '#EAE1D2');
+    safePaint(map, 'tunnel_motorway_inner', 'line-color', '#C96F68');
+
+    safePaint(map, 'railway', 'line-color', '#B5A695');
+    safePaint(map, 'railway_dashline', 'line-color', '#F6F1E9');
+    safePaint(map, 'railway_service', 'line-color', '#B5A695');
+    safePaint(map, 'boundary_2', 'line-color', '#B5A695');
+    safePaint(map, 'boundary_3', 'line-color', '#C9BBA8');
+
+    const labelLayers = [
+      'highway-name-minor',
+      'highway-name-path',
+      'label_other',
+      'label_village',
+      'label_town',
+      'label_city',
+      'label_city_capital',
+      'label_state',
+    ];
+    labelLayers.forEach((id) => {
+      safePaint(map, id, 'text-color', '#2A2018');
+      safePaint(map, id, 'text-halo-color', '#FCF9F4');
+      safePaint(map, id, 'text-halo-width', 1.7);
+    });
+
+    safePaint(map, 'highway-name-major', 'text-color', '#8E2019');
+    safePaint(map, 'highway-name-major', 'text-halo-color', '#FCF9F4');
+    safePaint(map, 'highway-name-major', 'text-halo-width', 1.9);
+
+    ['waterway_line_label', 'water_name_point_label', 'water_name_line_label'].forEach((id) => {
+      safePaint(map, id, 'text-color', '#3C6B7C');
+      safePaint(map, id, 'text-halo-color', '#FCF9F4');
+    });
+    return;
+  }
+
   // Base land & blocks (deep obsidian-walnut)
   safePaint(map, 'background', 'background-color', '#140F0C');
   safePaint(map, 'landuse_residential', 'fill-color', '#1B1410');
@@ -107,6 +174,15 @@ export const RevesCordCustomMap: React.FC = () => {
   const [pinDropped, setPinDropped] = useState(false);
   const [mapReady, setMapReady] = useState(false);
   const [useFallback, setUseFallback] = useState(false);
+  const { theme } = useTheme();
+  const themeRef = useRef<Theme>(theme);
+  themeRef.current = theme;
+
+  useEffect(() => {
+    if (mapRef.current && mapReady) {
+      applyRevesCordBrandStyle(mapRef.current, theme);
+    }
+  }, [theme, mapReady]);
 
   // Trigger bounce-drop when map scrolls into view
   useEffect(() => {
@@ -211,7 +287,7 @@ export const RevesCordCustomMap: React.FC = () => {
     map.on('load', () => {
       loaded = true;
       window.clearTimeout(fallbackTimer);
-      applyRevesCordBrandStyle(map);
+      applyRevesCordBrandStyle(map, themeRef.current);
       map.resize();
       setMapReady(true);
     });

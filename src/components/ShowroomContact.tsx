@@ -44,7 +44,7 @@ export function ShowroomContact() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-5 relative rounded-3xl overflow-hidden border border-[#F6F1E9]/15 min-h-[300px] lg:min-h-[480px] group order-1 lg:order-2 shadow-[0_24px_70px_rgba(0,0,0,0.5)]"
+            className="keep-dark lg:col-span-5 relative rounded-3xl overflow-hidden border border-[#F6F1E9]/15 min-h-[300px] lg:min-h-[480px] group order-1 lg:order-2 shadow-[0_24px_70px_rgba(0,0,0,0.5)]"
           >
             <img
               src="/images/showroom-fachada.jpg"
