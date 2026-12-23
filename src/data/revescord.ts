@@ -156,7 +156,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     subtitle: 'Urben & All Covering · Sistema Click sobre cerámica',
     category: 'vinilicos',
     categoryLabel: 'Vinílicos',
-    image: '/images/vinilico-allcovering-brown.jpg',
+    image: '/images/vinyl-floor.jpg',
     tag: '100% Resistente al Agua',
     description:
       'Transformá tu casa sin romper cerámicos ni hacer escombros. Trabajamos líneas reales Urben (tránsito comercial, capa de uso 0,5 mm y manta IXPE integrada) y All Covering en sistema click.',
