@@ -190,7 +190,7 @@ export function Hero() {
               scale: phase2Scale,
               pointerEvents: phase2Pointer,
             }}
-            className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 will-change-transform"
+            className="keep-dark absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 will-change-transform"
           >
             <div className="max-w-4xl mx-auto">
               <div className="font-serif uppercase text-4xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight select-none">
