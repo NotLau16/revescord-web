@@ -336,6 +336,23 @@ html[data-theme="light"] body {
   color: #1a1410;
 }
 
+/* Theme-aware section background used for smooth section-to-section fades */
+:root {
+  --section-bg: #090706;
+}
+html[data-theme="light"] {
+  --section-bg: #f6f1e9;
+}
+.section-fade-to-bg {
+  background: linear-gradient(to bottom, transparent 0%, var(--section-bg) 100%);
+}
+.section-fade-from-bg {
+  background: linear-gradient(to bottom, var(--section-bg) 0%, transparent 100%);
+}
+.section-veil {
+  background: var(--section-bg);
+}
+
 /* Base dark section/app backgrounds become warm cream / travertine */
 html[data-theme="light"] .bg-\[\#0E0B09\],
 html[data-theme="light"] .bg-\[\#090706\],

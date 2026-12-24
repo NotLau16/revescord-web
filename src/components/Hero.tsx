@@ -23,8 +23,12 @@ export function Hero() {
   const phase1Pointer = useTransform(scrollYProgress, (v) => (v > 0.36 ? 'none' : 'auto'));
 
   // Phase 2 Full-bleed Reveal
-  const phase2Opacity = useTransform(scrollYProgress, [0.44, 0.72], [0, 1]);
-  const phase2Y = useTransform(scrollYProgress, [0.44, 0.72], [32, 0]);
+  const phase2Opacity = useTransform(scrollYProgress, [0.44, 0.72, 0.86, 1], [0, 1, 1, 0]);
+  const phase2Y = useTransform(scrollYProgress, [0.44, 0.72, 0.86, 1], [32, 0, 0, -40]);
+
+  // Outro: smooth dissolve into the next section (no hard edge)
+  const outroFadeOpacity = useTransform(scrollYProgress, [0.6, 0.95], [0, 1]);
+  const outroVeilOpacity = useTransform(scrollYProgress, [0.84, 1], [0, 0.9]);
   const phase2Scale = useTransform(scrollYProgress, [0.44, 0.72], [0.97, 1]);
   const phase2Pointer = useTransform(scrollYProgress, (v) => (v > 0.45 ? 'auto' : 'none'));
 
@@ -209,6 +213,16 @@ export function Hero() {
             </div>
           </motion.div>
         </motion.div>
+
+        {/* Smooth outro dissolve into next section (pure opacity, GPU-cheap) */}
+        <motion.div
+          style={{ opacity: outroVeilOpacity }}
+          className="section-veil pointer-events-none absolute inset-0 z-30 will-change-[opacity]"
+        />
+        <motion.div
+          style={{ opacity: outroFadeOpacity }}
+          className="section-fade-to-bg pointer-events-none absolute inset-x-0 bottom-0 h-[45svh] z-30 will-change-[opacity]"
+        />
       </div>
     </section>
   );

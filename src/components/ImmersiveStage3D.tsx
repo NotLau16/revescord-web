@@ -191,6 +191,8 @@ export function ImmersiveStage3D() {
         }}
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
       />
+      {/* Seamless top blend from the Hero (removes hard section edge) */}
+      <div className="section-fade-from-bg pointer-events-none absolute inset-x-0 top-0 h-48 sm:h-64" />
 
       {/* Luminous Metallic Glass Arch Ring (Showcase 2 Halo) */}
       <div className="pointer-events-none absolute top-[14%] left-1/2 -translate-x-1/2 w-[340px] h-[340px] sm:w-[510px] sm:h-[510px] rounded-full border border-[#F6F1E9]/10 shadow-[inset_0_0_80px_rgba(201,155,99,0.09)]" />
