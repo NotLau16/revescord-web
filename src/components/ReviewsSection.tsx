@@ -170,7 +170,7 @@ export function ReviewsSection() {
               href="https://www.youtube.com/watch?v=Rwg8LDmRK3Y"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#F6F1E9]/18 hover:border-[#C99B63] px-3.5 py-1.5 text-[11px] font-medium text-[#F6F1E9]/85 whitespace-nowrap transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/25 hover:border-[#C99B63] bg-white/8 px-3.5 py-1.5 text-[11px] font-medium text-white whitespace-nowrap transition-colors"
             >
               Ver en YouTube
               <ArrowUpRight className="w-3.5 h-3.5" />
