@@ -81,12 +81,11 @@ export function FloatingWhatsApp() {
         aria-label="Abrir contacto WhatsApp de RevesCord"
         className="relative flex items-center gap-2.5 rounded-full bg-[#C8332B] hover:bg-[#E0443B] text-[#F6F1E9] pl-4 pr-5 py-3.5 shadow-[0_14px_38px_rgba(200,51,43,0.48)] border border-[#F6F1E9]/20 cursor-pointer"
       >
-        <span className="relative flex h-3 w-3">
+        <span className="relative flex h-2.5 w-2.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
         </span>
-        <MessageCircle className="w-5 h-5" />
-        <span className="hidden sm:inline text-xs font-semibold tracking-wide">WhatsApp</span>
+        <span className="text-xs font-semibold tracking-wide">Contacto</span>
       </motion.button>
     </div>
   );
