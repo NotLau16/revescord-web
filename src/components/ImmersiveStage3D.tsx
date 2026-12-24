@@ -27,27 +27,27 @@ interface StageItem {
 const STAGE_ITEMS: StageItem[] = [
   {
     id: 'espiga',
-    backdropWord: 'ESPIGA',
-    title: 'Parquet Espiga Roble Miel',
-    subtitle: 'Madera Maciza Estacionada · Encastre Machihembrado',
+    backdropWord: 'PARQUET',
+    title: 'Parquet',
+    subtitle: 'Madera Maciza Estacionada · Stock según m²',
     image: '/images/stage-3d-espiga.jpg',
     accentHex: '#D8A662',
     accentLightHex: '#9A6624',
     glowRgba: 'rgba(216, 166, 98, 0.34)',
     description:
-      'Tablas macizas seleccionadas colocadas en espiga clásica o bastón roto con nivelación artesanal. Una inversión eterna que gana carácter con los años y admite múltiples restauraciones sin polvillo.',
+      'Trabajamos parquet macizo según disponibilidad al momento y los m² de tu ambiente. Colocación artesanal en espiga, bastón roto o tradicional, con múltiples restauraciones sin polvillo a futuro.',
     specs: [
       { label: 'Estructura', value: 'Madera maciza 14–20 mm' },
       { label: 'Fijación', value: 'Adhesivo Kekol profesional' },
-      { label: 'Renovación', value: 'Pulible por generaciones' },
+      { label: 'Disponibilidad', value: 'Según stock y m²' },
     ],
     whatsappText:
-      'Hola RevesCord! Vi su web y quiero consultar por Parquet Espiga en madera maciza.',
+      'Hola RevesCord! Vi su web y quiero consultar disponibilidad de Parquet según mis m².',
   },
   {
     id: 'spc',
     backdropWord: 'VINÍLICO',
-    title: 'Vinílico SPC Roble Europeo',
+    title: 'Vinílico SPC',
     subtitle: 'Núcleo Rígido Impermeable · Directo sobre Cerámica',
     image: '/images/stage-3d-spc.jpg',
     accentHex: '#C4D1DC',
@@ -65,8 +65,8 @@ const STAGE_ITEMS: StageItem[] = [
   },
   {
     id: 'entablonado',
-    backdropWord: 'ENTABLONADO',
-    title: 'Entablonado Tarugado Nogal & Viraró',
+    backdropWord: 'ENTABLONADOS',
+    title: 'Entablonados',
     subtitle: 'Tablas Anchas Seleccionadas · Tarugos de Madera Noble',
     image: '/images/stage-3d-entablonado.jpg',
     accentHex: '#CC7B4B',
@@ -85,7 +85,7 @@ const STAGE_ITEMS: StageItem[] = [
   {
     id: 'escaleras',
     backdropWord: 'ESCALERAS',
-    title: 'Flotantes AC5 & Escaleras a Medida',
+    title: 'Flotantes AC4 - AC5 & Escaleras a Medida',
     subtitle: 'Revestimiento Integral de Peldaños · Cortes a 45°',
     image: '/images/stage-3d-escalera.jpg',
     accentHex: '#E4C590',
@@ -106,7 +106,7 @@ const STAGE_ITEMS: StageItem[] = [
     backdropWord: 'KEKOL',
     title: 'Protección Oficial Hidrolaca & Laca Kekol',
     subtitle: 'Distribuidores Oficiales en Córdoba · Acabado Espejo o Mate',
-    image: '/images/stage-3d-kekol.jpg',
+    image: '/images/kekol-stand-local.jpg',
     accentHex: '#E0443B',
     accentLightHex: '#B5261E',
     glowRgba: 'rgba(224, 68, 59, 0.34)',
