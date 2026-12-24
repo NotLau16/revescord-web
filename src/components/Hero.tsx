@@ -21,21 +21,20 @@ export function Hero() {
   const phase1Y = useTransform(scrollYProgress, [0, 0.28], [0, -40]);
   const phase1Pointer = useTransform(scrollYProgress, (v) => (v > 0.3 ? 'none' : 'auto'));
 
-  // Phase 2 Full-bleed Reveal (crisp hold before a quick dissolve)
-  const phase2Opacity = useTransform(scrollYProgress, [0.32, 0.56, 0.8, 0.98], [0, 1, 1, 0]);
-  const phase2Y = useTransform(scrollYProgress, [0.32, 0.56, 0.8, 0.98], [26, 0, 0, -32]);
+  // Phase 2 Full-bleed Reveal (stays rich & visible right into next section — zero blank white gap!)
+  const phase2Opacity = useTransform(scrollYProgress, [0.3, 0.55, 1], [0, 1, 1]);
+  const phase2Y = useTransform(scrollYProgress, [0.3, 0.55, 1], [26, 0, -18]);
 
-  // Outro: short, crisp dissolve right at the end (no long foggy curtain)
-  const outroFadeOpacity = useTransform(scrollYProgress, [0.78, 1], [0, 1]);
-  const outroVeilOpacity = useTransform(scrollYProgress, [0.88, 1], [0, 0.88]);
-  const phase2Scale = useTransform(scrollYProgress, [0.32, 0.56], [0.97, 1]);
+  // Compact bottom edge blend so Hero meets next section cleanly
+  const outroFadeOpacity = useTransform(scrollYProgress, [0.7, 1], [0, 1]);
+  const phase2Scale = useTransform(scrollYProgress, [0.3, 0.55], [0.97, 1]);
   const phase2Pointer = useTransform(scrollYProgress, (v) => (v > 0.35 ? 'auto' : 'none'));
 
   return (
     <section
       id="inicio"
       ref={trackRef}
-      className="relative h-[132svh] bg-[#090706]"
+      className="relative h-[125svh] bg-[#090706]"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center">
         {/* Lightweight Zero-Blur Studio Radial Backdrop */}
@@ -210,14 +209,10 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Smooth outro dissolve into next section (pure opacity, GPU-cheap) */}
-        <motion.div
-          style={{ opacity: outroVeilOpacity }}
-          className="section-veil pointer-events-none absolute inset-0 z-30 will-change-[opacity]"
-        />
+        {/* Subtle compact bottom-edge blend (never covers viewport with blank veil) */}
         <motion.div
           style={{ opacity: outroFadeOpacity }}
-          className="section-fade-to-bg pointer-events-none absolute inset-x-0 bottom-0 h-[45svh] z-30 will-change-[opacity]"
+          className="section-fade-to-bg pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-28 z-30 will-change-[opacity]"
         />
       </div>
     </section>
