@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Quote, Star } from 'lucide-react';
 import { BUSINESS, REVIEWS } from '../data/revescord';
 
 const AUTO_ADVANCE_MS = 4000;
@@ -8,6 +8,7 @@ const AUTO_ADVANCE_MS = 4000;
 export function ReviewsSection() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [playingVideo, setPlayingVideo] = useState(false);
 
   const prev = () => setActive((i) => (i - 1 + REVIEWS.length) % REVIEWS.length);
   const next = () => setActive((i) => (i + 1) % REVIEWS.length);
@@ -151,6 +152,65 @@ export function ReviewsSection() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* Lightweight Canal C TV Interview Facade (zero YouTube JS until user clicks Play) */}
+        <div className="keep-dark max-w-3xl mx-auto mt-6 sm:mt-8 rounded-2xl sm:rounded-3xl bg-[#140F0C] text-[#F6F1E9] border border-[#F6F1E9]/10 overflow-hidden shadow-[0_18px_50px_rgba(26,20,16,0.16)]">
+          <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#F6F1E9]/10">
+            <div>
+              <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E2C193]">
+                En la TV de Córdoba · Canal C
+              </div>
+              <div className="font-serif text-sm sm:text-base text-[#F6F1E9] leading-snug">
+                RevesCord, la marca elegida por los cordobeses para sus pisos
+              </div>
+            </div>
+            <a
+              href="https://www.youtube.com/watch?v=Rwg8LDmRK3Y"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#F6F1E9]/18 hover:border-[#C99B63] px-3.5 py-1.5 text-[11px] font-medium text-[#F6F1E9]/85 whitespace-nowrap transition-colors"
+            >
+              Ver en YouTube
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="relative aspect-video bg-[#090706]">
+            {playingVideo ? (
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/Rwg8LDmRK3Y?autoplay=1&rel=0"
+                title="Nota de Canal C Córdoba a RevesCord"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full border-0"
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPlayingVideo(true)}
+                aria-label="Reproducir nota de Canal C sobre RevesCord"
+                className="group relative w-full h-full cursor-pointer block focus:outline-none"
+              >
+                <img
+                  src="/images/nota-canal-c.jpg"
+                  alt="Entrevista de Canal C Córdoba en el local de RevesCord, Libertad 190"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090706]/70 via-[#090706]/20 to-transparent" />
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#C8332B] group-hover:bg-[#E0443B] text-white flex items-center justify-center shadow-[0_14px_38px_rgba(200,51,43,0.55)] transition-transform duration-300 group-hover:scale-110">
+                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white ml-1" />
+                  </span>
+                </span>
+                <span className="absolute bottom-3.5 right-4 rounded-full bg-[#090706]/80 border border-[#F6F1E9]/15 px-3 py-1 text-[11px] font-medium text-[#F6F1E9] tabular-nums">
+                  4:19 min
+                </span>
+              </button>
+            )}
           </div>
         </div>
       </div>

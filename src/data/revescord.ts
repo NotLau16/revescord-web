@@ -21,7 +21,7 @@ export const BUSINESS = {
   facebook: 'https://www.facebook.com/RevesCord',
   googleMapsUrl: 'https://maps.app.goo.gl/4gkwuGqcuXKH2tvi6',
   googleRating: 4.2,
-  googleReviewsCount: 27,
+  googleReviewsCount: 28,
   hours: [
     { days: 'Lunes a Viernes', schedule: '08:30 – 13:30 hs · 14:00 – 17:30 hs' },
     { days: 'Sábados', schedule: '09:00 – 13:00 hs' },
