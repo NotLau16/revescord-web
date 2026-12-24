@@ -6,23 +6,30 @@ interface PreloaderProps {
   onComplete: () => void;
 }
 
-type Phase = 'polish' | 'beam' | 'logo' | 'exit';
+type Phase = 'enter' | 'polish' | 'beam' | 'logo' | 'exit';
 
 export function Preloader({ onComplete }: PreloaderProps) {
-  const [phase, setPhase] = useState<Phase>('polish');
+  const [phase, setPhase] = useState<Phase>('enter');
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // Choreographed After-Effects-style timeline (~3.0s total)
-    const tBeam = window.setTimeout(() => setPhase('beam'), 1250);
-    const tLogo = window.setTimeout(() => setPhase('logo'), 1950);
-    const tExit = window.setTimeout(() => setPhase('exit'), 2850);
+    // Choreographed GPU-composited timeline (~4.0s total):
+    // 1. enter:  0.00s - 0.95s  polisher smoothly rises from bottom into center
+    // 2. polish: 0.95s - 2.30s  polisher glides from center toward the right wiping the veil
+    // 3. beam:   2.30s - 3.00s  warm studio light reflection sweep
+    // 4. logo:   3.00s - 3.90s  original RevesCord logo reveal
+    // 5. exit:   3.90s - 4.30s  smooth fade out
+    const tPolish = window.setTimeout(() => setPhase('polish'), 950);
+    const tBeam = window.setTimeout(() => setPhase('beam'), 2300);
+    const tLogo = window.setTimeout(() => setPhase('logo'), 3000);
+    const tExit = window.setTimeout(() => setPhase('exit'), 3900);
     const tHide = window.setTimeout(() => {
       setVisible(false);
       window.setTimeout(onComplete, 480);
-    }, 3200);
+    }, 4250);
 
     return () => {
+      clearTimeout(tPolish);
       clearTimeout(tBeam);
       clearTimeout(tLogo);
       clearTimeout(tExit);
@@ -30,6 +37,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
     };
   }, [onComplete]);
 
+  const showPolisher = phase === 'enter' || phase === 'polish';
   const showLight = phase === 'beam';
   const showLogo = phase === 'logo' || phase === 'exit';
 
@@ -51,12 +59,19 @@ export function Preloader({ onComplete }: PreloaderProps) {
             className="pointer-events-none absolute inset-0 overflow-hidden will-change-[transform,opacity] transform-gpu"
             initial={{ opacity: 0.96, scale: 1.06 }}
             animate={{
-              opacity: phase === 'polish' ? 0.95 : phase === 'beam' ? 1 : phase === 'logo' ? 0.22 : 0.04,
+              opacity:
+                phase === 'enter' || phase === 'polish'
+                  ? 0.95
+                  : phase === 'beam'
+                    ? 1
+                    : phase === 'logo'
+                      ? 0.22
+                      : 0.04,
               scale: phase === 'exit' ? 1.0 : 1.02,
             }}
             transition={{
-              opacity: { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
-              scale: { duration: 3.1, ease: [0.22, 1, 0.36, 1] },
+              opacity: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+              scale: { duration: 4.1, ease: [0.22, 1, 0.36, 1] },
             }}
           >
             <img
@@ -69,29 +84,37 @@ export function Preloader({ onComplete }: PreloaderProps) {
             />
           </motion.div>
 
-          {/* UNPOLISHED VEIL wiping away via pure GPU scaleX right ahead of the drum sander (no clip-path or grayscale filter!) */}
+          {/* UNPOLISHED VEIL wiping away from center toward the right once the polisher starts moving */}
           <motion.div
             className="pointer-events-none absolute inset-0 bg-[#14100D]/62 origin-right will-change-transform transform-gpu"
             initial={{ scaleX: 1 }}
-            animate={{ scaleX: 0 }}
-            transition={{ duration: 1.48, ease: [0.32, 0.08, 0.2, 1] }}
+            animate={{ scaleX: phase === 'enter' ? 1 : 0 }}
+            transition={{ duration: phase === 'enter' ? 0 : 1.38, ease: [0.32, 0.08, 0.2, 1] }}
           />
 
           {/* Subtle dark vignette framing the floor */}
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_62%,transparent_18%,rgba(8,6,5,0.72)_76%,rgba(8,6,5,0.95)_100%)]" />
 
-          {/* REAL REVESCORD DRUM SANDER gliding via pure GPU translateX (zero layout left/right, zero drop-shadow/blur!) */}
+          {/* REAL REVESCORD DRUM SANDER: rises smoothly from below to center, then polishes to the right */}
           <motion.div
             className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center pb-[18svh] sm:pb-[16svh]"
             initial={{ opacity: 0 }}
-            animate={{ opacity: phase === 'polish' ? 1 : 0 }}
-            transition={{ duration: 0.3 }}
+            animate={{ opacity: showPolisher ? 1 : 0 }}
+            transition={{ duration: 0.32 }}
           >
             <motion.div
               className="relative flex flex-col items-center will-change-transform transform-gpu"
-              initial={{ x: '-62vw', rotate: 1.5 }}
-              animate={{ x: '62vw', rotate: -1 }}
-              transition={{ duration: 1.5, ease: [0.32, 0.08, 0.2, 1] }}
+              initial={{ x: '0vw', y: '54vh', scale: 0.9, rotate: 0 }}
+              animate={
+                phase === 'enter'
+                  ? { x: '0vw', y: '0vh', scale: 1, rotate: 1 }
+                  : { x: '68vw', y: '0vh', scale: 1, rotate: -1 }
+              }
+              transition={
+                phase === 'enter'
+                  ? { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
+                  : { duration: 1.35, ease: [0.32, 0.08, 0.2, 1] }
+              }
             >
               {/* Soft zero-cost radial ground contact shadow */}
               <div className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 w-56 sm:w-72 h-12 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.28)_48%,transparent_76%)]" />
@@ -157,7 +180,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               className="h-full bg-gradient-to-r from-[#C8332B] via-[#E2C193] to-[#C8332B] will-change-transform transform-gpu"
               initial={{ scaleX: 0, transformOrigin: '0% 50%' }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 2.75, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 3.85, ease: [0.22, 1, 0.36, 1] }}
             />
           </motion.div>
 
