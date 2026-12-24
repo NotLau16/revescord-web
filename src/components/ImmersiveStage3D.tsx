@@ -106,7 +106,7 @@ const STAGE_ITEMS: StageItem[] = [
     backdropWord: 'KEKOL',
     title: 'Protección Oficial Hidrolaca & Laca Kekol',
     subtitle: 'Distribuidores Oficiales en Córdoba · Acabado Espejo o Mate',
-    image: '/images/kekol-stand-local.jpg',
+    image: '/images/stage-3d-kekol-bidones.jpg',
     accentHex: '#E0443B',
     accentLightHex: '#B5261E',
     glowRgba: 'rgba(224, 68, 59, 0.34)',
