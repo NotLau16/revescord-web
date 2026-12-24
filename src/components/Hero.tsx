@@ -17,25 +17,25 @@ export function Hero() {
   const backdropOpacity = useTransform(scrollYProgress, [0, 0.58], [1, 0]);
 
   // Phase 1 Hero content (sharp immediate fade-up on scroll)
-  const phase1Opacity = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
-  const phase1Y = useTransform(scrollYProgress, [0, 0.35], [0, -48]);
-  const phase1Pointer = useTransform(scrollYProgress, (v) => (v > 0.36 ? 'none' : 'auto'));
+  const phase1Opacity = useTransform(scrollYProgress, [0, 0.28], [1, 0]);
+  const phase1Y = useTransform(scrollYProgress, [0, 0.28], [0, -40]);
+  const phase1Pointer = useTransform(scrollYProgress, (v) => (v > 0.3 ? 'none' : 'auto'));
 
-  // Phase 2 Full-bleed Reveal
-  const phase2Opacity = useTransform(scrollYProgress, [0.44, 0.72, 0.86, 1], [0, 1, 1, 0]);
-  const phase2Y = useTransform(scrollYProgress, [0.44, 0.72, 0.86, 1], [32, 0, 0, -40]);
+  // Phase 2 Full-bleed Reveal (crisp hold before a quick dissolve)
+  const phase2Opacity = useTransform(scrollYProgress, [0.32, 0.56, 0.8, 0.98], [0, 1, 1, 0]);
+  const phase2Y = useTransform(scrollYProgress, [0.32, 0.56, 0.8, 0.98], [26, 0, 0, -32]);
 
-  // Outro: smooth dissolve into the next section (no hard edge)
-  const outroFadeOpacity = useTransform(scrollYProgress, [0.6, 0.95], [0, 1]);
-  const outroVeilOpacity = useTransform(scrollYProgress, [0.84, 1], [0, 0.9]);
-  const phase2Scale = useTransform(scrollYProgress, [0.44, 0.72], [0.97, 1]);
-  const phase2Pointer = useTransform(scrollYProgress, (v) => (v > 0.45 ? 'auto' : 'none'));
+  // Outro: short, crisp dissolve right at the end (no long foggy curtain)
+  const outroFadeOpacity = useTransform(scrollYProgress, [0.78, 1], [0, 1]);
+  const outroVeilOpacity = useTransform(scrollYProgress, [0.88, 1], [0, 0.88]);
+  const phase2Scale = useTransform(scrollYProgress, [0.32, 0.56], [0.97, 1]);
+  const phase2Pointer = useTransform(scrollYProgress, (v) => (v > 0.35 ? 'auto' : 'none'));
 
   return (
     <section
       id="inicio"
       ref={trackRef}
-      className="relative h-[160svh] bg-[#090706]"
+      className="relative h-[132svh] bg-[#090706]"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center">
         {/* Lightweight Zero-Blur Studio Radial Backdrop */}
@@ -49,7 +49,7 @@ export function Hero() {
         />
 
         {/* Full-bleed Hero container (zero side-edge shimmer during scroll) */}
-        <div className="relative z-10 w-full h-full overflow-hidden bg-[#0E0B09]">
+        <div className="keep-dark relative z-10 w-full h-full overflow-hidden bg-[#0E0B09]">
           {/* Full-bleed Parquet Architecture Photo (zero CSS filter for pure 60fps GPU scaling) */}
           <motion.img
             src="/images/hero-parquet.jpg"

@@ -99,7 +99,7 @@ export function BeforeAfterDustFree() {
           >
             <div
               ref={stageRef}
-              className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(26,20,16,0.22)] border border-[#1A1410]/12 select-none bg-[#17120E]"
+              className="keep-dark relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(26,20,16,0.22)] border border-[#1A1410]/12 select-none bg-[#17120E]"
             >
               {/* AFTER Layer (full base) */}
               <img
