@@ -218,10 +218,9 @@ export function ImmersiveStage3D() {
             type="button"
             onClick={prev}
             aria-label="Material anterior"
-            className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-colors cursor-pointer"
+            className="group shrink-0 inline-flex items-center justify-center rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 text-[#F6F1E9] transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:-translate-x-0.5" />
-            <span className="hidden sm:inline">Anterior</span>
+            <ArrowLeft className="w-4 h-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />
           </button>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
@@ -249,10 +248,9 @@ export function ImmersiveStage3D() {
             type="button"
             onClick={next}
             aria-label="Siguiente material"
-            className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F1E9] transition-colors cursor-pointer"
+            className="group shrink-0 inline-flex items-center justify-center rounded-full border border-[#F6F1E9]/16 bg-[#15100D]/85 hover:border-[#C99B63] hover:bg-[#1E1712] w-11 h-11 text-[#F6F1E9] transition-colors cursor-pointer"
           >
-            <span className="hidden sm:inline">Siguiente</span>
-            <ArrowRight className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </button>
         </div>
 
