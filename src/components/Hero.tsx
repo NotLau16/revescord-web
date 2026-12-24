@@ -13,7 +13,6 @@ export function Hero() {
   // 100% GPU-composited transforms (only transform & opacity — zero layout/paint jank!)
   const portalScale = useTransform(scrollYProgress, [0, 0.65], [0.9, 1]);
   const innerImgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.0]);
-  const frameOpacity = useTransform(scrollYProgress, [0.42, 0.7], [1, 0]);
 
   // Subtle ambient background glow fade (zero CSS blur repaint cost)
   const backdropOpacity = useTransform(scrollYProgress, [0, 0.58], [1, 0]);
@@ -44,11 +43,7 @@ export function Hero() {
               'radial-gradient(ellipse 68% 58% at 50% 50%, rgba(201,155,99,0.16) 0%, rgba(200,51,43,0.08) 40%, rgba(9,7,6,0) 74%)',
           }}
           className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center select-none will-change-[opacity]"
-        >
-          {/* Minimalist ambient architectural frame lines (no slow -webkit-text-stroke repaint) */}
-          <div className="w-[92%] h-[88%] rounded-[28px] border border-[#C99B63]/16 pointer-events-none" />
-          <div className="absolute bottom-[5.5vh] left-1/2 -translate-x-1/2 w-[50vw] max-w-2xl h-[1px] bg-gradient-to-r from-transparent via-[#E2C193]/55 to-transparent" />
-        </motion.div>
+        />
 
         {/* Silky GPU-Only Portal Expansion (no animated border-radius or box-shadow repaint) */}
         <motion.div
@@ -69,12 +64,6 @@ export function Hero() {
           {/* Sculpted vignettes */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E0B09]/92 via-[#0E0B09]/56 to-[#0E0B09]/25" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0B09]/95 via-transparent to-[#0E0B09]/60" />
-
-          {/* Crisp fading hairline frame (replaces expensive animated border-radius) */}
-          <motion.div
-            style={{ opacity: frameOpacity }}
-            className="pointer-events-none absolute inset-0 border border-[#C99B63]/35"
-          />
 
           {/* PHASE 1: INITIAL EDITORIAL HERO COPY & DIRECT CTAs */}
           <motion.div
