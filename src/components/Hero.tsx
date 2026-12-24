@@ -10,8 +10,7 @@ export function Hero() {
     offset: ['start start', 'end end'],
   });
 
-  // 100% GPU-composited transforms (only transform & opacity — zero layout/paint jank!)
-  const portalScale = useTransform(scrollYProgress, [0, 0.65], [0.9, 1]);
+  // 100% GPU-composited transforms (keep outer container full-bleed to eliminate side-edge flicker!)
   const innerImgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.0]);
 
   // Subtle ambient background glow fade (zero CSS blur repaint cost)
@@ -49,11 +48,8 @@ export function Hero() {
           className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center select-none will-change-[opacity]"
         />
 
-        {/* Silky GPU-Only Portal Expansion (no animated border-radius or box-shadow repaint) */}
-        <motion.div
-          style={{ scale: portalScale }}
-          className="relative z-10 w-full h-full overflow-hidden bg-[#0E0B09] will-change-transform transform-gpu"
-        >
+        {/* Full-bleed Hero container (zero side-edge shimmer during scroll) */}
+        <div className="relative z-10 w-full h-full overflow-hidden bg-[#0E0B09]">
           {/* Full-bleed Parquet Architecture Photo (zero CSS filter for pure 60fps GPU scaling) */}
           <motion.img
             src="/images/hero-parquet.jpg"
@@ -212,7 +208,7 @@ export function Hero() {
               </div>
             </div>
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Smooth outro dissolve into next section (pure opacity, GPU-cheap) */}
         <motion.div
