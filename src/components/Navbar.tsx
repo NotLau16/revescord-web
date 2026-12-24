@@ -61,7 +61,7 @@ export function Navbar() {
         href="#showroom"
         onClick={() => setMobileOpen(false)}
         aria-label={`${status.label}, ${status.nextHint}. Ver horarios y ubicación`}
-        className={`fixed top-0 inset-x-0 z-[69] h-8 px-4 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium border-b transition-colors backdrop-blur-md ${
+        className={`fixed top-0 inset-x-0 z-[69] h-8 px-4 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium border-b transition-colors backdrop-blur-sm ${
           status.isOpen
             ? 'bg-[#0C1712]/95 border-emerald-400/20 text-[#F6F1E9]'
             : 'bg-[#120E0B]/95 border-[#C99B63]/20 text-[#F6F1E9]/90'
@@ -97,7 +97,7 @@ export function Navbar() {
           mobileOpen
             ? 'py-4 bg-[#0E0B09] border-b border-[#F6F1E9]/10'
             : scrolled
-              ? 'py-3 bg-[#0E0B09]/88 backdrop-blur-xl border-b border-[#F6F1E9]/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
+              ? 'py-3 bg-[#0E0B09]/92 backdrop-blur-sm border-b border-[#F6F1E9]/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
               : 'py-4 sm:py-5 bg-gradient-to-b from-[#0E0B09]/85 via-[#0E0B09]/40 to-transparent'
         }`}
       >
@@ -112,7 +112,7 @@ export function Navbar() {
           </a>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full border border-[#F6F1E9]/10 bg-[#17120E]/65 px-2 py-1.5 backdrop-blur-md">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full border border-[#F6F1E9]/10 bg-[#17120E]/82 px-2 py-1.5 backdrop-blur-sm">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -169,7 +169,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[65] lg:hidden bg-[#0E0B09]/98 backdrop-blur-2xl pt-28 px-6 pb-10 flex flex-col justify-between gap-6 overflow-y-auto overscroll-contain"
+            className="fixed inset-0 z-[65] lg:hidden bg-[#0E0B09]/98 pt-28 px-6 pb-10 flex flex-col justify-between gap-6 overflow-y-auto overscroll-contain"
           >
             <nav className="flex flex-col gap-1 shrink-0">
               {NAV_LINKS.map((link, idx) => (

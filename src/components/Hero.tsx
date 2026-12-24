@@ -55,13 +55,16 @@ export function Hero() {
           style={{ scale: portalScale }}
           className="relative z-10 w-full h-full overflow-hidden bg-[#0E0B09] will-change-transform transform-gpu"
         >
-          {/* Full-bleed Parquet Architecture Photo */}
+          {/* Full-bleed Parquet Architecture Photo (zero CSS filter for pure 60fps GPU scaling) */}
           <motion.img
             src="/images/hero-parquet.jpg"
             alt="Piso parquet espiga de roble miel por RevesCord en Córdoba"
+            decoding="async"
+            fetchPriority="high"
             style={{ scale: innerImgScale }}
-            className="absolute inset-0 w-full h-full object-cover object-center brightness-[0.62] contrast-[1.06] will-change-transform transform-gpu"
+            className="absolute inset-0 w-full h-full object-cover object-center will-change-transform transform-gpu"
           />
+          <div className="pointer-events-none absolute inset-0 bg-[#0E0B09]/36" />
 
           {/* Sculpted vignettes */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E0B09]/92 via-[#0E0B09]/56 to-[#0E0B09]/25" />

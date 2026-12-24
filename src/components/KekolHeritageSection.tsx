@@ -48,8 +48,8 @@ export function KekolHeritageSection() {
       id="kekol"
       className="relative bg-[#0E0B09] text-[#F6F1E9] py-16 sm:py-24 overflow-hidden"
     >
-      {/* Subtle warm radial studio backlight */}
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full bg-[#C8332B]/10 blur-[130px]" />
+      {/* Subtle warm radial studio backlight (zero-cost gradient instead of blur-[130px]) */}
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] rounded-full bg-[radial-gradient(circle,rgba(200,51,43,0.12)_0%,transparent_68%)]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Compact Animated Metrics Banner */}
