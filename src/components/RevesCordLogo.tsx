@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useTheme } from '../context/ThemeContext';
 
 interface RevesCordLogoProps {
   variant?: 'dark' | 'light';
@@ -7,9 +8,17 @@ interface RevesCordLogoProps {
 }
 
 export function RevesCordLogo({
+  variant,
   size = 'md',
   animated = false,
 }: RevesCordLogoProps) {
+  const { theme } = useTheme();
+  const resolvedVariant = variant ?? theme;
+  const src =
+    resolvedVariant === 'dark'
+      ? '/images/revescord-logo-dark.png'
+      : '/images/revescord-logo-light.png';
+
   const heightClass = {
     sm: 'h-10 sm:h-11',
     md: 'h-14 sm:h-16',
@@ -19,7 +28,7 @@ export function RevesCordLogo({
   if (animated) {
     return (
       <motion.img
-        src="/images/revescord-logo-original.png"
+        src={src}
         alt="RevesCord"
         draggable={false}
         initial={{ opacity: 0, scale: 0.9 }}
@@ -32,7 +41,7 @@ export function RevesCordLogo({
 
   return (
     <img
-      src="/images/revescord-logo-original.png"
+      src={src}
       alt="RevesCord"
       draggable={false}
       className={`${heightClass} w-auto object-contain select-none shrink-0`}
