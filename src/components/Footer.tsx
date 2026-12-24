@@ -43,7 +43,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={buildWhatsAppLink(
-                  'Hola RevesCord! Estuve viendo su página web y quiero hacer una consulta directa.'
+                  'Hola RevesCord! Vi su web y quiero hacer una consulta.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

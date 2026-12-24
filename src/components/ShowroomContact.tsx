@@ -148,7 +148,7 @@ export function ShowroomContact() {
           <div className="lg:col-span-5 rounded-3xl border border-[#F6F1E9]/12 bg-[#15100D] p-6 flex flex-col justify-between gap-3">
             <a
               href={buildWhatsAppLink(
-                'Hola RevesCord! Quiero hacerles una consulta directa sobre pisos y asesoramiento.'
+                'Hola RevesCord! Vi su web y quiero consultar por pisos y asesoramiento.'
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -170,7 +170,7 @@ export function ShowroomContact() {
 
             <div className="grid grid-cols-2 gap-3">
               <a
-                href={buildWhatsAppLink('Hola RevesCord! Quiero hacer una consulta.', true)}
+                href={buildWhatsAppLink('Hola RevesCord! Vi su web y quiero hacer una consulta.', true)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-2xl border border-[#F6F1E9]/12 hover:border-[#C99B63]/50 bg-[#0E0B09] px-4 py-3 transition-colors"

@@ -37,7 +37,7 @@ export function FloatingWhatsApp() {
             <div className="mt-3 space-y-2">
               <a
                 href={buildWhatsAppLink(
-                  'Hola RevesCord! Estuve viendo la web y quiero hacerles una consulta directa.'
+                  'Hola RevesCord! Vi su web y quiero hacer una consulta.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

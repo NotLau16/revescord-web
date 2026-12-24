@@ -300,7 +300,7 @@ export function BeforeAfterDustFree() {
 
             <a
               href={buildWhatsAppLink(
-                'Hola RevesCord! Quiero consultar por el servicio de Pulido SIN POLVILLO y restauración de mi piso de madera.'
+                'Hola RevesCord! Vi su web y quiero consultar por Pulido sin polvillo y restauración de mi piso.'
               )}
               target="_blank"
               rel="noopener noreferrer"

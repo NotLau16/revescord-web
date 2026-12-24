@@ -138,7 +138,7 @@ export function Navbar() {
 
             <a
               href={buildWhatsAppLink(
-                'Hola RevesCord! Estuve viendo su web y quiero hacer una consulta directa con ustedes.'
+                'Hola RevesCord! Vi su web y quiero hacer una consulta.'
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -194,7 +194,7 @@ export function Navbar() {
               </div>
               <a
                 href={buildWhatsAppLink(
-                  'Hola RevesCord! Quiero hacer una consulta directa sobre pisos y asesoramiento.'
+                  'Hola RevesCord! Vi su web y quiero hacer una consulta sobre pisos.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

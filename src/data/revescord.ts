@@ -124,7 +124,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Compatible con restauración y pulido sin polvillo a futuro',
     ],
     whatsappQuery:
-      'Hola RevesCord! Me interesa asesorarme sobre pisos de Parquet Macizo / Entablonados. ¿Podemos conversarlo?',
+      'Hola RevesCord! Vi su web y quiero consultar por Parquet Macizo / Entablonados.',
   },
   {
     id: 'pulido-restauracion',
@@ -148,7 +148,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Cumplimiento estricto de plazos y terminación artesanal',
     ],
     whatsappQuery:
-      'Hola RevesCord! Quiero consultar por el servicio de Pulido SIN POLVILLO y restauración de piso de madera.',
+      'Hola RevesCord! Vi su web y quiero consultar por Pulido sin polvillo y restauración de pisos.',
   },
   {
     id: 'vinilicos-spc',
@@ -172,7 +172,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Resistente al agua, tacto cálido, silencioso y sin escombros',
     ],
     whatsappQuery:
-      'Hola RevesCord! Quiero consultar por Pisos Vinílicos Urben / All Covering (SPC/LVT) para colocar sobre mi piso actual.',
+      'Hola RevesCord! Vi su web y quiero consultar por Pisos Vinílicos Urben / All Covering.',
   },
   {
     id: 'vinilicos-allcovering-grey',
@@ -196,7 +196,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Disponible también en línea Urben con manta IXPE integrada',
     ],
     whatsappQuery:
-      'Hola RevesCord! Vi el piso Vinílico Click Grey (All Covering) en su catálogo web y quiero consultar stock.',
+      'Hola RevesCord! Vi su web y quiero consultar stock del piso Vinílico Click Grey (All Covering).',
   },
   {
     id: 'vinilicos-allcovering-ash',
@@ -220,7 +220,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Muestra física disponible en Libertad 190, Córdoba',
     ],
     whatsappQuery:
-      'Hola RevesCord! Vi el piso Vinílico Click Ash (All Covering) en su web y quiero asesorarme.',
+      'Hola RevesCord! Vi su web y quiero consultar stock del piso Vinílico Click Ash (All Covering).',
   },
   {
     id: 'flotantes-escaleras',
@@ -244,7 +244,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Floorpan 24 hs resistente al agua (Atlas, Natural Oak, Genova, Alaska) y Choys (Gris Cali, Roble Antiguo)',
     ],
     whatsappQuery:
-      'Hola RevesCord! Me gustaría consultar por Pisos Flotantes (Kaindl, Floorpan, Choys o All Covering) y/o revestimiento de escaleras.',
+      'Hola RevesCord! Vi su web y quiero consultar por Pisos Flotantes (Kaindl, Floorpan, Choys o All Covering) y/o escaleras.',
   },
   {
     id: 'kaindl-eiche-clasico',
@@ -268,7 +268,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Muestras reales en el exhibidor Kaindl de Libertad 190',
     ],
     whatsappQuery:
-      'Hola RevesCord! Quiero consultar por el piso flotante Kaindl Eiche (8 mm AC4) y tonos disponibles.',
+      'Hola RevesCord! Vi su web y quiero consultar por el piso flotante Kaindl Eiche (8 mm AC4).',
   },
   {
     id: 'kaindl-aqua-pro-slate',
@@ -292,7 +292,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Asesoramiento de colocación y perfilería en Córdoba',
     ],
     whatsappQuery:
-      'Hola RevesCord! Quiero consultar por el piso flotante Kaindl Aqua Pro Slate Vulcano K2877.',
+      'Hola RevesCord! Vi su web y quiero consultar por el piso flotante Kaindl Aqua Pro Slate Vulcano K2877.',
   },
   {
     id: 'zocalos-choys',
@@ -316,7 +316,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Combinación exacta entre piso, zócalo, transición y escalera',
     ],
     whatsappQuery:
-      'Hola RevesCord! Quiero consultar por zócalos, perfiles de aluminio y terminaciones en stock.',
+      'Hola RevesCord! Vi su web y quiero consultar por zócalos, perfiles de aluminio y terminaciones.',
   },
   {
     id: 'insumos-kekol',
@@ -340,7 +340,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Bandas de lija Doble A (granos 36 a 120) y redes abrasivas para pulidora',
     ],
     whatsappQuery:
-      'Hola RevesCord! Quiero consultar sobre stock y asesoramiento en productos oficiales KEKOL (adhesivos / hidrolacas / mantenimiento).',
+      'Hola RevesCord! Vi su web y quiero consultar por productos oficiales Kekol (adhesivos, hidrolacas y mantenimiento).',
   },
 ];
 

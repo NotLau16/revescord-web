@@ -144,7 +144,7 @@ export function Hero() {
                 >
                   <a
                     href={buildWhatsAppLink(
-                      'Hola RevesCord! Estuve viendo su página web y quiero hacerles una consulta directa.'
+                      'Hola RevesCord! Vi su web y quiero hacer una consulta.'
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

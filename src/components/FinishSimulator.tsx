@@ -207,7 +207,7 @@ export function FinishSimulator() {
           {/* Direct WhatsApp CTA */}
           <a
             href={buildWhatsAppLink(
-              `Hola RevesCord! Estuve viendo el laboratorio de acabados en la web y me interesa asesorarme sobre "${current.name}" (${current.kekolMatch}). ¿Podemos conversarlo?`
+              `Hola RevesCord! Vi su web y quiero consultar por el acabado "${current.name}" (${current.kekolMatch}).`
             )}
             target="_blank"
             rel="noopener noreferrer"

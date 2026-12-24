@@ -42,7 +42,7 @@ const STAGE_ITEMS: StageItem[] = [
       { label: 'Renovación', value: 'Pulible por generaciones' },
     ],
     whatsappText:
-      'Hola RevesCord! Estuve viendo el Escenario 3D en su web y quiero asesorarme sobre Parquet Espiga en madera maciza.',
+      'Hola RevesCord! Vi su web y quiero consultar por Parquet Espiga en madera maciza.',
   },
   {
     id: 'spc',
@@ -61,7 +61,7 @@ const STAGE_ITEMS: StageItem[] = [
       { label: 'Uso', value: 'Residencial y comercial' },
     ],
     whatsappText:
-      'Hola RevesCord! Vi el piso Vinílico SPC en el Escenario 3D de la web y quiero consultar para colocar sobre mi piso actual.',
+      'Hola RevesCord! Vi su web y quiero consultar por pisos Vinílicos SPC para colocar sobre mi piso actual.',
   },
   {
     id: 'entablonado',
@@ -80,7 +80,7 @@ const STAGE_ITEMS: StageItem[] = [
       { label: 'Protección', value: 'Hidrolaca o Plastificado' },
     ],
     whatsappText:
-      'Hola RevesCord! Me interesa consultar por pisos Entablonados Tarugados de madera natural.',
+      'Hola RevesCord! Vi su web y quiero consultar por pisos Entablonados Tarugados de madera natural.',
   },
   {
     id: 'escaleras',
@@ -99,7 +99,7 @@ const STAGE_ITEMS: StageItem[] = [
       { label: 'Colocación', value: 'Mano de obra especializada' },
     ],
     whatsappText:
-      'Hola RevesCord! Quiero consultar por Pisos Flotantes y revestimiento a medida de escaleras.',
+      'Hola RevesCord! Vi su web y quiero consultar por Pisos Flotantes y revestimiento de escaleras.',
   },
   {
     id: 'kekol',
@@ -118,7 +118,7 @@ const STAGE_ITEMS: StageItem[] = [
       { label: 'Atención', value: 'Particulares y colocadores' },
     ],
     whatsappText:
-      'Hola RevesCord! Quiero consultar por tratamientos y productos oficiales KEKOL en su local.',
+      'Hola RevesCord! Vi su web y quiero consultar por productos oficiales Kekol.',
   },
 ];
 

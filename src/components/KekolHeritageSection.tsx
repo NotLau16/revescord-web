@@ -165,7 +165,7 @@ export function KekolHeritageSection() {
               <div className="mt-5">
                 <a
                   href={buildWhatsAppLink(
-                    'Hola RevesCord! Quiero consultar stock y asesoramiento directo sobre productos oficiales KEKOL.'
+                    'Hola RevesCord! Vi su web y quiero consultar stock de productos oficiales Kekol.'
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
