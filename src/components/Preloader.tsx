@@ -1,225 +1,340 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import { RevesCordLogo } from './RevesCordLogo';
 
 interface PreloaderProps {
   onComplete: () => void;
 }
 
-type Phase = 'enter' | 'polish' | 'beam' | 'logo' | 'exit';
+const TOTAL_MS = 4050;
+const T_ENTER_END = 850;
+const T_POLISH_END = 2250;
+const T_LIGHT_START = 2000;
+const T_LIGHT_END = 2980;
+const T_LOGO_START = 2760;
+const T_EXIT_START = 3580;
+
+// Exact horizontal center of the front sanding drum inside revescord-pulidora.png (540x540)
+const DRUM_CENTER_RATIO = 0.6824;
+
+function easeOutCubic(t: number) {
+  return 1 - Math.pow(1 - t, 3);
+}
+
+function easeInOutSine(t: number) {
+  return -(Math.cos(Math.PI * t) - 1) / 2;
+}
+
+function easePass(t: number) {
+  // Subtle startup inertia so the machine feels weighted as it pushes across the floor
+  return t < 0.18
+    ? (t / 0.18) * (t / 0.18) * 0.12
+    : 0.12 + ((t - 0.18) / 0.82) * 0.88;
+}
 
 export function Preloader({ onComplete }: PreloaderProps) {
-  const [phase, setPhase] = useState<Phase>('enter');
-  const [visible, setVisible] = useState(true);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const photoWrapRef = useRef<HTMLDivElement>(null);
+  const veilRef = useRef<HTMLDivElement>(null);
+  const seamRef = useRef<HTMLDivElement>(null);
+  const machineRef = useRef<HTMLDivElement>(null);
+  const lightLayerRef = useRef<HTMLDivElement>(null);
+  const coronaRef = useRef<HTMLDivElement>(null);
+  const flareRef = useRef<HTMLDivElement>(null);
+  const logoGroupRef = useRef<HTMLDivElement>(null);
+  const logoSheenRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const progressTrackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Choreographed GPU-composited timeline (~4.0s total):
-    // 1. enter:  0.00s - 0.95s  polisher smoothly rises from bottom into center
-    // 2. polish: 0.95s - 2.30s  polisher glides from center toward the right wiping the veil
-    // 3. beam:   2.30s - 3.00s  warm studio light reflection sweep
-    // 4. logo:   3.00s - 3.90s  original RevesCord logo reveal
-    // 5. exit:   3.90s - 4.30s  smooth fade out
-    const tPolish = window.setTimeout(() => setPhase('polish'), 950);
-    const tBeam = window.setTimeout(() => setPhase('beam'), 2300);
-    const tLogo = window.setTimeout(() => setPhase('logo'), 3000);
-    const tExit = window.setTimeout(() => setPhase('exit'), 3900);
-    const tHide = window.setTimeout(() => {
-      setVisible(false);
-      window.setTimeout(onComplete, 480);
-    }, 4250);
+    let rafId = 0;
+    let finished = false;
+    const startTs = performance.now();
 
+    const tick = (now: number) => {
+      const elapsed = now - startTs;
+      const globalP = Math.min(1, elapsed / TOTAL_MS);
+
+      const root = rootRef.current;
+      const photoWrap = photoWrapRef.current;
+      const veil = veilRef.current;
+      const seam = seamRef.current;
+      const machine = machineRef.current;
+      const lightLayer = lightLayerRef.current;
+      const corona = coronaRef.current;
+      const flare = flareRef.current;
+      const logoGroup = logoGroupRef.current;
+      const logoSheen = logoSheenRef.current;
+      const progressBar = progressBarRef.current;
+      const progressTrack = progressTrackRef.current;
+
+      if (!root || !photoWrap || !veil || !seam || !machine) return;
+
+      const W = root.clientWidth || window.innerWidth;
+      const H = root.clientHeight || window.innerHeight;
+      const machineW = machine.offsetWidth || 260;
+      const drumOffset = machineW * DRUM_CENTER_RATIO;
+
+      // Start from bottom-center with the sanding drum and dividing seam aligned at 50%
+      const startDrumX = W * 0.5;
+      const endDrumX = W + drumOffset * 0.72;
+
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${globalP.toFixed(4)})`;
+      }
+
+      // Gentle cinematic scale settle on the original parquet photo
+      const photoScale = 1.06 - easeOutCubic(globalP) * 0.05;
+      photoWrap.style.transform = `scale(${photoScale.toFixed(4)})`;
+
+      // 1. ENTER (bottom-center -> straight up to starting seam at 50%) & 2. POLISH (center -> right in 1:1 lockstep)
+      if (elapsed <= T_ENTER_END) {
+        const p = Math.min(1, elapsed / T_ENTER_END);
+        const e = easeOutCubic(p);
+        const machineLeft = startDrumX - drumOffset;
+        const offsetY = (1 - e) * (H * 0.54);
+
+        machine.style.opacity = String(Math.min(1, p * 2.4));
+        machine.style.transform = `translate3d(${machineLeft.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0) rotate(${((1 - e) * 1.4).toFixed(2)}deg)`;
+
+        veil.style.transform = `translate3d(${startDrumX.toFixed(1)}px, 0, 0)`;
+        veil.style.opacity = '1';
+        seam.style.transform = `translate3d(${startDrumX.toFixed(1)}px, 0, 0)`;
+        seam.style.opacity = String(e * 0.88);
+      } else if (elapsed <= T_POLISH_END) {
+        const p = Math.min(1, (elapsed - T_ENTER_END) / (T_POLISH_END - T_ENTER_END));
+        const e = easePass(p);
+        const drumX = startDrumX + e * (endDrumX - startDrumX);
+        const machineLeft = drumX - drumOffset;
+        const fadeOut = p > 0.86 ? Math.max(0, (1 - p) / 0.14) : 1;
+
+        machine.style.opacity = fadeOut.toFixed(3);
+        machine.style.transform = `translate3d(${machineLeft.toFixed(1)}px, 0, 0) rotate(-0.8deg)`;
+
+        veil.style.transform = `translate3d(${drumX.toFixed(1)}px, 0, 0)`;
+        veil.style.opacity = '1';
+        seam.style.transform = `translate3d(${drumX.toFixed(1)}px, 0, 0)`;
+        seam.style.opacity = (fadeOut * 0.92).toFixed(3);
+      } else {
+        machine.style.opacity = '0';
+        veil.style.opacity = '0';
+        seam.style.opacity = '0';
+      }
+
+      // 3. PREMIUM STUDIO CORONA + ANAMORPHIC CHAMPAGNE FLARE (Luz 3)
+      if (lightLayer && corona && flare) {
+        if (elapsed >= T_LIGHT_START && elapsed <= T_LIGHT_END) {
+          const lp = (elapsed - T_LIGHT_START) / (T_LIGHT_END - T_LIGHT_START);
+          const env =
+            lp < 0.28
+              ? easeOutCubic(lp / 0.28)
+              : lp > 0.68
+                ? Math.max(0, (1 - lp) / 0.32)
+                : 1;
+          lightLayer.style.opacity = env.toFixed(3);
+          const s = 0.72 + easeOutCubic(lp) * 0.56;
+          corona.style.transform = `scale(${s.toFixed(3)})`;
+          const fx = 0.16 + Math.sin(lp * Math.PI) * 1.04;
+          flare.style.transform = `scaleX(${fx.toFixed(3)})`;
+        } else {
+          lightLayer.style.opacity = '0';
+        }
+      }
+
+      // 4. ORIGINAL LOGO REVEAL + masked satin sheen sweeping ONLY across logo pixels
+      if (logoGroup) {
+        if (elapsed >= T_LOGO_START) {
+          const gp = Math.min(1, (elapsed - T_LOGO_START) / 560);
+          const ge = easeOutCubic(gp);
+          photoWrap.style.opacity = (1 - ge * 0.78).toFixed(3);
+          logoGroup.style.opacity = ge.toFixed(3);
+          logoGroup.style.transform = `translate3d(0, ${((1 - ge) * 10).toFixed(1)}px, 0) scale(${(0.92 + ge * 0.08).toFixed(3)})`;
+
+          if (logoSheen) {
+            const sp = Math.max(0, Math.min(1, (elapsed - (T_LOGO_START + 180)) / 680));
+            const sEnv = sp > 0 && sp < 1 ? Math.sin(sp * Math.PI) * 0.68 : 0;
+            logoSheen.style.opacity = sEnv.toFixed(3);
+            logoSheen.style.transform = `translate3d(${(-120 + sp * 250).toFixed(1)}%, 0, 0) skewX(-20deg)`;
+          }
+        } else {
+          photoWrap.style.opacity = '1';
+          logoGroup.style.opacity = '0';
+          if (logoSheen) logoSheen.style.opacity = '0';
+        }
+      }
+
+      // 5. CLEAN EXIT FADE
+      if (elapsed >= T_EXIT_START) {
+        const ep = Math.min(1, (elapsed - T_EXIT_START) / (TOTAL_MS - T_EXIT_START));
+        const alpha = 1 - easeInOutSine(ep);
+        root.style.opacity = alpha.toFixed(3);
+        if (progressTrack) progressTrack.style.opacity = (1 - ep).toFixed(3);
+      } else {
+        root.style.opacity = '1';
+        if (progressTrack) progressTrack.style.opacity = '1';
+      }
+
+      if (elapsed < TOTAL_MS) {
+        rafId = window.requestAnimationFrame(tick);
+      } else if (!finished) {
+        finished = true;
+        onComplete();
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
     return () => {
-      clearTimeout(tPolish);
-      clearTimeout(tBeam);
-      clearTimeout(tLogo);
-      clearTimeout(tExit);
-      clearTimeout(tHide);
+      window.cancelAnimationFrame(rafId);
     };
   }, [onComplete]);
 
-  const showPolisher = phase === 'enter' || phase === 'polish';
-  const showLight = phase === 'beam';
-  const showLogo = phase === 'logo' || phase === 'exit';
-
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          className="keep-dark fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#080605]"
-          initial={{ opacity: 1 }}
-          animate={
-            phase === 'exit'
-              ? { opacity: 0, transition: { duration: 0.52, ease: [0.76, 0, 0.24, 1] } }
-              : { opacity: 1 }
-          }
-          exit={{ opacity: 0, transition: { duration: 0.3 } }}
-        >
-          {/* FULLSCREEN PARQUET INSTALLATION STAGE (single GPU-composited image, zero CSS filters!) */}
-          <motion.div
-            className="pointer-events-none absolute inset-0 overflow-hidden will-change-[transform,opacity] transform-gpu"
-            initial={{ opacity: 0.96, scale: 1.06 }}
-            animate={{
-              opacity:
-                phase === 'enter' || phase === 'polish'
-                  ? 0.95
-                  : phase === 'beam'
-                    ? 1
-                    : phase === 'logo'
-                      ? 0.22
-                      : 0.04,
-              scale: phase === 'exit' ? 1.0 : 1.02,
-            }}
-            transition={{
-              opacity: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
-              scale: { duration: 4.1, ease: [0.22, 1, 0.36, 1] },
-            }}
-          >
-            <img
-              src="/images/preloader-instalacion.jpg"
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-              fetchPriority="high"
-              className="w-full h-full object-cover object-center"
-            />
-          </motion.div>
+    <div
+      ref={rootRef}
+      className="keep-dark fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#080605]"
+      style={{ willChange: 'opacity' }}
+    >
+      {/* FULLSCREEN ORIGINAL PARQUET PHOTO (full warm color, zero desaturation / zero CSS filters) */}
+      <div
+        ref={photoWrapRef}
+        className="pointer-events-none absolute inset-0 overflow-hidden will-change-[transform,opacity] transform-gpu"
+        style={{ transform: 'scale(1.06)' }}
+      >
+        <img
+          src="/images/preloader-instalacion.jpg"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+          className="w-full h-full object-cover object-center"
+        />
+      </div>
 
-          {/* UNPOLISHED VEIL wiping away from center toward the right once the polisher starts moving */}
-          <motion.div
-            className="pointer-events-none absolute inset-0 bg-[#14100D]/62 origin-right will-change-transform transform-gpu"
-            initial={{ scaleX: 1 }}
-            animate={{ scaleX: phase === 'enter' ? 1 : 0 }}
-            transition={{ duration: phase === 'enter' ? 0 : 1.38, ease: [0.32, 0.08, 0.2, 1] }}
-          />
+      {/* ORIGINAL WARM UNPOLISHED VEIL moving in exact 1:1 lockstep with the sanding drum */}
+      <div
+        ref={veilRef}
+        className="pointer-events-none absolute inset-y-0 left-0 w-[130vw] bg-[#14100D]/62 will-change-transform transform-gpu"
+      />
 
-          {/* Subtle dark vignette framing the floor */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_62%,transparent_18%,rgba(8,6,5,0.72)_76%,rgba(8,6,5,0.95)_100%)]" />
+      {/* Fine warm champagne dividing seam pinned right beneath the sanding drum */}
+      <div
+        ref={seamRef}
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[2px] will-change-[transform,opacity] transform-gpu"
+        style={{
+          opacity: 0,
+          background:
+            'linear-gradient(180deg, transparent 8%, rgba(246,225,180,0.42) 46%, rgba(255,246,225,0.78) 76%, transparent 98%)',
+          boxShadow: '0 0 18px 4px rgba(246,225,180,0.22)',
+        }}
+      />
 
-          {/* REAL REVESCORD DRUM SANDER: rises smoothly from below to center, then polishes to the right */}
-          <motion.div
-            className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center pb-[18svh] sm:pb-[16svh]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: showPolisher ? 1 : 0 }}
-            transition={{ duration: 0.32 }}
-          >
-            <motion.div
-              className="relative flex flex-col items-center will-change-transform transform-gpu"
-              initial={{ x: '0vw', y: '54vh', scale: 0.9, rotate: 0 }}
-              animate={
-                phase === 'enter'
-                  ? { x: '0vw', y: '0vh', scale: 1, rotate: 1 }
-                  : { x: '68vw', y: '0vh', scale: 1, rotate: -1 }
-              }
-              transition={
-                phase === 'enter'
-                  ? { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
-                  : { duration: 1.35, ease: [0.32, 0.08, 0.2, 1] }
-              }
+      {/* Subtle dark vignette framing the original warm floor */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_62%,transparent_18%,rgba(8,6,5,0.7)_76%,rgba(8,6,5,0.95)_100%)]" />
+
+      {/* REAL REVESCORD DRUM SANDER: rises from bottom-center, then glides right locked to the seam */}
+      <div
+        ref={machineRef}
+        className="pointer-events-none absolute bottom-[18svh] sm:bottom-[14svh] left-0 z-20 w-48 sm:w-64 md:w-72 will-change-[transform,opacity] transform-gpu"
+        style={{ opacity: 0 }}
+      >
+        {/* Soft radial ground contact shadow */}
+        <div className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 w-[108%] h-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.3)_48%,transparent_76%)]" />
+
+        {/* Subtle warm sheen pool directly beneath the front sanding drum (68% across PNG) */}
+        <div className="pointer-events-none absolute -bottom-3 left-[68%] -translate-x-1/2 w-[74%] h-14 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,244,218,0.68)_0%,rgba(226,193,147,0.28)_44%,transparent_76%)]" />
+
+        <img
+          src="/images/revescord-pulidora.png"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+          className="relative w-full h-auto select-none"
+        />
+      </div>
+
+      {/* LUZ 3: Studio warm corona + ultra-fine horizontal anamorphic champagne flare */}
+      <div
+        ref={lightLayerRef}
+        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden will-change-opacity"
+        style={{ opacity: 0 }}
+      >
+        <div
+          ref={coronaRef}
+          className="absolute w-[78vw] sm:w-[62vw] max-w-[780px] aspect-square rounded-full will-change-transform transform-gpu"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(246,225,180,0.32) 0%, rgba(201,155,99,0.16) 36%, rgba(200,51,43,0.05) 58%, transparent 76%)',
+          }}
+        />
+        <div
+          ref={flareRef}
+          className="relative w-full h-[1.5px] will-change-transform transform-gpu"
+          style={{
+            background:
+              'linear-gradient(90deg, transparent 8%, rgba(226,193,147,0.28) 30%, rgba(255,248,232,0.92) 50%, rgba(226,193,147,0.28) 70%, transparent 92%)',
+            boxShadow: '0 0 22px 4px rgba(246,225,180,0.38)',
+          }}
+        />
+      </div>
+
+      {/* Subtle progress bar along the bottom edge */}
+      <div
+        ref={progressTrackRef}
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-[#F6F1E9]/10 z-30"
+      >
+        <div
+          ref={progressBarRef}
+          className="h-full bg-gradient-to-r from-[#C8332B] via-[#E2C193] to-[#C8332B] will-change-transform transform-gpu"
+          style={{ transformOrigin: '0% 50%', transform: 'scaleX(0)' }}
+        />
+      </div>
+
+      {/* ORIGINAL LOGO REVEAL emerging out of the studio corona */}
+      <div
+        ref={logoGroupRef}
+        className="pointer-events-none relative z-30 flex flex-col items-center text-center px-6 will-change-[transform,opacity] transform-gpu"
+        style={{ opacity: 0 }}
+      >
+        {/* Soft dark halo so logo pops cleanly against fading wood sheen */}
+        <div className="pointer-events-none absolute -inset-12 rounded-full bg-[radial-gradient(circle,rgba(8,6,5,0.82)_0%,rgba(8,6,5,0.34)_52%,transparent_78%)]" />
+
+        <div className="relative z-10 flex flex-col items-center">
+          <div className="relative overflow-hidden">
+            <RevesCordLogo variant="dark" size="lg" />
+            {/* Satin sheen clipped strictly to the logo's opaque pixels */}
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                maskImage: 'url(/images/revescord-logo-dark.png)',
+                WebkitMaskImage: 'url(/images/revescord-logo-dark.png)',
+                maskSize: 'contain',
+                WebkitMaskSize: 'contain',
+                maskRepeat: 'no-repeat',
+                WebkitMaskRepeat: 'no-repeat',
+                maskPosition: 'center',
+                WebkitMaskPosition: 'center',
+              }}
             >
-              {/* Soft zero-cost radial ground contact shadow */}
-              <div className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 w-56 sm:w-72 h-12 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.28)_48%,transparent_76%)]" />
-
-              {/* Soft zero-cost warm reflection pool under the drum */}
-              <div className="pointer-events-none absolute -bottom-4 left-[62%] -translate-x-1/2 w-48 sm:w-64 h-16 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(226,193,147,0.68)_0%,rgba(200,51,43,0.18)_46%,transparent_75%)]" />
-
-              {/* Subtle golden glints trailing behind the drum (pure transform + opacity) */}
-              <motion.div
-                animate={{ opacity: [0.35, 1, 0.35], x: [-4, -18, -4] }}
-                transition={{ duration: 0.48, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute bottom-6 left-4 sm:left-6 flex gap-2 will-change-transform"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F6E4C1]" />
-                <span className="w-1 h-1 mt-2 rounded-full bg-[#E2C193]" />
-                <span className="w-1.5 h-1.5 -mt-1 rounded-full bg-white/85" />
-              </motion.div>
-
-              {/* Photorealistic RevesCord Drum Sander Cutout (540x540 optimized, pure translateY vibration) */}
-              <motion.img
-                src="/images/revescord-pulidora.png"
-                alt=""
-                aria-hidden="true"
-                decoding="async"
-                fetchPriority="high"
-                animate={{ y: [0, -1.5, 0, -1.1, 0] }}
-                transition={{ duration: 0.16, repeat: Infinity, ease: 'linear' }}
-                className="relative w-52 sm:w-72 md:w-80 h-auto select-none will-change-transform transform-gpu"
+              <div
+                ref={logoSheenRef}
+                className="h-full w-[42%] bg-gradient-to-r from-transparent via-[#FFF8E6]/85 to-transparent will-change-[transform,opacity] transform-gpu"
+                style={{ opacity: 0 }}
               />
-            </motion.div>
-          </motion.div>
-
-          {/* WARM STUDIO LIGHT BEAM sweeping & reflecting (pure feathered gradients, ZERO blur-2xl/blur-xl!) */}
-          <motion.div
-            className="pointer-events-none absolute inset-0 z-10 overflow-hidden will-change-opacity"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: showLight ? 1 : 0 }}
-            transition={{ duration: showLight ? 0.35 : 0.68, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {/* Feathered diagonal volumetric ray */}
-            <motion.div
-              className="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] sm:w-[820px] h-[125%] bg-[linear-gradient(115deg,transparent_12%,rgba(246,225,180,0.08)_28%,rgba(246,225,180,0.42)_46%,rgba(226,193,147,0.58)_52%,rgba(200,51,43,0.12)_64%,transparent_86%)] will-change-transform transform-gpu"
-              initial={{ x: '-55%', rotate: -8 }}
-              animate={{ x: showLight ? '4%' : '55%', rotate: -8 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            />
-            {/* Bright floor reflection hotspot */}
-            <motion.div
-              className="absolute bottom-[14%] left-1/2 -translate-x-1/2 w-[380px] sm:w-[680px] h-32 sm:h-40 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,244,218,0.72)_0%,rgba(226,193,147,0.34)_38%,transparent_72%)] will-change-transform transform-gpu"
-              initial={{ scale: 0.65, opacity: 0 }}
-              animate={{ scale: showLight ? 1.15 : 1.38, opacity: showLight ? 1 : 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </motion.div>
-
-          {/* Subtle progress bar along the bottom edge */}
-          <motion.div
-            className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-[#F6F1E9]/10 z-30"
-            animate={{ opacity: phase === 'exit' ? 0 : 1 }}
-            transition={{ duration: 0.25 }}
-          >
-            <motion.div
-              className="h-full bg-gradient-to-r from-[#C8332B] via-[#E2C193] to-[#C8332B] will-change-transform transform-gpu"
-              initial={{ scaleX: 0, transformOrigin: '0% 50%' }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 3.85, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </motion.div>
-
-          {/* LOGO REVEAL emerging out of the fading reflection */}
-          <motion.div
-            className="pointer-events-none relative z-30 flex flex-col items-center text-center px-6 will-change-transform transform-gpu"
-            initial={{ opacity: 0, scale: 0.88, y: 12 }}
-            animate={
-              showLogo
-                ? { opacity: 1, scale: 1, y: 0 }
-                : { opacity: 0, scale: 0.92, y: 12 }
-            }
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {/* Soft dark halo so logo pops cleanly against fading wood sheen */}
-            <div className="pointer-events-none absolute -inset-12 rounded-full bg-[radial-gradient(circle,rgba(8,6,5,0.82)_0%,rgba(8,6,5,0.34)_52%,transparent_78%)]" />
-
-            <div className="relative z-10 flex flex-col items-center">
-              <RevesCordLogo variant="dark" size="lg" animated />
-
-              <motion.div
-                initial={{ opacity: 0, y: 6 }}
-                animate={showLogo ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
-                transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-5 flex flex-col items-center gap-1.5"
-              >
-                <div className="flex items-center gap-3 text-xs tracking-[0.2em] text-[#E2C193] uppercase font-medium">
-                  <span>Córdoba</span>
-                  <span className="h-1 w-1 rounded-full bg-[#C8332B]" />
-                  <span className="tabular-nums text-[#F6F1E9] font-semibold">1985–2026</span>
-                </div>
-                <span className="text-[11px] tracking-[0.22em] text-[#F6F1E9]/72 uppercase">
-                  La Marca del Parquet
-                </span>
-              </motion.div>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </div>
+
+          <div className="mt-5 flex flex-col items-center gap-1.5">
+            <div className="flex items-center gap-3 text-xs tracking-[0.2em] text-[#E2C193] uppercase font-medium">
+              <span>Córdoba</span>
+              <span className="h-1 w-1 rounded-full bg-[#C8332B]" />
+              <span className="tabular-nums text-[#F6F1E9] font-semibold">1985–2026</span>
+            </div>
+            <span className="text-[11px] tracking-[0.22em] text-[#F6F1E9]/72 uppercase">
+              La Marca del Parquet
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
