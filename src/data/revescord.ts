@@ -34,7 +34,11 @@ export function buildWhatsAppLink(message: string, useSecondary = false) {
   return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
 }
 
-export function getCordobaOpenStatus(): { isOpen: boolean; label: string; nextHint: string } {
+export function getCordobaOpenStatus(): {
+  isOpen: boolean;
+  label: string;
+  nextHint: string;
+} {
   try {
     const now = new Date();
     const parts = new Intl.DateTimeFormat('en-US', {
@@ -46,32 +50,43 @@ export function getCordobaOpenStatus(): { isOpen: boolean; label: string; nextHi
     }).formatToParts(now);
 
     const weekday = parts.find((p) => p.type === 'weekday')?.value ?? 'Mon';
-    const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '10');
+    const rawHour = Number(parts.find((p) => p.type === 'hour')?.value ?? '10');
+    const hour = rawHour % 24;
     const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
     const mins = hour * 60 + minute;
 
     if (weekday === 'Sun') {
-      return { isOpen: false, label: 'Showroom Cerrado', nextHint: 'Abre Lun 08:30 hs' };
+      return {
+        isOpen: false,
+        label: 'Showroom Cerrado',
+        nextHint: 'Hoy cerrado · Abre Lun 08:30 hs',
+      };
     }
     if (weekday === 'Sat') {
+      const satHours = 'Hoy 09:00 a 13:00 hs';
       if (mins >= 9 * 60 && mins < 13 * 60) {
-        return { isOpen: true, label: 'Showroom Abierto', nextHint: 'Hasta las 13:00 hs' };
+        return { isOpen: true, label: 'Showroom Abierto', nextHint: satHours };
       }
-      return { isOpen: false, label: 'Showroom Cerrado', nextHint: 'Lun a Vie desde 08:30 hs' };
+      return { isOpen: false, label: 'Showroom Cerrado', nextHint: satHours };
     }
-    // Mon-Fri: 8:30-13:30 and 14:00-17:30
+    // Mon–Fri: 08:30–13:30 and 14:00–17:30
+    const weekdayHours = 'Hoy 08:30–13:30 / 14:00–17:30 hs';
     if (mins >= 8 * 60 + 30 && mins < 13 * 60 + 30) {
-      return { isOpen: true, label: 'Showroom Abierto', nextHint: 'Hasta las 13:30 hs' };
+      return { isOpen: true, label: 'Showroom Abierto', nextHint: weekdayHours };
     }
     if (mins >= 13 * 60 + 30 && mins < 14 * 60) {
-      return { isOpen: false, label: 'Receso Mediodía', nextHint: 'Reabre a las 14:00 hs' };
+      return { isOpen: false, label: 'Receso Mediodía', nextHint: weekdayHours };
     }
     if (mins >= 14 * 60 && mins < 17 * 60 + 30) {
-      return { isOpen: true, label: 'Showroom Abierto', nextHint: 'Hasta las 17:30 hs' };
+      return { isOpen: true, label: 'Showroom Abierto', nextHint: weekdayHours };
     }
-    return { isOpen: false, label: 'Showroom Cerrado', nextHint: 'Atención Lun–Vie 08:30 hs' };
+    return { isOpen: false, label: 'Showroom Cerrado', nextHint: weekdayHours };
   } catch {
-    return { isOpen: true, label: 'Libertad 190, Córdoba', nextHint: 'Lun–Vie 08:30 a 17:30 hs' };
+    return {
+      isOpen: true,
+      label: 'Libertad 190, Córdoba',
+      nextHint: 'Hoy 08:30–13:30 / 14:00–17:30 hs',
+    };
   }
 }
 

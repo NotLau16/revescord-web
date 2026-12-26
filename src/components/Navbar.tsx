@@ -61,7 +61,7 @@ export function Navbar() {
         href="#showroom"
         onClick={() => setMobileOpen(false)}
         aria-label={`${status.label}, ${status.nextHint}. Ver horarios y ubicación`}
-        className={`fixed top-0 inset-x-0 z-[69] h-8 px-4 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium border-b transition-colors backdrop-blur-sm ${
+        className={`fixed top-0 inset-x-0 z-[69] h-8 px-2.5 sm:px-4 flex items-center justify-center gap-1.5 sm:gap-2 text-[10.5px] sm:text-xs font-medium border-b transition-colors backdrop-blur-sm ${
           status.isOpen
             ? 'bg-[#0C1712]/95 border-emerald-400/20 text-[#F6F1E9]'
             : 'bg-[#120E0B]/95 border-[#C99B63]/20 text-[#F6F1E9]/90'
@@ -78,14 +78,14 @@ export function Navbar() {
           />
         </span>
         <span
-          className={`font-semibold whitespace-nowrap ${
+          className={`font-semibold whitespace-nowrap shrink-0 ${
             status.isOpen ? 'text-emerald-300' : 'text-[#E2C193]'
           }`}
         >
           {status.isOpen ? 'Abierto ahora' : status.label === 'Receso Mediodía' ? 'Receso mediodía' : 'Cerrado ahora'}
         </span>
-        <span className="text-[#F6F1E9]/35">·</span>
-        <span className="text-[#F6F1E9]/78 whitespace-nowrap truncate">{status.nextHint}</span>
+        <span className="text-[#F6F1E9]/35 shrink-0">·</span>
+        <span className="text-[#F6F1E9]/82 whitespace-nowrap tabular-nums truncate">{status.nextHint}</span>
         <span className="hidden sm:inline text-[#F6F1E9]/35">·</span>
         <span className="hidden sm:inline text-[#F6F1E9]/62 whitespace-nowrap">
           Libertad 190, Córdoba
